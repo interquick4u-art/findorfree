@@ -232,6 +232,32 @@ label.opt{font-size:14px;margin-top:22px}
 .ft-langs{padding-bottom:28px;font-size:12.5px;line-height:1.9}.ft-langs summary{cursor:pointer;color:#a9b6d3;margin-bottom:6px}
 @media(max-width:820px){.ft-in{grid-template-columns:1fr 1fr;gap:26px}.ft-brand{grid-column:1/-1}}
 h2{font-weight:800}
+
+/* 29.11 справочник @businesss_pro: первый экран 9 блоков */
+.safe{display:inline-flex;align-items:center;gap:8px;background:#e8f6ef;border:1px solid #b9e3cf;color:#0b6b4b;font-weight:600;border-radius:999px;padding:8px 16px;font-size:15px;margin:0 0 18px;line-height:1.35}
+.hsub{font-size:19px;line-height:1.5;max-width:540px;margin:0 0 24px;color:var(--ink)}
+.under{color:var(--muted);font-size:14px;margin:10px 0 0}
+.icons{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.icons div{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.icons i{font-style:normal;width:38px;height:38px;border-radius:12px;background:#fff7ea;display:grid;place-items:center;font-size:19px;flex:none}
+.fcard{border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(15,29,58,.10);overflow:hidden;background:#fff}
+.fph{height:170px;background:linear-gradient(135deg,#dbe7f5,#f5efe3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.fph span{font-size:64px;line-height:1}.fph small{color:var(--muted);font-size:13px}
+.fbd{padding:16px 20px}
+.ftag{display:inline-block;background:var(--ok);color:#fff;font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px;letter-spacing:.03em;text-transform:uppercase}
+.fbd h3{margin:10px 0 4px;font-family:var(--display);font-size:19px;line-height:1.3}
+.fpr{font-size:28px;font-weight:800;font-family:var(--display)}.fpr small{font-size:15px;color:var(--muted);font-weight:600;margin-inline-start:6px}
+html[dir=rtl] .fpr{text-align:right}
+.fbd .fw{color:var(--ok);font-weight:600;font-size:15px}
+.fwho{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:14px 20px;background:#fbfbfd}
+.fface{width:48px;height:48px;border-radius:50%;background:#fff7ea;color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-family:var(--display);font-size:20px;flex:none}
+.fwho b{display:block}.fwho span{color:var(--muted);font-size:14px}
+.lose{margin:10px 0 0}.lose .grid3 .card{border-color:#f3d2c8;background:#fffaf8}
+.lose .grid3 .card b{display:block;font-family:var(--display);font-size:18px;margin-bottom:6px}
+.final{margin:56px 0 30px;padding:40px 24px;border-radius:24px;background:#0f1d3a;color:#fff;text-align:center}
+.final h2{color:#fff;margin:0 0 8px}.final p{color:#cfd6e6;margin:0 auto 22px;font-size:17px;max-width:560px}
+.final .tgl{display:block;margin-top:16px;color:#ffd08a}
+@media(max-width:700px){.hsub{font-size:17px}.icons{gap:8px}.icons div{flex:1;flex-direction:column;gap:4px;text-align:center;font-size:13px}.fph{height:130px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "FindOrFree", "url": "https://findorfree.com/", "logo": "https://findorfree.com/favicon.png", "email": "support@findorfree.com", "@id": "https://findorfree.com/#org", "founder": {"@type": "Person", "name": "Yuri"}}, {"@type": "WebSite", "@id": "https://findorfree.com/#site", "url": "https://findorfree.com/", "name": "FindOrFree", "publisher": {"@id": "https://findorfree.com/#org"}, "inLanguage": ["en", "ru", "he", "es", "de"]}, {"@type": "Service", "name": "FindOrFree search service", "serviceType": "Search and research on request", "provider": {"@id": "https://findorfree.com/#org"}, "areaServed": "Worldwide", "description": "We find products, suppliers, homes, trusted pros and information in any country and language. Not found — full refund.", "offers": [{"@type": "Offer", "name": "Level 1 · Quick find", "price": "19", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Level 2 · Search with checks", "price": "39", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Level 3 · Deep search", "price": "89", "priceCurrency": "USD"}]}]}</script>
 </head>
@@ -245,21 +271,27 @@ h2{font-weight:800}
 <main class="wrap">
 <section class="hero">
   <div>
-    <a class="offer" href="#request" data-goatcounter-click="to-form-offer" data-i18n="offer">🎁 First 10 searches are free <small>· launch offer</small></a><br>
-    <div class="eyebrow"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M7 12h.01M17 12h.01"/></svg><span data-i18n="eyebrow"><b>First find free.</b> Pay from <b>$19</b> only if you like what we found.</span></div>
-    <h1 data-i18n="h1">Can't find it? <em>We will.</em></h1>
-    <p class="nolose" data-i18n="trust">✅ <b>Try it — you lose nothing.</b> No prepayment, no card. We show you the first find for free first. If it fits, then you decide. If we find nothing, you pay nothing.</p>
-    <p class="lead" data-i18n="lead">Tell us what you need — a product, a supplier, a contact, a price, a fact — in any language. A real person verifies the answer and sends it to you within hours. If we fail, you pay nothing.</p>
-    <p class="gline" data-i18n="gline">Searched Google, asked ChatGPT — and still nothing? Give us a chance: we'll find it, or you pay nothing.</p>
+    <div class="safe" data-i18n="safe" data-fb="eyebrow">✓ The search is paid, but you see the first find free, before paying</div>
+    <h1 data-i18n="h1">Rent an apartment abroad <em>without an agency.</em></h1>
+    <p class="hsub" data-i18n="hsub" data-fb="lead">We search in the country's own language. A cheaper supplier, a rare item, a doctor who speaks your language: we find those too.</p>
     <a class="cta" href="#request" data-goatcounter-click="to-form-hero" data-i18n="cta">Get your first find free →</a>
-    <div class="badges"><span class="badge" data-i18n="b1">Any language</span><span class="badge" data-i18n="b2">Human-verified</span><span class="badge" data-i18n="b3">Money-back guarantee</span></div>
+    <p class="under" data-i18n="under" data-fb="f_note">No card, no sign-up. We reply within an hour.</p>
+    <div class="icons"><div><i>🌍</i><span data-i18n="i1" data-fb="b1">30+ languages</span></div><div><i>👤</i><span data-i18n="i2" data-fb="b2">Checked by a person</span></div><div><i>↩️</i><span data-i18n="i3" data-fb="b3">Not found: 100% refund</span></div></div>
   </div>
-  <div class="glass">
-    <div class="q" data-i18n="demo_q">Request · Spanish</div>
-    <div class="msg" data-i18n="demo_msg">«Necesito un proveedor de azulejos porcelánicos en Turquía que envíe a Argentina, pedido mínimo bajo.»</div>
-    <div class="msg a"><span class="tag" data-i18n="demo_tag">Answer · 2 h 14 min</span><div data-i18n="demo_ans">3 verified manufacturers in Kütahya and Bilecik, English-speaking export contacts, minimum order from 1 pallet, indicative FOB prices, shipping options to Buenos Aires.</div></div>
-    <div class="q"><span class="typing"></span> <span data-i18n="demo_time">Working on the next request…</span></div>
+  <div class="fcard">
+    <div class="fph" aria-hidden="true"><span>🏠</span><small>bezrealitky.cz</small></div>
+    <div class="fbd"><span class="ftag" data-i18n="fc_tag" data-fb="fd_h">Found · 24 Nov</span>
+      <h3 data-i18n="fc_t">3-room apartment, 71 m², Prague-Karlín</h3>
+      <div class="fpr" dir="ltr"><span data-i18n="fc_pr">34,400 Kč</span><small data-i18n="fc_mo">/ month</small></div>
+      <div class="fw" data-i18n="fc_w">From the owner · no agency fee</div></div>
+    <div class="fwho"><div class="fface" aria-hidden="true" data-i18n="fc_ini">Y</div><div><b data-i18n="fc_who" data-fb="ab_h">Yuri, founder</b><span data-i18n="fc_whop" data-fb="b2">I read every request and check every find myself.</span></div></div>
   </div>
+</section>
+
+<section id="found">
+  <h2 data-i18n="fd_h">Found this week</h2><p class="sub" data-i18n="fd_sub">Real listings we found in other countries and languages. These are our own searches for our videos, not client orders. Some may already be sold.</p>
+  <div class="fgrid" id="foundlist"></div>
+  <p class="fcta"><a class="cta" href="#request" data-goatcounter-click="to-form-found" data-i18n="fd_cta">Want us to find yours? First find free →</a></p>
 </section>
 
 <section id="how">
@@ -267,12 +299,12 @@ h2{font-weight:800}
   <div class="grid3">
     <div class="card"><div class="n">1</div><h3 data-i18n="s1h">Describe what to find</h3><p data-i18n="s1p">Write it in your own words and language. Attach details, links, photos if you have them.</p></div>
     <div class="card"><div class="n">2</div><h3 data-i18n="s2h">See the first find — free</h3><p data-i18n="s2pf">We search and send you one found option in full: what it is, the price, where, the link. Free, no card needed.</p></div>
-    <div class="card"><div class="n">3</div><h3 data-i18n="s3h">Like it? Get all the options</h3><p data-i18n="s3p">Pay a fixed $19, $39 or $89 and get every option we found, checked by hand, with our pick. Nothing found = you pay nothing. The first 10 searches are free.</p></div>
+    <div class="card"><div class="n">3</div><h3 data-i18n="s3h">Like it? Get all the options</h3><p data-i18n="s3p">Pay a fixed $19, $39 or $89 and get every option we found, checked by hand, with our pick. Nothing found? You pay nothing.</p></div>
   </div>
 </section>
 
 <section id="request">
-  <h2 data-i18n="f_h">Start your search</h2><p class="sub" data-i18n="f_sub">Fill in the form. Within an hour we confirm by email, then send your first find free. You pay only if you want the rest.</p>
+  <h2 data-i18n="f_h">Tell us what to find</h2><p class="sub" data-i18n="f_sub">Fill in the form. Within an hour we confirm by email, then send your first find free. You pay only if you want the rest.</p>
   <form id="form" novalidate>
     <div id="formbody">
       <label class="step" for="req"><i>1</i><span data-i18n="f_req">What should we find? Be as specific as you can.</span></label>
@@ -311,26 +343,25 @@ h2{font-weight:800}
   </form>
 </section>
 
-<section id="found">
-  <h2 data-i18n="fd_h">Found this week</h2><p class="sub" data-i18n="fd_sub">Real listings we found in other countries and languages. These are our own searches for our videos, not client orders. Some may already be sold.</p>
-  <div class="fgrid" id="foundlist"></div>
-  <p class="fcta"><a class="cta" href="#request" data-goatcounter-click="to-form-found" data-i18n="fd_cta">Want us to find yours? First find free →</a></p>
-</section>
-
-<section id="about">
-  <div class="card about"><div class="n"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3 data-i18n="ab_h">Who's behind FindOrFree</h3><p data-i18n="ab_p">FindOrFree was founded and is run by Yuri. We search with AI tools and our own precise prompts, the kind most people can't write themselves, in the local language of each country. Yuri oversees every result before it goes to you. No secrets: AI does the heavy lifting, and a real person answers for the result.</p></div>
+<section class="lose" id="lose">
+  <h2 data-i18n="lose_h" data-own="1">What searching alone costs you</h2>
+  <div class="grid3">
+    <div class="card"><b data-i18n="lose1h" data-own="1">A month's rent to an agency</b><p data-i18n="lose1p" data-own="1">That is what agencies charge in many countries. With us there is no fee, just a fixed price you know before we start.</p></div>
+    <div class="card"><b data-i18n="lose2h" data-own="1">Evenings with 40 tabs open</b><p data-i18n="lose2p" data-own="1">Sites in a language you don't read. We search in the local language and send you one clear answer.</p></div>
+    <div class="card"><b data-i18n="lose3h" data-own="1">Money to scammers</b><p data-i18n="lose3p" data-own="1">Fake listings ask for a deposit before a viewing. We check every listing before you see it.</p></div>
+  </div>
 </section>
 
 <section id="pricing">
   <h2 data-i18n="pr_h">Search levels: you know what you pay for</h2><p class="sub" data-i18n="pr_sub">Describe your task and we'll tell you the level and price. You pay only after you've seen the first find. Not found? You pay nothing. Want to go deeper? Move up a level and pay only the difference.</p>
   <div class="grid3">
     <div class="card price" data-tier="simple"><h3 data-i18n="t1h">Level 1 · Quick find</h3><div class="amt">$19</div><p data-i18n="t1p">One specific thing, in open sources.</p><ul><li data-i18n="t1a">We search in your language and in English</li><li data-i18n="t1b">Answer within ~1 hour</li><li data-i18n="t1c">We check the contact is real and current</li></ul><p class="tex" data-i18n="t1e">E.g. a company's phone and website, where to buy an item, an answer to a specific question.</p></div>
-    <div class="card price" data-tier="standard"><span class="pop" data-i18n="pop">Most popular</span><h3 data-i18n="t2h">Level 2 · Search with checks</h3><div class="amt">$39</div><p data-i18n="t2p">Everything in Level 1, plus:</p><ul><li data-i18n="t2a">The country's local language, local sites and directories</li><li data-i18n="t2b">We check licence, reviews from several sites, price, language</li><li data-i18n="t2c">3–5 options compared, with our pick · ~3 hours</li></ul><p class="tex" data-i18n="t2e">E.g. a Russian-speaking doctor, lawyer or repairman abroad you can trust.</p></div>
+    <div class="card price" data-tier="standard"><span class="pop" data-i18n="pop">Our pick</span><h3 data-i18n="t2h">Level 2 · Search with checks</h3><div class="amt">$39</div><p data-i18n="t2p">Everything in Level 1, plus:</p><ul><li data-i18n="t2a">The country's local language, local sites and directories</li><li data-i18n="t2b">We check licence, reviews from several sites, price, language</li><li data-i18n="t2c">3–5 options compared, with our pick · ~3 hours</li></ul><p class="tex" data-i18n="t2e">E.g. a Russian-speaking doctor, lawyer or repairman abroad you can trust.</p></div>
     <div class="card price" data-tier="deep"><h3 data-i18n="t3h">Level 3 · Deep search</h3><div class="amt">$89</div><p data-i18n="t3p">Everything in Level 2, plus:</p><ul><li data-i18n="t3a">Several countries and languages at once</li><li data-i18n="t3b">Videos and comments on TikTok, YouTube, Instagram</li><li data-i18n="t3c">We write to companies directly · report within 24 h</li></ul><p class="tex" data-i18n="t3e">E.g. a rare item or part, a supplier, information Google and ChatGPT can't find.</p></div>
     <div class="card price" data-tier="project"><h3 data-i18n="t4h">Project</h3><div class="amt" style="font-size:30px;padding:8px 0" data-i18n="t4amt">from $300</div><p data-i18n="t4p">Everything in Level 3, and we stay with you until the result.</p><ul><li data-i18n="t4a">Correspondence, clarifications, several rounds</li><li data-i18n="t4b">Comparison table · price agreed before start</li><li data-i18n="t4c">Usually far less than an agent's commission</li></ul><p class="tex" data-i18n="t4e">E.g. an apartment or residence, relocation, a business supplier, a big purchase.</p></div>
   </div>
   <p class="how" data-i18n="pr_how"><b>How we search.</b> We go through the whole open internet: websites, directories, forums and, when needed, videos on TikTok, YouTube and Instagram, including what is said in them and what people write in the comments. With our own methods and AI we do in hours what would take you days and thousands of pages. Open sources only: no hacking, no private data.</p>
-  <p class="cmp" data-i18n="pr_cmp"><b>For comparison.</b> A relocation service in Spain asks about <b>€1,450</b> for a full rental search. With us a full Project is <b>from $300 — 5 times cheaper</b>, and the first find is free. <a href="/tips/rental-search-help-cost.html">Compare all options →</a></p>
+  <p class="cmp" data-i18n="pr_cmp"><b>For comparison.</b> A relocation service in Spain asks about <b>€1,450</b> for a full rental search. The same goal with us: a full Project <b>from $300, five times less money</b>. <a href="/tips/rental-search-help-cost.html">Compare all options →</a></p>
   <div class="trust">
     <div><b>30+</b><span data-i18n="tr1">languages we work in</span></div>
     <div><b>&lt;24h</b><span data-i18n="tr2">typical turnaround</span></div>
@@ -339,16 +370,20 @@ h2{font-weight:800}
   </div>
 </section>
 
+<section id="about">
+  <div class="card about"><div class="n"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3 data-i18n="ab_h">Who's behind FindOrFree</h3><p data-i18n="ab_p">We believe the thing you need shouldn't cost more just because its listing is in a foreign language. FindOrFree was founded and is run by Yuri. We search with AI tools and our own precise prompts, in the local language of each country. Yuri oversees every result before it goes to you. No secrets: AI does the heavy lifting, and a real person answers for the result.</p></div>
+</section>
 
 <section class="faq" id="faq">
   <h2 data-i18n="faq_h">Questions</h2>
   <details open><summary data-i18n="qreal">Is this real? Who will answer me?</summary><p data-i18n="areal">Yuri, the founder, reads every request and checks every answer before it's sent. You see the first find before paying anything, and if we find nothing you pay nothing.</p></details>
   <details><summary data-i18n="qf">How fast will I get an answer?</summary><p data-i18n="af">Level 1 usually within an hour, Level 2 in about 3 hours, Level 3 within 24 hours. We confirm your request by email within an hour.</p></details>
   <details><summary data-i18n="q1">What exactly do you do that Google can't?</summary><p data-i18n="a1">We search in languages you don't speak, on sites and marketplaces you've never heard of, call or email when needed, and verify what we find. You get one clear answer instead of 40 tabs.</p></details>
-  <details><summary data-i18n="q2">What if you can't find it? Refund rules</summary><p data-i18n="a2">Nothing found — 100% refund. Answer delivered with sources — no refund, but if something is inaccurate we fix it for free. And before you pay, we check that the task is realistic; if not, we say so and you pay nothing.</p></details>
+  <details><summary data-i18n="q2">What if you can't find it? Refund rules</summary><p data-i18n="a2">If we send an answer with sources, there is no refund, but we fix anything inaccurate at no extra cost. Before payment we check the task is realistic; if not, we say so at once. And if we find nothing, you get <b>100% of your money back</b>.</p></details>
   <details><summary data-i18n="q3">How do I pay?</summary><p data-i18n="a3">By card (Visa, Mastercard and more) through a secure payment link we send together with your first find. No account needed.</p></details>
   <details><summary data-i18n="q4">What won't you do?</summary><p data-i18n="a4">We don't look for private individuals' personal data, anything illegal, or medical/legal decisions that require a licensed professional. Everything else — ask.</p></details>
 </section>
+
 <section id="what">
   <h2 data-i18n="cat_h">Find anything — anywhere in the world</h2><p class="sub" data-i18n="cat_sub">Americans in the US, Europeans in Europe, Australians in Australia, anyone anywhere: we search locally, in the local language, and answer in yours.</p>
   <div class="grid4">
@@ -363,6 +398,13 @@ h2{font-weight:800}
 <section id="examples">
   <h2 data-i18n="ex_h">What people ask us to find</h2><p class="sub" data-i18n="ex_sub">Anything that can be found online — we find faster, in more languages, and double-check it.</p>
   <div class="ex" id="exlist"><span>A supplier of a specific part in Europe</span><span>The cheapest flight + hotel combo for exact dates</span><span>A Russian-speaking dentist in Berlin</span><span>Whether this company is real and trustworthy</span><span>A replacement for a discontinued product</span><span>Visa requirements for a specific passport &amp; route</span><span>Original price of an item sold to you abroad</span><span>An apartment rental agent in a city you don't know</span><span>Where a photo was taken</span><span>A manual for an old appliance in your language</span></div>
+</section>
+
+<section class="final" id="final">
+  <h2 data-i18n="fin_h" data-fb="f_h">Tell us what to find</h2>
+  <p data-i18n="fin_p" data-fb="f_note">The search is paid, but the first find is free. Like it? Then you decide. Nothing found? You pay nothing.</p>
+  <a class="cta" href="#request" data-goatcounter-click="to-form-final" data-i18n="cta">Get your first find free →</a>
+  <a class="tgl" href="https://t.me/findorfree_inbox_bot" target="_blank" rel="noopener" data-goatcounter-click="out-telegram-final" data-i18n="fin_tg" data-own="1">or message us on Telegram</a>
 </section>
 
 <section id="reviews">
@@ -386,6 +428,24 @@ h2{font-weight:800}
     </div>
   </form>
 </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </main>
 <a class="mcta" href="#request" data-goatcounter-click="to-form-sticky" data-i18n="mcta">First find free — start →</a>
 <script id="mcta-js">(function(){var b=document.querySelector(".mcta"),c=document.querySelector(".hero .cta"),f=document.getElementById("request");if(!b||!c||!f)return;function u(){var r=c.getBoundingClientRect(),q=f.getBoundingClientRect();b.classList.toggle("show",r.bottom<0&&!(q.top<innerHeight&&q.bottom>0))}addEventListener("scroll",u,{passive:true});u()})();</script>
@@ -442,7 +502,7 @@ en:{pr_cmp:"<b>For comparison.</b> A relocation service in Spain asks about <b>�
  how_h:"How it works",how_sub:"Three steps. No account, no app, no waiting on hold.",
  s1h:"Describe what to find",s1p:"Write it in your own words and language. Attach details, links, photos if you have them.",
  s2h:"See the first find — free",s2p:"$19, $39 or $89 depending on complexity. You know the price before we start. No hourly surprises.",
- s3h:"Like it? Get all the options",s3p:"Pay a fixed $19, $39 or $89 and get every option we found, checked by hand, with our pick. Nothing found = you pay nothing. The first 10 searches are free.",
+ s3h:"Like it? Get all the options",s3p:"Pay a fixed $19, $39 or $89 and get every option we found, checked by hand, with our pick. Nothing found = you pay nothing.",
  pr_h:"Search levels: you know what you pay for",pr_sub:"Describe your task and we'll tell you the level and price. You pay only after you've seen the first find. Not found? You pay nothing. Want to go deeper? Move up a level and pay only the difference.",pr_how:"<b>How we search.</b> We go through the whole open internet: websites, directories, forums and, when needed, videos on TikTok, YouTube and Instagram, including what is said in them and what people write in the comments. With our own methods and AI we do in hours what would take you days and thousands of pages. Open sources only: no hacking, no private data.",
  t1h:"Level 1 · Quick find",t1p:"One specific thing, in open sources.",t1a:"We search in your language and in English",t1b:"Answer within ~1 hour",t1c:"We check the contact is real and current",
  t2h:"Level 2 · Search with checks",t2p:"Everything in Level 1, plus:",t2a:"The country's local language, local sites and directories",t2b:"We check licence, reviews from several sites, price, language",t2c:"3–5 options compared, with our pick · ~3 hours",
@@ -477,7 +537,7 @@ ru:{pr_cmp:"<b>Для сравнения.</b> Служба переезда в �
  how_h:"Как это работает",how_sub:"Три шага. Без регистрации, без приложений, без ожидания на линии.",
  s1h:"Опишите, что найти",s1p:"Своими словами, на своём языке. Приложите детали, ссылки, фото, если есть.",
  s2h:"Смотрите первую находку бесплатно",s2p:"$19, $39 или $89 в зависимости от сложности. Цену вы знаете до начала работы. Никаких почасовых сюрпризов.",
- s3h:"Подходит? Откройте все варианты",s3p:"Оплатите фиксированные $19, $39 или $89 и получите все найденные варианты, проверенные вручную, с нашим советом. Ничего не нашли — вы ничего не платите. Первые 10 поисков бесплатно.",
+ s3h:"Подходит? Откройте все варианты",s3p:"Оплатите фиксированные $19, $39 или $89 и получите все найденные варианты, проверенные вручную, с нашим советом. Ничего не нашли — вы ничего не платите.",
  pr_h:"Уровни поиска: вы знаете, за что платите",pr_sub:"Опишите задачу, и мы скажем уровень и цену. Платите только после того, как увидите первую находку. Не нашли — ничего не платите. Хотите глубже — переходите на уровень выше и доплачиваете только разницу.",pr_how:"<b>Как мы ищем.</b> Мы проверяем весь открытый интернет: сайты, каталоги, форумы, а если нужно, и видео в TikTok, YouTube и Instagram, включая то, что в них говорят и что пишут в комментариях. Своими методами и с помощью ИИ мы за часы делаем то, на что у вас ушли бы дни и тысячи страниц. Только открытые источники: никаких взломов и закрытых данных.",
  t1h:"Уровень 1 · Быстрый поиск",t1p:"Одна конкретная вещь в открытых источниках.",t1a:"Ищем на вашем языке и на английском",t1b:"Ответ примерно за 1 час",t1c:"Проверяем, что контакт настоящий и актуальный",
  t2h:"Уровень 2 · Поиск с проверкой",t2p:"Всё из уровня 1, плюс:",t2a:"Местный язык страны, местные сайты и каталоги",t2b:"Проверяем лицензию, отзывы с разных сайтов, цену, язык",t2c:"3–5 вариантов со сравнением и нашим выбором · ~3 часа",
@@ -512,7 +572,7 @@ he:{pr_cmp:"<b>להשוואה.</b> שירות רילוקיישן בספרד גו
  how_h:"איך זה עובד",how_sub:"שלושה צעדים. בלי הרשמה, בלי אפליקציה, בלי להמתין על הקו.",
  s1h:"תארו מה למצוא",s1p:"במילים שלכם, בשפה שלכם. הוסיפו פרטים, קישורים, תמונות אם יש.",
  s2h:"רואים את הממצא הראשון בחינם",s2p:"₪69, ₪139 או ₪319 לפי המורכבות (כולל מע״מ). המחיר ידוע לפני שמתחילים. בלי הפתעות לפי שעה.",
- s3h:"מתאים? פותחים את כל האפשרויות",s3p:"משלמים מחיר קבוע של ₪69, ₪139 או ₪319 (כולל מע״מ) ומקבלים את כל האפשרויות שמצאנו, בדוקות ידנית, עם ההמלצה שלנו. לא מצאנו? לא משלמים כלום. 10 החיפושים הראשונים בחינם.",
+ s3h:"מתאים? פותחים את כל האפשרויות",s3p:"משלמים מחיר קבוע של ₪69, ₪139 או ₪319 (כולל מע״מ) ומקבלים את כל האפשרויות שמצאנו, בדוקות ידנית, עם ההמלצה שלנו. לא מצאנו? לא משלמים כלום.",
  pr_h:"רמות חיפוש: אתם יודעים על מה אתם משלמים",pr_sub:"תארו את המשימה ונגיד לכם את הרמה והמחיר. משלמים רק אחרי שרואים את הממצא הראשון. לא מצאנו? לא משלמים. רוצים לחפש לעומק? עוברים רמה ומשלמים רק את ההפרש.",pr_how:"<b>איך אנחנו מחפשים.</b> אנחנו עוברים על כל האינטרנט הפתוח: אתרים, מדריכים, פורומים, ובמידת הצורך גם סרטונים בטיקטוק, יוטיוב ואינסטגרם, כולל מה שנאמר בהם ומה שכותבים בתגובות. בשיטות שלנו ובעזרת בינה מלאכותית אנחנו עושים בשעות את מה שהיה לוקח לכם ימים ואלפי עמודים. רק מקורות פתוחים: בלי פריצות ובלי מידע פרטי.",
  t1h:"רמה 1 · חיפוש מהיר",t1p:"דבר אחד מסוים, במקורות פתוחים.",t1a:"מחפשים בשפה שלכם ובאנגלית",t1b:"תשובה תוך כשעה",t1c:"בודקים שאיש הקשר אמיתי ועדכני",
  t2h:"רמה 2 · חיפוש עם בדיקה",t2p:"כל מה שברמה 1, ובנוסף:",t2a:"בשפה המקומית של המדינה, באתרים ובמדריכים מקומיים",t2b:"בודקים רישיון, ביקורות מכמה אתרים, מחיר, שפה",t2c:"3–5 אפשרויות בהשוואה, עם ההמלצה שלנו · כ-3 שעות",
@@ -547,7 +607,7 @@ es:{pr_cmp:"<b>Para comparar.</b> Un servicio de reubicación en España cobra u
  how_h:"Cómo funciona",how_sub:"Tres pasos. Sin cuenta, sin app, sin esperas al teléfono.",
  s1h:"Describe qué buscar",s1p:"Con tus palabras y en tu idioma. Añade detalles, enlaces o fotos si los tienes.",
  s2h:"Mira el primer hallazgo gratis",s2p:"$19, $39 o $89 según la complejidad. Conoces el precio antes de empezar. Sin sorpresas por hora.",
- s3h:"¿Te sirve? Recibe todas las opciones",s3p:"Paga un precio fijo de $19, $39 o $89 y recibe todas las opciones encontradas, revisadas a mano, con nuestra recomendación. ¿No encontramos nada? No pagas nada. Las 10 primeras búsquedas son gratis.",
+ s3h:"¿Te sirve? Recibe todas las opciones",s3p:"Paga un precio fijo de $19, $39 o $89 y recibe todas las opciones encontradas, revisadas a mano, con nuestra recomendación. ¿No encontramos nada? No pagas nada.",
  pr_h:"Niveles de búsqueda: sabes por qué pagas",pr_sub:"Describe tu tarea y te diremos el nivel y el precio. Pagas solo después de ver el primer hallazgo. ¿No lo encontramos? No pagas nada. ¿Quieres ir más a fondo? Sube de nivel y paga solo la diferencia.",pr_how:"<b>Cómo buscamos.</b> Recorremos todo el internet abierto: webs, directorios, foros y, si hace falta, vídeos de TikTok, YouTube e Instagram, incluido lo que se dice en ellos y lo que la gente escribe en los comentarios. Con nuestros propios métodos e IA hacemos en horas lo que a ti te llevaría días y miles de páginas. Solo fuentes abiertas: sin hackeos ni datos privados.",
  t1h:"Nivel 1 · Búsqueda rápida",t1p:"Una cosa concreta, en fuentes abiertas.",t1a:"Buscamos en tu idioma y en inglés",t1b:"Respuesta en ~1 hora",t1c:"Comprobamos que el contacto es real y actual",
  t2h:"Nivel 2 · Búsqueda con verificación",t2p:"Todo lo del nivel 1, más:",t2a:"El idioma local del país, webs y directorios locales",t2b:"Verificamos licencia, reseñas de varios sitios, precio, idioma",t2c:"3–5 opciones comparadas, con nuestra elección · ~3 horas",
@@ -582,7 +642,7 @@ de:{pr_cmp:"<b>Zum Vergleich.</b> Ein Relocation-Service in Spanien verlangt run
  how_h:"So funktioniert es",how_sub:"Drei Schritte. Kein Konto, keine App, keine Warteschleife.",
  s1h:"Beschreiben Sie, was zu finden ist",s1p:"In Ihren Worten, in Ihrer Sprache. Details, Links, Fotos — falls vorhanden.",
  s2h:"Ersten Fund gratis ansehen",s2p:"$19, $39 oder $89 je nach Aufwand. Der Preis steht vor Beginn fest. Keine Stunden-Überraschungen.",
- s3h:"Passt es? Alle Optionen erhalten",s3p:"Zahlen Sie einen Festpreis von $19, $39 oder $89 und erhalten Sie alle gefundenen Optionen, von Hand geprüft, mit unserer Empfehlung. Nichts gefunden? Sie zahlen nichts. Die ersten 10 Suchen sind kostenlos.",
+ s3h:"Passt es? Alle Optionen erhalten",s3p:"Zahlen Sie einen Festpreis von $19, $39 oder $89 und erhalten Sie alle gefundenen Optionen, von Hand geprüft, mit unserer Empfehlung. Nichts gefunden? Sie zahlen nichts.",
  pr_h:"Suchstufen: Sie wissen, wofür Sie zahlen",pr_sub:"Beschreiben Sie Ihre Aufgabe, und wir nennen Ihnen Stufe und Preis. Sie zahlen erst, nachdem Sie den ersten Fund gesehen haben. Nicht gefunden? Sie zahlen nichts. Tiefer suchen? Eine Stufe höher gehen und nur die Differenz zahlen.",pr_how:"<b>So suchen wir.</b> Wir durchsuchen das gesamte offene Internet: Websites, Verzeichnisse, Foren und bei Bedarf auch Videos auf TikTok, YouTube und Instagram, einschließlich dessen, was darin gesagt und in den Kommentaren geschrieben wird. Mit eigenen Methoden und KI erledigen wir in Stunden, wofür Sie Tage und Tausende Seiten bräuchten. Nur offene Quellen: kein Hacking, keine privaten Daten.",
  t1h:"Stufe 1 · Schnellsuche",t1p:"Eine konkrete Sache, in offenen Quellen.",t1a:"Wir suchen in Ihrer Sprache und auf Englisch",t1b:"Antwort in ca. 1 Stunde",t1c:"Wir prüfen, ob der Kontakt echt und aktuell ist",
  t2h:"Stufe 2 · Suche mit Prüfung",t2p:"Alles aus Stufe 1, plus:",t2a:"Die Landessprache, lokale Websites und Verzeichnisse",t2b:"Wir prüfen Lizenz, Bewertungen mehrerer Seiten, Preis, Sprache",t2c:"3–5 Optionen im Vergleich, mit unserer Empfehlung · ca. 3 Std.",
@@ -645,7 +705,90 @@ function offerSwitch(){
   document.getElementById("sw_yes").onclick=()=>{hideSwitch(); setLang(c);};
   document.getElementById("sw_no").onclick=()=>{hideSwitch(); setLang("en");};
 }
-function t(k){return I18N[lang][k]??I18N.en[k]??"";}
+/* 29.11.2026 тексты по справочнику @businesss_pro (marketing/businesss_pro): резонанс/язык клиента, минус в начале и плюс в конце, без «дёшево», страх потери, «почему» сначала */
+const NEWTXT={
+en:{fc_ini:"Y",fc_pr:"34,400 Kč",safe:"✓ The search is paid, but you see the first find free, before paying",h1:"Rent an apartment abroad <em>without an agency.</em>",hsub:"We search in the country's own language. A cheaper supplier, a rare item, a doctor who speaks your language: we find those too.",under:"No card, no sign-up. We reply within an hour.",i1:"30+ languages",i2:"Checked by a person",i3:"Not found: 100% refund",
+ fc_tag:"Found · 24 Nov",fc_t:"3-room apartment, 71 m², Prague-Karlín",fc_mo:"/ month",fc_w:"From the owner · no agency fee",fc_who:"Yuri, founder",fc_whop:"I read every request and check every find myself.",
+ lose_h:"What searching alone costs you",lose1h:"A month's rent to an agency",lose1p:"That is what agencies charge in many countries. With us there is no fee, just a fixed price you know before we start.",lose2h:"Evenings with 40 tabs open",lose2p:"Sites in a language you don't read. We search in the local language and send you one clear answer.",lose3h:"Money to scammers",lose3p:"Fake listings ask for a deposit before a viewing. We check every listing before you see it.",
+ fin_h:"Tell us what to find",fin_p:"The search is paid, but the first find is free. Like it? Then you decide. Nothing found? You pay nothing.",fin_tg:"or message us on Telegram",
+ pop:"Our pick",f_h:"Tell us what to find",s3p:"Pay a fixed $19, $39 or $89 and get every option we found, checked by hand, with our pick. Nothing found? You pay nothing.",
+ pr_cmp:"<b>For comparison.</b> A relocation service in Spain asks about <b>€1,450</b> for a full rental search. The same goal with us: a full Project <b>from $300, five times less money</b>. <a href=\"/tips/rental-search-help-cost.html\">Compare all options →</a>",
+ a2:"If we send an answer with sources, there is no refund, but we fix anything inaccurate at no extra cost. Before payment we check the task is realistic; if not, we say so at once. And if we find nothing, you get <b>100% of your money back</b>.",
+ ab_p:"We believe the thing you need shouldn't cost more just because its listing is in a foreign language. FindOrFree was founded and is run by Yuri. We search with AI tools and our own precise prompts, in the local language of each country. Yuri oversees every result before it goes to you. No secrets: AI does the heavy lifting, and a real person answers for the result."},
+ru:{fc_ini:"Ю",fc_pr:"34 400 Kč",safe:"✓ Поиск платный, но первую находку вы видите бесплатно, до оплаты",h1:"Снять квартиру за границей <em>без агентства.</em>",hsub:"Ищем на местном языке страны. Поставщик дешевле, редкая вещь, врач на вашем языке — тоже найдём.",under:"Без карты и регистрации. Ответим в течение часа.",i1:"30+ языков",i2:"Проверяет человек",i3:"Не нашли — 100% возврат",
+ fc_tag:"Найдено · 24 ноя",fc_t:"Квартира 3+kk, 71 м², Прага-Карлин",fc_mo:"/ мес.",fc_w:"От хозяина · без комиссии агентства",fc_who:"Юрий, основатель",fc_whop:"Сам читаю каждую заявку и проверяю каждую находку.",
+ lose_h:"Что вы теряете, когда ищете сами",lose1h:"Месячную аренду агентству",lose1p:"Столько во многих странах берёт агентство. У нас комиссии нет, только фиксированная цена, которую вы знаете до начала.",lose2h:"Вечера с 40 вкладками",lose2p:"Сайты на языке, которого вы не знаете. Мы ищем на местном языке и присылаем один понятный ответ.",lose3h:"Деньги мошенникам",lose3p:"Фальшивые объявления просят залог до просмотра. Мы проверяем каждое объявление, прежде чем показать его вам.",
+ fin_h:"Расскажите, что найти",fin_p:"Поиск платный, но первая находка бесплатно. Понравится — решите сами. Не нашли — не платите.",fin_tg:"или напишите нам в Telegram",
+ pop:"Наш совет",f_h:"Расскажите, что найти",s3p:"Оплатите фиксированные $19, $39 или $89 и получите все найденные варианты, проверенные вручную, с нашим советом. Ничего не нашли — вы ничего не платите.",
+ pr_cmp:"<b>Для сравнения.</b> Служба переезда в Испании берёт около <b>€1 450</b> за полный поиск квартиры. Та же цель с нами: полный Проект <b>от $300, в 5 раз меньше денег</b>. <a href=\"/tips/rental-search-help-cost.html\">Сравнить все способы →</a>",
+ a2:"Если мы прислали ответ с источниками, возврата нет, но неточное доработаем без доплаты. До оплаты проверяем, реальна ли задача; если нет — говорим сразу. А если не нашли ничего — <b>100% денег назад</b>.",
+ ab_p:"Мы верим: нужная вещь не должна стоить дороже только потому, что объявление написано на чужом языке. FindOrFree основал и ведёт Юрий. Мы ищем с помощью ИИ и собственных точных промптов, на местном языке каждой страны. Юрий следит за каждым результатом, прежде чем он попадёт к вам. Без секретов: тяжёлую работу делает ИИ, а за результат отвечает живой человек."},
+uk:{fc_ini:"Ю",fc_pr:"34 400 Kč",safe:"✓ Пошук платний, але першу знахідку ви бачите безкоштовно, до оплати",h1:"Оренда квартири за кордоном <em>без посередника.</em>",hsub:"Шукаємо місцевою мовою країни. Дешевший постачальник, рідкісна річ, лікар, що говорить вашою мовою, — теж знайдемо.",under:"Без картки й реєстрації. Відповімо протягом години.",i1:"30+ мов",i2:"Перевіряє людина",i3:"Не знайшли — 100% повернення",
+ fc_tag:"Знайдено · 24 лис",fc_t:"Квартира 3+kk, 71 м², Прага-Карлін",fc_mo:"/ міс.",fc_w:"Від власника · без комісії агентства",fc_who:"Юрій, засновник",fc_whop:"Сам читаю кожну заявку й перевіряю кожну знахідку.",
+ lose_h:"Що ви втрачаєте, коли шукаєте самі",lose1h:"Місячну оренду агентству",lose1p:"Стільки в багатьох країнах бере агентство. У нас комісії немає, лише фіксована ціна, яку ви знаєте до початку.",lose2h:"Вечори з 40 вкладками",lose2p:"Сайти мовою, якої ви не знаєте. Ми шукаємо місцевою мовою й надсилаємо одну зрозумілу відповідь.",lose3h:"Гроші шахраям",lose3p:"Фальшиві оголошення просять завдаток до перегляду. Ми перевіряємо кожне оголошення, перш ніж показати його вам.",
+ fin_h:"Розкажіть, що знайти",fin_p:"Пошук платний, але перша знахідка безкоштовно. Сподобається — вирішите самі. Не знайшли — не платите.",fin_tg:"або напишіть нам у Telegram",
+ pop:"Наша порада",f_h:"Розкажіть, що знайти"},
+he:{fc_ini:"י",fc_pr:"34,400 Kč",safe:"✓ החיפוש בתשלום, אבל את הממצא הראשון רואים בחינם, לפני התשלום",h1:"דירה בחו״ל <em>בלי תיווך.</em>",hsub:"מחפשים בשפה המקומית של המדינה. ספק זול יותר, פריט נדיר, רופא שמדבר בשפה שלכם — גם את זה נמצא.",under:"בלי כרטיס אשראי ובלי הרשמה. נענה תוך שעה.",i1:"30+ שפות",i2:"אדם בודק",i3:"לא מצאנו — 100% החזר",
+ fc_tag:"נמצא · 24 בנוב׳",fc_t:"דירת 3 חדרים, 71 מ״ר, פראג-קרלין",fc_mo:"/ לחודש",fc_w:"מבעל הדירה · בלי עמלת תיווך",fc_who:"יורי, המייסד",fc_whop:"אני קורא כל בקשה ובודק כל ממצא בעצמי.",
+ lose_h:"מה מפסידים כשמחפשים לבד",lose1h:"שכר דירה חודשי לתיווך",lose1p:"זו עמלת התיווך במדינות רבות. אצלנו אין עמלה, רק מחיר קבוע שידוע לכם מראש.",lose2h:"ערבים עם 40 לשוניות",lose2p:"אתרים בשפה שאתם לא קוראים. אנחנו מחפשים בשפה המקומית ושולחים תשובה אחת ברורה.",lose3h:"כסף לנוכלים",lose3p:"מודעות מזויפות מבקשות פיקדון לפני צפייה. אנחנו בודקים כל מודעה לפני שאתם רואים אותה.",
+ fin_h:"ספרו לנו מה למצוא",fin_p:"החיפוש בתשלום, אבל הממצא הראשון בחינם. מתאים לכם — אתם מחליטים. לא מצאנו — לא משלמים.",fin_tg:"או כתבו לנו בטלגרם",
+ pop:"ההמלצה שלנו",f_h:"ספרו לנו מה למצוא",
+ pr_cmp:"<b>להשוואה.</b> שירות רילוקיישן בספרד גובה כ-<b>€1,450</b> על חיפוש דירה מלא. אותה מטרה אצלנו: פרויקט מלא <b>מ-₪1,090, פי 5 פחות כסף</b>. <a href=\"/tips/rental-search-help-cost.html\">השוואת כל הדרכים ←</a>"},
+es:{fc_ini:"Y",fc_pr:"34.400 Kč",safe:"✓ La búsqueda es de pago, pero el primer hallazgo lo ves gratis, antes de pagar",h1:"Alquila un piso en el extranjero <em>sin agencia.</em>",hsub:"Buscamos en el idioma del país. Un proveedor más barato, una pieza rara, un médico que habla tu idioma: también lo encontramos.",under:"Sin tarjeta ni registro. Respondemos en una hora.",i1:"30+ idiomas",i2:"Lo revisa una persona",i3:"No encontrado: 100% reembolso",
+ fc_tag:"Encontrado · 24 nov",fc_t:"Piso 3+kk, 71 m², Praga-Karlín",fc_mo:"/ mes",fc_w:"Del propietario · sin comisión de agencia",fc_who:"Yuri, fundador",fc_whop:"Leo cada solicitud y reviso cada hallazgo yo mismo.",
+ lose_h:"Lo que pierdes buscando solo",lose1h:"Un mes de alquiler para la agencia",lose1p:"Es lo que cobran las agencias en muchos países. Con nosotros no hay comisión, solo un precio fijo que conoces antes de empezar.",lose2h:"Tardes con 40 pestañas abiertas",lose2p:"Webs en un idioma que no lees. Buscamos en el idioma local y te enviamos una respuesta clara.",lose3h:"Dinero para estafadores",lose3p:"Los anuncios falsos piden fianza antes de la visita. Revisamos cada anuncio antes de enseñártelo.",
+ fin_h:"Cuéntanos qué buscar",fin_p:"La búsqueda es de pago, pero el primer hallazgo es gratis. ¿Te gusta? Tú decides. ¿No encontramos nada? No pagas.",fin_tg:"o escríbenos por Telegram",
+ pop:"Nuestra recomendación",f_h:"Cuéntanos qué buscar",
+ pr_cmp:"<b>Para comparar.</b> Un servicio de reubicación en España cobra unos <b>1.450 €</b> por una búsqueda completa de piso. El mismo objetivo con nosotros: un Proyecto completo <b>desde $300, cinco veces menos dinero</b>. <a href=\"/tips/rental-search-help-cost.html\">Comparar todas las opciones →</a>"},
+de:{fc_ini:"Y",fc_pr:"34.400 Kč",safe:"✓ Die Suche kostet, aber den ersten Fund sehen Sie gratis, vor der Zahlung",h1:"Wohnung im Ausland mieten <em>ohne Makler.</em>",hsub:"Wir suchen in der Landessprache. Ein günstigerer Lieferant, ein seltenes Teil, ein Arzt, der Ihre Sprache spricht: finden wir auch.",under:"Ohne Karte, ohne Anmeldung. Antwort innerhalb einer Stunde.",i1:"30+ Sprachen",i2:"Von Menschen geprüft",i3:"Nicht gefunden: 100% zurück",
+ fc_tag:"Gefunden · 24. Nov",fc_t:"3-Zimmer-Wohnung, 71 m², Prag-Karlín",fc_mo:"/ Monat",fc_w:"Vom Eigentümer · ohne Maklerprovision",fc_who:"Yuri, Gründer",fc_whop:"Ich lese jede Anfrage und prüfe jeden Fund selbst.",
+ lose_h:"Was Sie die Suche allein kostet",lose1h:"Eine Monatsmiete für den Makler",lose1p:"So viel verlangen Makler in vielen Ländern. Bei uns gibt es keine, nur einen Festpreis, den Sie vorher kennen.",lose2h:"Abende mit 40 offenen Tabs",lose2p:"Seiten in einer Sprache, die Sie nicht lesen. Wir suchen in der Landessprache und schicken Ihnen eine klare Antwort.",lose3h:"Geld für Betrüger",lose3p:"Falsche Inserate verlangen eine Kaution vor der Besichtigung. Wir prüfen jedes Inserat, bevor Sie es sehen.",
+ fin_h:"Sagen Sie uns, was wir finden sollen",fin_p:"Die Suche kostet, aber der erste Fund ist gratis. Gefällt er? Dann entscheiden Sie. Nichts gefunden? Sie zahlen nichts.",fin_tg:"oder schreiben Sie uns auf Telegram",
+ pop:"Unsere Empfehlung",f_h:"Sagen Sie uns, was wir finden sollen",
+ pr_cmp:"<b>Zum Vergleich.</b> Ein Relocation-Service in Spanien verlangt rund <b>1.450 €</b> für eine komplette Wohnungssuche. Dasselbe Ziel bei uns: ein komplettes Projekt <b>ab $300, fünfmal weniger Geld</b>. <a href=\"/tips/rental-search-help-cost.html\">Alle Optionen vergleichen →</a>"}
+};
+/* 29.11.2026 остальные языки главной (справочник @businesss_pro) + недостающие ключи */
+const NEWTXT2={
+uk:{cta:"Отримати першу знахідку безкоштовно →",mcta:"Перша знахідка безкоштовно — почати →",pr_cmp:"<b>Для порівняння.</b> Служба переїзду в Іспанії бере близько <b>€1 450</b> за повний пошук квартири. Та сама мета з нами: повний Проєкт <b>від $300, у 5 разів менше грошей</b>. <a href=\"/tips/rental-search-help-cost.html\">Порівняти всі способи →</a>",s2h:"Перша знахідка — безкоштовно",s2pf:"Ми шукаємо й надсилаємо один знайдений варіант повністю: що це, ціна, де, посилання. Картка не потрібна.",s3h:"Підходить? Відкрийте всі варіанти",s3p:"Сплатіть фіксовані $19, $39 або $89 і отримайте всі знайдені варіанти, перевірені вручну, з нашою порадою. Нічого не знайшли — нічого не платите.",f_btn:"Отримати першу знахідку",fd_cta:"Хочете, знайдемо ваше? Почати →",pr_sub:"Опишіть задачу, і ми скажемо рівень і ціну. Платите лише після того, як побачите першу знахідку. Хочете глибше — переходите на рівень вище й доплачуєте лише різницю.",f_sub:"Заповніть форму. Протягом години підтвердимо поштою, а потім надішлемо першу знахідку. Платите, лише якщо хочете решту варіантів.",f_note:"Картка зараз не потрібна. Платите лише після першої знахідки. Нічого не знайшли — $0.",fd_h:"Знайдено цього тижня",fd_sub:"Справжні оголошення, які ми знайшли в інших країнах та іншими мовами. Це наші власні пошуки для роликів, не замовлення клієнтів. Щось могли вже продати."},
+fr:{fc_ini:"Y",fc_pr:"34 400 Kč",safe:"✓ La recherche est payante, mais vous voyez la première trouvaille gratuitement, avant de payer",h1:"Louer un appartement à l'étranger <em>sans agence.</em>",hsub:"Nous cherchons dans la langue du pays. Un fournisseur moins cher, une pièce rare, un médecin qui parle votre langue : nous les trouvons aussi.",under:"Sans carte ni inscription. Réponse en moins d'une heure.",i1:"30+ langues",i2:"Vérifié par une personne",i3:"Rien trouvé : 100 % remboursé",
+ fc_tag:"Trouvé · 24 nov.",fc_t:"Appartement 3+kk, 71 m², Prague-Karlín",fc_mo:"/ mois",fc_w:"Du propriétaire · sans frais d'agence",fc_who:"Yuri, fondateur",fc_whop:"Je lis chaque demande et vérifie chaque trouvaille moi-même.",
+ lose_h:"Ce que vous perdez en cherchant seul",lose1h:"Un mois de loyer pour l'agence",lose1p:"C'est ce que prennent les agences dans de nombreux pays. Chez nous, pas de commission, seulement un prix fixe connu à l'avance.",lose2h:"Des soirées avec 40 onglets",lose2p:"Des sites dans une langue que vous ne lisez pas. Nous cherchons dans la langue locale et vous envoyons une réponse claire.",lose3h:"De l'argent pour des escrocs",lose3p:"Les fausses annonces demandent un dépôt avant la visite. Nous vérifions chaque annonce avant de vous la montrer.",
+ fin_h:"Dites-nous quoi trouver",fin_p:"La recherche est payante, mais la première trouvaille est gratuite. Elle vous plaît ? À vous de décider. Rien trouvé ? Vous ne payez rien.",fin_tg:"ou écrivez-nous sur Telegram",pop:"Notre conseil",f_h:"Dites-nous quoi trouver",
+ cta:"Recevoir la première trouvaille gratuitement →",mcta:"Première trouvaille gratuite — commencer →",pr_cmp:"<b>Pour comparer.</b> Un service de relocation en Espagne demande environ <b>1 450 €</b> pour une recherche complète. Le même objectif avec nous : un Projet complet <b>dès 300 $, cinq fois moins d'argent</b>. <a href=\"/tips/rental-search-help-cost.html\">Comparer toutes les options →</a>",s2h:"La première trouvaille — gratuite",s2pf:"Nous cherchons et vous envoyons une option trouvée en entier : ce que c'est, le prix, où, le lien. Sans carte.",s3h:"Ça vous convient ? Recevez toutes les options",s3p:"Payez un prix fixe de 19 $, 39 $ ou 89 $ et recevez toutes les options trouvées, vérifiées à la main, avec notre conseil. Rien trouvé ? Vous ne payez rien.",f_btn:"Recevoir ma première trouvaille",fd_cta:"On trouve la vôtre ? Commencer →",pr_sub:"Décrivez votre besoin, nous vous indiquons le niveau et le prix. Vous ne payez qu'après avoir vu la première trouvaille. Pour aller plus loin, passez au niveau supérieur en payant seulement la différence.",f_sub:"Remplissez le formulaire. Nous confirmons par e-mail en moins d'une heure, puis envoyons la première trouvaille. Vous ne payez que si vous voulez le reste.",f_note:"Pas de carte maintenant. Vous payez seulement après la première trouvaille. Rien trouvé = 0 $.",fd_h:"Trouvé cette semaine",fd_sub:"De vraies annonces trouvées dans d'autres pays et d'autres langues. Ce sont nos propres recherches pour nos vidéos, pas des commandes clients. Certaines sont peut-être déjà vendues."},
+it:{fc_ini:"Y",fc_pr:"34.400 Kč",safe:"✓ La ricerca è a pagamento, ma la prima scoperta la vedi gratis, prima di pagare",h1:"Affittare casa all'estero <em>senza agenzia.</em>",hsub:"Cerchiamo nella lingua del paese. Un fornitore più economico, un pezzo raro, un medico che parla la tua lingua: troviamo anche questi.",under:"Senza carta e senza registrazione. Rispondiamo entro un'ora.",i1:"30+ lingue",i2:"Verificato da una persona",i3:"Non trovato: rimborso 100%",
+ fc_tag:"Trovato · 24 nov",fc_t:"Appartamento 3+kk, 71 m², Praga-Karlín",fc_mo:"/ mese",fc_w:"Dal proprietario · senza commissione d'agenzia",fc_who:"Yuri, fondatore",fc_whop:"Leggo ogni richiesta e controllo ogni scoperta personalmente.",
+ lose_h:"Cosa perdi cercando da solo",lose1h:"Un mese d'affitto all'agenzia",lose1p:"È quanto chiedono le agenzie in molti paesi. Con noi niente commissione, solo un prezzo fisso che conosci prima di iniziare.",lose2h:"Serate con 40 schede aperte",lose2p:"Siti in una lingua che non leggi. Cerchiamo nella lingua locale e ti mandiamo una risposta chiara.",lose3h:"Soldi ai truffatori",lose3p:"Gli annunci falsi chiedono un deposito prima della visita. Controlliamo ogni annuncio prima di mostrartelo.",
+ fin_h:"Dicci cosa trovare",fin_p:"La ricerca è a pagamento, ma la prima scoperta è gratis. Ti piace? Decidi tu. Non troviamo nulla? Non paghi.",fin_tg:"o scrivici su Telegram",pop:"Il nostro consiglio",f_h:"Dicci cosa trovare",
+ cta:"Ricevi la prima scoperta gratis →",mcta:"Prima scoperta gratis — inizia →",pr_cmp:"<b>Per confronto.</b> Un servizio di relocation in Spagna chiede circa <b>1.450 €</b> per una ricerca casa completa. Lo stesso obiettivo con noi: un Progetto completo <b>da $300, cinque volte meno soldi</b>. <a href=\"/tips/rental-search-help-cost.html\">Confronta tutte le opzioni →</a>",s2h:"La prima scoperta — gratis",s2pf:"Cerchiamo e ti inviamo un'opzione trovata completa: cos'è, il prezzo, dove, il link. Senza carta.",s3h:"Ti va bene? Ricevi tutte le opzioni",s3p:"Paga un prezzo fisso di $19, $39 o $89 e ricevi tutte le opzioni trovate, verificate a mano, con il nostro consiglio. Non troviamo nulla? Non paghi nulla.",f_btn:"Ricevi la mia prima scoperta",fd_cta:"Troviamo la tua? Inizia →",pr_sub:"Descrivi il compito e ti diciamo livello e prezzo. Paghi solo dopo aver visto la prima scoperta. Vuoi andare più a fondo? Passa al livello superiore pagando solo la differenza.",f_sub:"Compila il modulo. Entro un'ora confermiamo via email, poi inviamo la prima scoperta. Paghi solo se vuoi il resto.",f_note:"Nessuna carta ora. Paghi solo dopo la prima scoperta. Niente trovato = $0.",fd_h:"Trovato questa settimana",fd_sub:"Annunci veri trovati in altri paesi e lingue. Sono nostre ricerche per i video, non ordini di clienti. Qualcosa potrebbe essere già venduto."},
+pt:{fc_ini:"Y",fc_pr:"34.400 Kč",safe:"✓ A pesquisa é paga, mas vê o primeiro achado grátis, antes de pagar",h1:"Arrendar casa no estrangeiro <em>sem agência.</em>",hsub:"Pesquisamos na língua do país. Um fornecedor mais barato, uma peça rara, um médico que fala a sua língua: também encontramos.",under:"Sem cartão nem registo. Respondemos em menos de uma hora.",i1:"30+ línguas",i2:"Verificado por uma pessoa",i3:"Não encontrado: 100% devolvido",
+ fc_tag:"Encontrado · 24 nov",fc_t:"Apartamento 3+kk, 71 m², Praga-Karlín",fc_mo:"/ mês",fc_w:"Do proprietário · sem comissão de agência",fc_who:"Yuri, fundador",fc_whop:"Leio cada pedido e verifico cada achado pessoalmente.",
+ lose_h:"O que perde ao procurar sozinho",lose1h:"Um mês de renda para a agência",lose1p:"É o que as agências cobram em muitos países. Connosco não há comissão, só um preço fixo que conhece antes de começar.",lose2h:"Noites com 40 separadores abertos",lose2p:"Sites numa língua que não lê. Pesquisamos na língua local e enviamos uma resposta clara.",lose3h:"Dinheiro para burlões",lose3p:"Anúncios falsos pedem caução antes da visita. Verificamos cada anúncio antes de o mostrar.",
+ fin_h:"Diga-nos o que encontrar",fin_p:"A pesquisa é paga, mas o primeiro achado é grátis. Gostou? Decide você. Não encontrámos nada? Não paga.",fin_tg:"ou escreva-nos no Telegram",pop:"A nossa recomendação",f_h:"Diga-nos o que encontrar",
+ cta:"Receber o primeiro achado grátis →",mcta:"Primeiro achado grátis — começar →",pr_cmp:"<b>Para comparar.</b> Um serviço de relocalização em Espanha cobra cerca de <b>1.450 €</b> por uma pesquisa completa de casa. O mesmo objetivo connosco: um Projeto completo <b>desde $300, cinco vezes menos dinheiro</b>. <a href=\"/tips/rental-search-help-cost.html\">Comparar todas as opções →</a>",s2h:"O primeiro achado — grátis",s2pf:"Pesquisamos e enviamos uma opção encontrada completa: o que é, o preço, onde, o link. Sem cartão.",s3h:"Serve? Receba todas as opções",s3p:"Pague um preço fixo de $19, $39 ou $89 e receba todas as opções encontradas, verificadas à mão, com a nossa recomendação. Não encontrámos nada? Não paga nada.",f_btn:"Receber o meu primeiro achado",fd_cta:"Encontramos o seu? Começar →",pr_sub:"Descreva a tarefa e dizemos o nível e o preço. Só paga depois de ver o primeiro achado. Quer ir mais fundo? Suba de nível e pague só a diferença.",f_sub:"Preencha o formulário. Numa hora confirmamos por email e depois enviamos o primeiro achado. Só paga se quiser o resto.",f_note:"Sem cartão agora. Só paga depois do primeiro achado. Nada encontrado = $0.",fd_h:"Encontrado esta semana",fd_sub:"Anúncios reais que encontrámos noutros países e línguas. São pesquisas nossas para vídeos, não pedidos de clientes. Algo pode já estar vendido."},
+tr:{fc_ini:"Y",fc_pr:"34.400 Kč",safe:"✓ Arama ücretli, ama ilk bulguyu ödemeden önce ücretsiz görürsünüz",h1:"Yurt dışında ev kiralayın <em>emlakçısız.</em>",hsub:"Ülkenin kendi dilinde arıyoruz. Daha ucuz tedarikçi, nadir parça, dilinizi konuşan doktor: onları da buluruz.",under:"Kart yok, kayıt yok. Bir saat içinde yanıt veriyoruz.",i1:"30+ dil",i2:"Bir insan kontrol eder",i3:"Bulunamazsa: %100 iade",
+ fc_tag:"Bulundu · 24 Kas",fc_t:"3+kk daire, 71 m², Prag-Karlín",fc_mo:"/ ay",fc_w:"Ev sahibinden · emlakçı komisyonu yok",fc_who:"Yuri, kurucu",fc_whop:"Her talebi okur, her bulguyu kendim kontrol ederim.",
+ lose_h:"Tek başına aramanın size maliyeti",lose1h:"Emlakçıya bir aylık kira",lose1p:"Birçok ülkede emlakçılar bu kadar alır. Bizde komisyon yok, sadece baştan bildiğiniz sabit bir fiyat.",lose2h:"40 sekmeyle geçen akşamlar",lose2p:"Okuyamadığınız dilde siteler. Yerel dilde arar, size tek ve net bir yanıt göndeririz.",lose3h:"Dolandırıcılara giden para",lose3p:"Sahte ilanlar görmeden önce depozito ister. Her ilanı size göstermeden önce kontrol ederiz.",
+ fin_h:"Ne bulmamızı istediğinizi yazın",fin_p:"Arama ücretli, ama ilk bulgu ücretsiz. Beğendiniz mi? Karar sizin. Hiçbir şey bulamadık mı? Ödemezsiniz.",fin_tg:"ya da Telegram'dan yazın",pop:"Önerimiz",f_h:"Ne bulmamızı istediğinizi yazın",
+ cta:"İlk bulguyu ücretsiz alın →",mcta:"İlk bulgu ücretsiz — başla →",pr_cmp:"<b>Karşılaştırma için.</b> İspanya'da bir taşınma hizmeti tam ev araması için yaklaşık <b>1.450 €</b> istiyor. Bizimle aynı hedef: tam Proje <b>300 $'dan başlayarak, beş kat daha az para</b>. <a href=\"/tips/rental-search-help-cost.html\">Tüm seçenekleri karşılaştırın →</a>",s2h:"İlk bulgu — ücretsiz",s2pf:"Arar ve bulduğumuz bir seçeneği eksiksiz göndeririz: ne olduğu, fiyatı, yeri, bağlantısı. Kart gerekmez.",s3h:"Uygun mu? Tüm seçenekleri alın",s3p:"19 $, 39 $ veya 89 $ sabit ücret ödeyin, elle kontrol edilmiş tüm seçenekleri önerimizle birlikte alın. Hiçbir şey bulamadık mı? Hiçbir şey ödemezsiniz.",f_btn:"İlk bulgumu al",fd_cta:"Sizinkini bulalım mı? Başla →",pr_sub:"Görevinizi anlatın, seviyeyi ve fiyatı söyleyelim. Yalnızca ilk bulguyu gördükten sonra ödersiniz. Daha derin mi? Bir üst seviyeye geçin, sadece farkı ödeyin.",f_sub:"Formu doldurun. Bir saat içinde e-postayla onaylar, sonra ilk bulguyu göndeririz. Yalnızca geri kalanını isterseniz ödersiniz.",f_note:"Şimdi kart gerekmez. Yalnızca ilk bulgudan sonra ödersiniz. Bulunamadı = 0 $.",fd_h:"Bu hafta bulunanlar",fd_sub:"Başka ülkelerde ve dillerde bulduğumuz gerçek ilanlar. Videolarımız için kendi aramalarımız, müşteri siparişi değil. Bazıları satılmış olabilir."},
+ar:{fc_ini:"Y",fc_pr:"34,400 Kč",safe:"✓ البحث مدفوع، لكنك ترى أول نتيجة مجانًا، قبل الدفع",h1:"استأجر شقة في الخارج <em>بدون وسيط.</em>",hsub:"نبحث بلغة البلد نفسه. مورّد أرخص، قطعة نادرة، طبيب يتحدث لغتك: نجدها أيضًا.",under:"بدون بطاقة وبدون تسجيل. نرد خلال ساعة.",i1:"أكثر من 30 لغة",i2:"يتحقق منها إنسان",i3:"لم نجد: استرداد 100%",
+ fc_tag:"وُجدت · 24 نوفمبر",fc_t:"شقة 3+kk، ‏71 م²، براغ-كارلين",fc_mo:"/ شهريًا",fc_w:"من المالك · بدون عمولة وسيط",fc_who:"يوري، المؤسس",fc_whop:"أقرأ كل طلب وأتحقق من كل نتيجة بنفسي.",
+ lose_h:"ما تخسره عندما تبحث وحدك",lose1h:"إيجار شهر كامل للوسيط",lose1p:"هذا ما يأخذه الوسطاء في كثير من الدول. لدينا لا عمولة، فقط سعر ثابت تعرفه مسبقًا.",lose2h:"أمسيات مع 40 تبويبًا",lose2p:"مواقع بلغة لا تقرأها. نبحث باللغة المحلية ونرسل لك إجابة واحدة واضحة.",lose3h:"أموال للمحتالين",lose3p:"الإعلانات المزيفة تطلب عربونًا قبل المعاينة. نتحقق من كل إعلان قبل أن تراه.",
+ fin_h:"أخبرنا بما نبحث عنه",fin_p:"البحث مدفوع، لكن أول نتيجة مجانية. أعجبتك؟ القرار لك. لم نجد شيئًا؟ لا تدفع.",fin_tg:"أو راسلنا على تيليجرام",pop:"ننصح به",f_h:"أخبرنا بما نبحث عنه",
+ cta:"احصل على أول نتيجة مجانًا ←",mcta:"أول نتيجة مجانًا — ابدأ ←",pr_cmp:"<b>للمقارنة.</b> خدمة انتقال في إسبانيا تطلب نحو <b>1,450 €</b> لبحث كامل عن شقة. الهدف نفسه معنا: مشروع كامل <b>من 300 $، أي أقل بخمس مرات</b>. <a href=\"/tips/rental-search-help-cost.html\">قارن كل الخيارات ←</a>",s2h:"أول نتيجة — مجانًا",s2pf:"نبحث ونرسل لك خيارًا واحدًا كاملًا: ما هو، السعر، المكان، الرابط. بدون بطاقة.",s3h:"مناسب؟ احصل على كل الخيارات",s3p:"ادفع سعرًا ثابتًا 19 $ أو 39 $ أو 89 $ واحصل على كل الخيارات التي وجدناها، مفحوصة يدويًا، مع نصيحتنا. لم نجد شيئًا؟ لا تدفع شيئًا.",f_btn:"احصل على أول نتيجة",fd_cta:"نجد ما تبحث عنه؟ ابدأ ←",pr_sub:"صف مهمتك وسنخبرك بالمستوى والسعر. تدفع فقط بعد رؤية أول نتيجة. تريد أعمق؟ انتقل لمستوى أعلى وادفع الفرق فقط.",f_sub:"املأ النموذج. نؤكد بالبريد خلال ساعة، ثم نرسل أول نتيجة. تدفع فقط إذا أردت الباقي.",f_note:"لا حاجة لبطاقة الآن. تدفع فقط بعد أول نتيجة. لم نجد = 0 $.",fd_h:"وجدناه هذا الأسبوع",fd_sub:"إعلانات حقيقية وجدناها في دول ولغات أخرى. هذه عمليات بحث خاصة بنا لمقاطع الفيديو، وليست طلبات عملاء. ربما بيع بعضها."},
+zh:{fc_ini:"Y",fc_pr:"34,400 Kč",safe:"✓ 搜索是付费的，但第一个结果您可以在付款前免费查看",h1:"在国外租房，<em>不找中介。</em>",hsub:"我们用当地语言搜索。更便宜的供应商、稀有零件、说您语言的医生，也能找到。",under:"无需银行卡，无需注册。一小时内回复。",i1:"30+ 种语言",i2:"人工核实",i3:"找不到：100% 退款",
+ fc_tag:"已找到 · 11月24日",fc_t:"3+kk 公寓，71 平方米，布拉格-卡林",fc_mo:"/ 月",fc_w:"房东直租 · 无中介费",fc_who:"Yuri，创始人",fc_whop:"每个请求我都亲自阅读，每个结果我都亲自核实。",
+ lose_h:"自己找房的代价",lose1h:"给中介一个月房租",lose1p:"这是很多国家中介的收费。我们没有中介费，只有开始前就知道的固定价格。",lose2h:"开着 40 个标签页的夜晚",lose2p:"网站用的是您看不懂的语言。我们用当地语言搜索，给您一个清楚的答案。",lose3h:"钱落入骗子手中",lose3p:"假房源在看房前就要押金。每个房源我们都先核实再给您看。",
+ fin_h:"告诉我们要找什么",fin_p:"搜索是付费的，但第一个结果免费。喜欢吗？由您决定。没找到？不用付钱。",fin_tg:"或在 Telegram 上联系我们",pop:"我们推荐",f_h:"告诉我们要找什么",
+ cta:"免费获取第一个结果 →",mcta:"第一个结果免费 — 开始 →",pr_cmp:"<b>对比一下。</b>西班牙的搬迁服务完整找房约收 <b>1,450 €</b>。同样的目标，我们的完整项目 <b>300 美元起，花费少五倍</b>。<a href=\"/tips/rental-search-help-cost.html\">比较所有方式 →</a>",s2h:"第一个结果 — 免费",s2pf:"我们搜索并完整发送一个找到的选项：是什么、价格、地点、链接。无需银行卡。",s3h:"合适吗？获取全部选项",s3p:"支付固定的 19、39 或 89 美元，获得我们找到的全部选项，人工核实并附上我们的推荐。没找到？分文不收。",f_btn:"获取我的第一个结果",fd_cta:"帮您也找一个？开始 →",pr_sub:"描述您的需求，我们告诉您级别和价格。看到第一个结果后才付款。想更深入？升级只需补差价。",f_sub:"填写表格。一小时内邮件确认，然后发送第一个结果。只有想要其余结果时才付款。",f_note:"现在无需银行卡。看到第一个结果后才付款。没找到 = 0 美元。",fd_h:"本周找到",fd_sub:"我们在其他国家、用其他语言找到的真实房源和商品。这是我们为视频做的搜索，不是客户订单。有些可能已售出。"},
+ja:{fc_ini:"Y",fc_pr:"34,400 Kč",safe:"✓ 検索は有料ですが、最初の発見は支払い前に無料でご覧いただけます",h1:"海外の部屋探しを<em>仲介なしで。</em>",hsub:"その国の言葉で探します。もっと安い仕入れ先、希少な部品、あなたの言葉を話す医師も見つけます。",under:"カード不要・登録不要。1時間以内に返信します。",i1:"30以上の言語",i2:"人が確認",i3:"見つからなければ全額返金",
+ fc_tag:"発見 · 11月24日",fc_t:"3+kk アパート、71㎡、プラハ・カルリーン",fc_mo:"/ 月",fc_w:"オーナー直接 · 仲介手数料なし",fc_who:"ユーリ、創業者",fc_whop:"すべての依頼を読み、すべての発見を自分で確認します。",
+ lose_h:"自分で探すと失うもの",lose1h:"仲介に家賃1か月分",lose1p:"多くの国で仲介業者が取る額です。私たちは手数料なし、開始前にわかる固定料金だけです。",lose2h:"タブ40個を開いた夜",lose2p:"読めない言語のサイト。私たちは現地の言葉で探し、わかりやすい答えをひとつお送りします。",lose3h:"詐欺師に渡るお金",lose3p:"偽物件は内見前に手付金を求めます。すべての物件を確認してからお見せします。",
+ fin_h:"探してほしいものを教えてください",fin_p:"検索は有料ですが、最初の発見は無料です。気に入ったら、あなたが決めてください。見つからなければ支払いは不要です。",fin_tg:"または Telegram でご連絡ください",pop:"おすすめ",f_h:"探してほしいものを教えてください",
+ cta:"最初の発見を無料で受け取る →",mcta:"最初の発見は無料 — 始める →",pr_cmp:"<b>比較すると。</b>スペインの移住サポートは部屋探し一式で約 <b>1,450 €</b>。同じ目的で、私たちのプロジェクトは <b>300ドルから、5分の1の費用</b>です。<a href=\"/tips/rental-search-help-cost.html\">すべての方法を比較 →</a>",s2h:"最初の発見 — 無料",s2pf:"探して、見つけた候補をひとつ丸ごとお送りします：何か、価格、場所、リンク。カード不要。",s3h:"気に入ったら、すべての候補を",s3p:"19・39・89ドルの固定料金で、手作業で確認した全候補をおすすめ付きでお届けします。見つからなければ一切お支払い不要です。",f_btn:"最初の発見を受け取る",fd_cta:"あなたの探し物も見つけます — 始める →",pr_sub:"ご依頼内容を書いていただければ、レベルと価格をお伝えします。最初の発見を見てからお支払い。さらに深く探すなら、差額だけで上のレベルへ。",f_sub:"フォームにご記入ください。1時間以内にメールで確認し、最初の発見をお送りします。残りが欲しい場合のみお支払いください。",f_note:"今はカード不要。最初の発見の後にお支払い。見つからなければ0ドル。",fd_h:"今週見つけたもの",fd_sub:"他の国・他の言語で見つけた本物の掲載です。動画のための私たち自身の検索で、お客様の注文ではありません。売り切れの場合もあります。"}
+};
+for(const l in NEWTXT2){NEWTXT[l]=Object.assign(NEWTXT2[l],NEWTXT[l]||{});}
+function t(k){return (NEWTXT[lang]&&NEWTXT[lang][k])??I18N[lang][k]??NEWTXT.en[k]??I18N.en[k]??"";}
+function has(k){return !!((NEWTXT[lang]&&NEWTXT[lang][k])||I18N[lang][k]);}
 /* Примерная цена в местной валюте по часовому поясу посетителя. Оплата всё равно в USD (или ₪ в Израиле). Курсы примерные, обновлять раз в месяц. */
 const LOCAL={rates:{EUR:.86,GBP:.76,CZK:21,PLN:3.65,UAH:41.5,AED:3.67,CAD:1.39,AUD:1.53,NZD:1.7,BRL:5.4,MXN:18.6,CHF:.8,TRY:41,INR:88,SGD:1.3,JPY:150,SEK:9.5,NOK:10.1,DKK:6.4,HUF:340,RON:4.35,GEL:2.7,BGN:1.68,THB:33,ZAR:17.5,ARS:1400,CLP:950,COP:3900},
  tz:{"Europe/London":"GBP","Europe/Dublin":"EUR","Europe/Prague":"CZK","Europe/Warsaw":"PLN","Europe/Kyiv":"UAH","Europe/Kiev":"UAH","Asia/Dubai":"AED","Europe/Zurich":"CHF","Europe/Istanbul":"TRY","Asia/Kolkata":"INR","Asia/Calcutta":"INR","Asia/Singapore":"SGD","Asia/Tokyo":"JPY","Europe/Stockholm":"SEK","Europe/Oslo":"NOK","Europe/Copenhagen":"DKK","Europe/Budapest":"HUF","Europe/Bucharest":"RON","Asia/Tbilisi":"GEL","Europe/Sofia":"BGN","Asia/Bangkok":"THB","Africa/Johannesburg":"ZAR","America/Sao_Paulo":"BRL","America/Mexico_City":"MXN","America/Toronto":"CAD","America/Vancouver":"CAD","America/Montreal":"CAD","America/Edmonton":"CAD","America/Winnipeg":"CAD","America/Halifax":"CAD","America/Buenos_Aires":"ARS","America/Argentina/Buenos_Aires":"ARS","America/Santiago":"CLP","America/Bogota":"COP","Pacific/Auckland":"NZD"},
@@ -680,7 +823,8 @@ function renderFinds(){const pick=o=>o[lang]||o.en;let fmt;try{fmt=new Intl.Date
 function render(){
   const d=I18N[lang];
   document.documentElement.lang=lang; document.documentElement.dir=d.dir;
-  document.querySelectorAll("[data-i18n]").forEach(el=>{el.innerHTML=t(el.dataset.i18n);});
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n,fb=el.dataset.fb;if(fb){const own=has(k)||has(fb);el.style.display=own?"":"none";}el.innerHTML=(!has(k)&&fb&&has(fb))?t(fb):t(k);});
+  document.querySelectorAll("#lose").forEach(el=>{el.style.display=has("lose_h")?"":"none";});document.querySelectorAll("[data-own]").forEach(el=>{if(el.closest("#lose"))return;el.style.display=has(el.dataset.i18n)?"":"none";});
   renderFinds();
   document.getElementById("exlist").innerHTML=(d.ex||I18N.en.ex).map(x=>`<span>${x}</span>`).join("");
   const extra=Object.keys(I18N).filter(k=>!MAIN_LANGS.includes(k));
