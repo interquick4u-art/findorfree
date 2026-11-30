@@ -168,7 +168,7 @@ footer{background:#11161a;color:#9aa3a9;font-size:14px;text-align:center;padding
 </header>
 
 <section class="hero" id="top">
-  <img src="img/hero.jpg" alt="תקרה שבוצעה בפרויקט" fetchpriority="high">
+  <img src="img/hero.jpg" alt="תקרת עץ – פרויקט בנתיבות" fetchpriority="high">
   <div class="wrap">
     <div class="mark"><i></i><i></i><i></i></div>
     <div class="sub">י.ג. שיפוצים · עבודות גבס לקבלנים ולפרויקטים</div>
@@ -218,7 +218,7 @@ footer{background:#11161a;color:#9aa3a9;font-size:14px;text-align:center;padding
 <section class="band" id="projects" style="padding-top:0">
   <div class="wrap">
     <h2>מהשטח</h2>
-    <p class="lead">תמונות מפרויקטים אמיתיים, משלב הקונסטרוקציה ועד הגמר.</p>
+    <p class="lead">תמונות מפרויקטים אמיתיים, משלב הקונסטרוקציה ועד הגמר. בהן תקרות עץ וסינרים מפרויקט בנתיבות.</p>
     <div class="gal" id="gal"></div>
     <h3 style="margin-top:44px">סרטונים מהעבודה</h3>
     <div class="vids">
@@ -307,7 +307,7 @@ footer{background:#11161a;color:#9aa3a9;font-size:14px;text-align:center;padding
 <script>
 (function(){
   var gal=document.getElementById('gal'),h='';
-  for(var n=1;n<=16;n++){var f='img/w'+(n<10?'0':'')+n+'.jpg';h+='<a href="'+f+'" target="_blank" rel="noopener"><img src="'+f+'" alt="עבודת גבס מפרויקט" loading="lazy"></a>';}
+  for(var n=1;n<=16;n++){var f='img/w'+(n<10?'0':'')+n+'.jpg';var alt=[1,2,3,4,5,7].indexOf(n)>-1?'תקרת עץ וסינרים – פרויקט בנתיבות':'עבודת גבס מפרויקט';h+='<a href="'+f+'" target="_blank" rel="noopener"><img src="'+f+'" alt="'+alt+'" loading="lazy"></a>';}
   gal.innerHTML=h;
   var form=document.getElementById('joinForm'),err=document.getElementById('jErr');
   form.addEventListener('submit',function(e){
