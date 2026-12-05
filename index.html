@@ -132,6 +132,14 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 @media(max-width:620px){.hdr .nb.sm{display:none}}
 
 /* hero */
+
+.how-vid{padding:72px 20px 8px}
+.how-vid .hv-in{max-width:960px;margin:0 auto;text-align:center}
+.how-vid h2{margin:14px 0 26px}
+.hv-box{position:relative;border-radius:var(--rl);overflow:hidden;background:#0d1117;box-shadow:var(--sh2)}
+.hv-box video{display:block;width:100%;height:auto;max-height:78vh;background:#0d1117}
+.hv-snd{position:absolute;right:14px;top:14px;border:0;border-radius:999px;padding:10px 16px;font:600 14px/1 Inter,system-ui,sans-serif;background:rgba(251,250,248,.94);color:var(--ink);cursor:pointer;box-shadow:var(--sh1)}
+@media(max-width:700px){.how-vid{padding:48px 14px 0}}
 .heroA{padding:118px 0 0}
 .hA-top{text-align:center;max-width:900px}
 .heroA .h1{margin:26px 0 0}
@@ -423,6 +431,17 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
     <figure class="gcard zoomwrap rv" style="--d:540ms"><img src="img/doctor.webp" alt="" width="800" height="1067" loading="lazy"><figcaption data-i18n="n_g3">Doctor</figcaption></figure>
     <figure class="gcard gtall zoomwrap rv" style="--d:620ms"><img src="img/supplier.webp" alt="" width="800" height="1067" loading="lazy"><figcaption data-i18n="n_g4">Rare part</figcaption></figure>
     <figure class="gcard zoomwrap rv" style="--d:700ms"><img src="img/products.webp" alt="" width="800" height="1067" loading="lazy"><figcaption data-i18n="n_g5">Software</figcaption></figure>
+  </div>
+</section>
+
+<section class="how-vid" id="howvid">
+  <div class="hv-in">
+    <span class="eyebrow" id="hv-eb">How it works</span>
+    <h2 class="h2" id="hv-h">Write. We find. <em class="ser">Pay only if it fits.</em></h2>
+    <div class="hv-box">
+      <video id="hv-v" muted playsinline loop preload="none" controls controlslist="nodownload"></video>
+      <button type="button" class="hv-snd" id="hv-snd" data-goatcounter-click="video-sound">🔊 Sound</button>
+    </div>
   </div>
 </section>
 
@@ -1051,7 +1070,8 @@ document.addEventListener("click",e=>{
 /* Счётчик событий GoatCounter: заявка, отзыв, оплата. Ждём загрузки count.js до 10 с. */
 function gcEvent(name,tries){tries=tries||0;try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:name,title:name,event:true});return;}}catch(e){return;}if(tries<20)setTimeout(()=>gcEvent(name,tries+1),500);}
 
-async function sendForm(payload){
+/* Two independent channels: Web3Forms (limits bursts silently) and FormSubmit (backup). Sent = at least one accepted. */
+async function sendWeb3(payload){
   if(!CONFIG.web3formsKey) return false;
   try{
     const fd=new FormData();
@@ -1065,6 +1085,21 @@ async function sendForm(payload){
     let j={}; try{j=await r.json();}catch(_){}
     return r.ok && j.success!==false;
   }catch(err){return false;}
+}
+async function sendFormSubmit(payload){
+  try{
+    const body={_captcha:"false",_template:"table",_subject:payload._subject||"[FindOrFree] new message"};
+    Object.entries(payload).forEach(([k,v])=>{if(k!=="_subject") body[k]=v==null?"":String(v);});
+    const ctrl=new AbortController(); const tm=setTimeout(()=>ctrl.abort(),15000);
+    const r=await fetch("https://formsubmit.co/ajax/eefc74a729e16c47c95d939a6747411e",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body),signal:ctrl.signal});
+    clearTimeout(tm);
+    let j={}; try{j=await r.json();}catch(_){}
+    return r.ok && String(j.success)!=="false";
+  }catch(err){return false;}
+}
+async function sendForm(payload){
+  const res=await Promise.all([sendWeb3(payload),sendFormSubmit(payload)]);
+  return res[0]||res[1];
 }
 
 document.getElementById("form").addEventListener("submit",async e=>{
@@ -1129,6 +1164,31 @@ lang=detect(); render(); selTier("standard");
   s.onload=()=>{Object.assign(I18N,window.I18N_EXTRA||{}); extraReady=true; lang=detect(); render(); offerSwitch();};
   s.onerror=()=>{extraReady=true; render(); offerSwitch();};
   document.head.appendChild(s);})();
+
+(function(){
+  var B="/video/";
+  var V={ru:"how_ru",he:"how_he",en:"how_en"};
+  var T={ru:["Как это работает","Напишите. Мы находим. <em class=\"ser\">Платите, только если подошло.</em>","🔊 Звук"],
+         he:["איך זה עובד","כתבו. אנחנו מוצאים. <em class=\"ser\">משלמים רק אם מתאים.</em>","🔊 סאונד"],
+         en:["How it works","Write. We find. <em class=\"ser\">Pay only if it fits.</em>","🔊 Sound"]};
+  var v=document.getElementById("hv-v"),btn=document.getElementById("hv-snd"),cur="";
+  function apply(){
+    var k=V[lang]?lang:"en",tx=T[k];
+    document.getElementById("hv-eb").textContent=tx[0];
+    document.getElementById("hv-h").innerHTML=tx[1];
+    btn.textContent=v.muted?tx[2]:"🔇";
+    if(cur!==k){cur=k;var t=v.currentTime;v.src=B+V[k]+".mp4";v.muted=true;btn.textContent=tx[2];if(inView)v.play().catch(function(){});}
+  }
+  var inView=false;
+  btn.addEventListener("click",function(){v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(function(){});}apply2();});
+  function apply2(){var k=V[lang]?lang:"en";btn.textContent=v.muted?T[k][2]:"🔇";}
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(e){inView=e[0].isIntersecting;if(inView){v.play().catch(function(){});}else{v.pause();}},{threshold:.4}).observe(v);
+  }
+  var _r=window.render; 
+  window.render=function(){_r.apply(this,arguments);apply();};
+  apply();
+})();
 </script>
 <script id="paid-js">
 /* Возврат со страницы оплаты PayPlus: ?paid=1 — успех, ?paid=0 — не прошло */
