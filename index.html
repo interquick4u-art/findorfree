@@ -1044,7 +1044,8 @@ document.addEventListener("click",e=>{
 /* Счётчик событий GoatCounter: заявка, отзыв, оплата. Ждём загрузки count.js до 10 с. */
 function gcEvent(name,tries){tries=tries||0;try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:name,title:name,event:true});return;}}catch(e){return;}if(tries<20)setTimeout(()=>gcEvent(name,tries+1),500);}
 
-async function sendForm(payload){
+/* Two independent channels: Web3Forms (limits bursts silently) and FormSubmit (backup). Sent = at least one accepted. */
+async function sendWeb3(payload){
   if(!CONFIG.web3formsKey) return false;
   try{
     const fd=new FormData();
@@ -1058,6 +1059,21 @@ async function sendForm(payload){
     let j={}; try{j=await r.json();}catch(_){}
     return r.ok && j.success!==false;
   }catch(err){return false;}
+}
+async function sendFormSubmit(payload){
+  try{
+    const body={_captcha:"false",_template:"table",_subject:payload._subject||"[FindOrFree] new message"};
+    Object.entries(payload).forEach(([k,v])=>{if(k!=="_subject") body[k]=v==null?"":String(v);});
+    const ctrl=new AbortController(); const tm=setTimeout(()=>ctrl.abort(),15000);
+    const r=await fetch("https://formsubmit.co/ajax/eefc74a729e16c47c95d939a6747411e",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body),signal:ctrl.signal});
+    clearTimeout(tm);
+    let j={}; try{j=await r.json();}catch(_){}
+    return r.ok && String(j.success)!=="false";
+  }catch(err){return false;}
+}
+async function sendForm(payload){
+  const res=await Promise.all([sendWeb3(payload),sendFormSubmit(payload)]);
+  return res[0]||res[1];
 }
 
 document.getElementById("form").addEventListener("submit",async e=>{
