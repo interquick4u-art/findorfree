@@ -79,6 +79,7 @@ h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.032em;line-height:1.05}
 .nb .arr{transition:transform .35s var(--e)}
 .nb:hover .arr{transform:translateX(4px)}
 html[dir=rtl] .nb .arr{transform:scaleX(-1)}
+html[dir=rtl] .rcopen{margin:0 10px 0 0}
 html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 .nb.acc{background:var(--acc)}
 .nb.acc:hover{background:var(--acc2)}
@@ -167,6 +168,29 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 .blist li:before{content:"";position:absolute;inset-inline-start:0;top:7px;width:17px;height:17px;border-radius:50%;background:var(--accsoft)}
 .blist li:after{content:"";position:absolute;inset-inline-start:4.8px;top:12.3px;width:6px;height:3.4px;
   border-left:1.7px solid var(--acc);border-bottom:1.7px solid var(--acc);transform:rotate(-45deg)}
+.rimgwrap{position:relative}
+.row.rev .rimgwrap{order:2}
+.rescard{position:absolute;inset-inline-end:-22px;bottom:-30px;width:min(352px,84%);
+  background:var(--card);border-radius:var(--r);padding:18px 20px 16px;
+  box-shadow:inset 0 0 0 1px var(--line),0 22px 54px -26px rgba(13,17,23,.55);z-index:3}
+.rclab{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--acc);background:var(--accsoft);border-radius:999px;padding:4px 10px;margin-bottom:0;vertical-align:middle}
+.rcname{margin-top:11px;font-size:16px;font-weight:650;letter-spacing:-.018em;line-height:1.32}
+.rcrate{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:13.5px;color:var(--ink2);flex-wrap:wrap}
+.rcrate .st{color:#e0a01a;letter-spacing:1px;font-size:13px}
+.rcfacts{margin-top:8px;font-size:13.5px;color:var(--ink2);line-height:1.55}
+.rcopen{display:inline-block;margin:0 0 0 10px;vertical-align:middle;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.rclock{margin-top:8px;background:var(--sand);border-radius:14px;padding:11px 13px 12px;position:relative}
+.rclk{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);
+  padding-inline-start:18px;position:relative}
+.rclk:before{content:"";position:absolute;inset-inline-start:0;top:1px;width:11px;height:8px;border-radius:2px;
+  background:var(--acc);box-shadow:0 -4px 0 -1.5px transparent}
+.rclk:after{content:"";position:absolute;inset-inline-start:2.4px;top:-3.4px;width:6px;height:6px;border-radius:50%;
+  border:1.6px solid var(--acc);border-bottom-color:transparent}
+.rclt{margin-top:6px;font-size:13px;color:var(--ink2);line-height:1.5}
+.rclt2{margin-top:4px;font-size:13px;color:var(--ink3);line-height:1.5}
+.rcnote{margin:18px auto 0;max-width:720px;font-size:14px;color:var(--ink3);line-height:1.6}
+@media(max-width:900px){.rescard{position:static;width:auto;margin-top:16px}}
 .pcard{margin:32px 0 0;background:var(--card);border-radius:var(--r);padding:24px;
   box-shadow:inset 0 0 0 1px var(--line),0 16px 44px -28px rgba(13,17,23,.4);
   transition:transform .4s var(--e),box-shadow .4s var(--e)}
@@ -181,7 +205,8 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 @media(max-width:900px){
   .ribbon{padding:88px 0 0}
   .row{grid-template-columns:1fr;gap:26px;padding:0 20px}
-  .row.rev .rimg{order:0}
+  .row.rev .rimgwrap,.rimgwrap{order:0}
+  .rtxt{order:1}
   .rimg{aspect-ratio:4/3}
   .pcard{padding:20px}.pval{font-size:34px}
 }
@@ -405,12 +430,13 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
   <div class="wrap rhead">
     <span class="eyebrow rv" data-i18n="n_eyeb">What we find</span>
     <h2 class="h2 rv" style="--d:80ms" data-i18n="n_rh">Five tasks. Each with <em class="ser">a clear price</em>.</h2>
+    <p class="rcnote rv" style="--d:150ms" data-i18n="n_rc_note">This is how an answer looks. Before payment you see the ordinary open information. After payment you get our own checks, the contacts and all the details.</p>
   </div>
 
   <section class="row" id="s1">
-    <div class="rimg zoomwrap rv"><img src="img/apartment.webp" alt="" width="800" height="660" loading="lazy"></div>
+    <div class="rimgwrap"><div class="rimg zoomwrap rv"><img src="img/apartment.webp" alt="" width="800" height="660" loading="lazy"></div><div class="rescard rv" style="--d:300ms"><span class="rclab" data-i18n="n_rc_lab">Example</span><div class="rcopen" data-i18n="n_rc_open">Open now</div><div class="rcname" data-i18n="n_rc1_t">3 rooms, Florentin, Tel Aviv — ₪7,400/mo</div><div class="rcrate"><span class="st">★★★★★</span><span data-i18n="n_rc1_r">Agent 4.8 · 96 reviews (Google)</span></div><div class="rcfacts" data-i18n="n_rc1_f">Owner verified · contract in English · free from 1 January</div><div class="rclock"><div class="rclk" data-i18n="n_rc_paid">Opens after payment</div><div class="rclt" data-i18n="n_rc1_c">We checked: the owner, the price for the area, no hidden fees</div><div class="rclt2" data-i18n="n_rc_paid2">+ contacts, confirmations and all the details</div></div></div></div>
     <div class="rtxt">
-      <span class="num rv">01 / 05</span>
+      <span class="num rv" dir="ltr">01 / 05</span>
       <h3 class="h2 rv" style="--d:70ms" data-i18n="n_t1">Apartment<br>and moving</h3>
       <ul class="blist rv" style="--d:140ms"><li data-i18n="n_t1a">We pick options that fit your budget and area</li><li data-i18n="n_t1b">We check the owner, the contract and the payments</li><li data-i18n="n_t1c">We arrange the viewing and stay with you to the keys</li></ul>
       <div class="pcard rv" style="--d:210ms">
@@ -423,9 +449,9 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
   </section>
 
   <section class="row rev" id="s2">
-    <div class="rimg zoomwrap rv"><img src="img/master.webp" alt="" width="800" height="660" loading="lazy"></div>
+    <div class="rimgwrap"><div class="rimg zoomwrap rv"><img src="img/master.webp" alt="" width="800" height="660" loading="lazy"></div><div class="rescard rv" style="--d:300ms"><span class="rclab" data-i18n="n_rc_lab">Example</span><div class="rcopen" data-i18n="n_rc_open">Open now</div><div class="rcname" data-i18n="n_rc2_t">A. M. — plumber, Tel Aviv</div><div class="rcrate"><span class="st">★★★★★</span><span data-i18n="n_rc2_r">4.9 · 127 reviews (Google)</span></div><div class="rcfacts" data-i18n="n_rc2_f">12 years of experience · from ₪250 a visit · can come tomorrow before 12:00</div><div class="rclock"><div class="rclk" data-i18n="n_rc_paid">Opens after payment</div><div class="rclt" data-i18n="n_rc2_c">We checked: licence, reviews on 3 sites, price agreed in advance</div><div class="rclt2" data-i18n="n_rc_paid2">+ contacts, confirmations and all the details</div></div></div></div>
     <div class="rtxt">
-      <span class="num rv">02 / 05</span>
+      <span class="num rv" dir="ltr">02 / 05</span>
       <h3 class="h2 rv" style="--d:70ms" data-i18n="n_t2">Repairman<br>and services</h3>
       <ul class="blist rv" style="--d:140ms"><li data-i18n="n_t2a">Plumber, electrician, repairs, moving, cleaning</li><li data-i18n="n_t2b">We call and check: free now, the price, the reviews</li><li data-i18n="n_t2c">You get the contact and the time — just open the door</li></ul>
       <div class="pcard rv" style="--d:210ms">
@@ -438,9 +464,9 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
   </section>
 
   <section class="row" id="s3">
-    <div class="rimg zoomwrap rv"><img src="img/doctor.webp" alt="" width="800" height="660" loading="lazy"></div>
+    <div class="rimgwrap"><div class="rimg zoomwrap rv"><img src="img/doctor.webp" alt="" width="800" height="660" loading="lazy"></div><div class="rescard rv" style="--d:300ms"><span class="rclab" data-i18n="n_rc_lab">Example</span><div class="rcopen" data-i18n="n_rc_open">Open now</div><div class="rcname" data-i18n="n_rc3_t">Dr. L. K. — dentist, Russian and English, Jerusalem</div><div class="rcrate"><span class="st">★★★★★</span><span data-i18n="n_rc3_r">4.9 · 212 reviews (Google, Doctolib)</span></div><div class="rcfacts" data-i18n="n_rc3_f">18 years of experience · first visit ₪250 · a slot free on Thursday</div><div class="rclock"><div class="rclk" data-i18n="n_rc_paid">Opens after payment</div><div class="rclt" data-i18n="n_rc3_c">We checked: licence, reviews on 2 sites, languages, price</div><div class="rclt2" data-i18n="n_rc_paid2">+ contacts, confirmations and all the details</div></div></div></div>
     <div class="rtxt">
-      <span class="num rv">03 / 05</span>
+      <span class="num rv" dir="ltr">03 / 05</span>
       <h3 class="h2 rv" style="--d:70ms" data-i18n="n_t3">Doctor<br>and lawyer</h3>
       <ul class="blist rv" style="--d:140ms"><li data-i18n="n_t3a">We find a specialist who speaks your language</li><li data-i18n="n_t3b">We find out when they are free and what it costs</li><li data-i18n="n_t3c">We help you book and tell you what to bring</li></ul>
       <div class="pcard rv" style="--d:210ms">
@@ -453,9 +479,9 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
   </section>
 
   <section class="row rev" id="s4">
-    <div class="rimg zoomwrap rv"><img src="img/supplier.webp" alt="" width="800" height="660" loading="lazy"></div>
+    <div class="rimgwrap"><div class="rimg zoomwrap rv"><img src="img/supplier.webp" alt="" width="800" height="660" loading="lazy"></div><div class="rescard rv" style="--d:300ms"><span class="rclab" data-i18n="n_rc_lab">Example</span><div class="rcopen" data-i18n="n_rc_open">Open now</div><div class="rcname" data-i18n="n_rc4_t">Factory in Poland — 60×60 porcelain tile</div><div class="rcrate"><span data-i18n="n_rc4_r">Verified · 8 years on the market (company register)</span></div><div class="rcfacts" data-i18n="n_rc4_f">€6.40 per m² · from 500 m² · delivery in 18 days</div><div class="rclock"><div class="rclk" data-i18n="n_rc_paid">Opens after payment</div><div class="rclt" data-i18n="n_rc4_c">We checked: company register, samples, terms, references</div><div class="rclt2" data-i18n="n_rc_paid2">+ contacts, confirmations and all the details</div></div></div></div>
     <div class="rtxt">
-      <span class="num rv">04 / 05</span>
+      <span class="num rv" dir="ltr">04 / 05</span>
       <h3 class="h2 rv" style="--d:70ms" data-i18n="n_t4">Rare item<br>and supplier</h3>
       <ul class="blist rv" style="--d:140ms"><li data-i18n="n_t4a">A part that is “nowhere”, goods in bulk, the right factory</li><li data-i18n="n_t4b">We search warehouses, catalogues and the makers directly</li><li data-i18n="n_t4c">You get the price, the lead time and the delivery terms</li></ul>
       <div class="pcard rv" style="--d:210ms">
@@ -468,9 +494,9 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
   </section>
 
   <section class="row" id="s5">
-    <div class="rimg zoomwrap rv"><img src="img/products.webp" alt="" width="800" height="660" loading="lazy"></div>
+    <div class="rimgwrap"><div class="rimg zoomwrap rv"><img src="img/products.webp" alt="" width="800" height="660" loading="lazy"></div><div class="rescard rv" style="--d:300ms"><span class="rclab" data-i18n="n_rc_lab">Example</span><div class="rcopen" data-i18n="n_rc_open">Open now</div><div class="rcname" data-i18n="n_rc5_t">Where to buy the part and what it costs</div><div class="rcrate"><span data-i18n="n_rc5_r">3 sources checked</span></div><div class="rcfacts" data-i18n="n_rc5_f">Answer in about an hour · link to the shop · price and availability</div><div class="rclock"><div class="rclk" data-i18n="n_rc_paid">Opens after payment</div><div class="rclt" data-i18n="n_rc5_c">We checked: the shop is real, the price is current</div><div class="rclt2" data-i18n="n_rc_paid2">+ contacts, confirmations and all the details</div></div></div></div>
     <div class="rtxt">
-      <span class="num rv">05 / 05</span>
+      <span class="num rv" dir="ltr">05 / 05</span>
       <h3 class="h2 rv" style="--d:70ms" data-i18n="n_t5">Quick answer<br>and software</h3>
       <ul class="blist rv" style="--d:140ms"><li data-i18n="n_t5a">Where to buy cheaper, who to turn to, which program you need</li><li data-i18n="n_t5b">We compare prices and terms at several sellers</li><li data-i18n="n_t5c">A short answer with links — the same day</li></ul>
       <div class="pcard rv" style="--d:210ms">
