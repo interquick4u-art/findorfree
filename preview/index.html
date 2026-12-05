@@ -20,7 +20,8 @@
   --mx:1240px;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+section[id]{scroll-margin-top:86px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
   font-size:17px;line-height:1.55;letter-spacing:-.011em;
@@ -171,8 +172,9 @@ body.dk .hd:not(.sc) .btn.sm{background:rgba(255,255,255,.14);color:#fff;
 <section class="heroB hero" data-hero="B">
   <div class="bimg zoomwrap"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KNPb5B9emxUGRFEcUcJbr5ztqA/bb74607b-176d-4499-8d6b-6cc146b7ecc9.webp" alt=""></div>
   <div class="bscrim"></div>
-  <div class="wrap btop"><span class="nfnp dark rv" style="--d:60ms"><i class="dot"></i>No&nbsp;Find · No&nbsp;Pay</span></div>
+  <div class="wrap btop"></div>
   <div class="wrap bbot">
+    <div class="rv" style="--d:60ms"><span class="nfnp dark"><i class="dot"></i>No&nbsp;Find · No&nbsp;Pay</span></div>
     <h1 class="h1 rv" style="--d:160ms">Вы ищете.<br><em class="ser" style="font-style:italic">Мы находим.</em></h1>
     <p class="lead rv" style="--d:260ms">Жильё, мастера, врачи, редкие вещи, поставщики. Первый поиск — за наш счёт.</p>
     <div class="rv" style="--d:340ms"><a class="btn ghost" href="#f">Что вам найти?<svg class="arr" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
@@ -189,7 +191,7 @@ body.dk .hd:not(.sc) .btn.sm{background:rgba(255,255,255,.14);color:#fff;
 .bscrim{position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(180deg,rgba(13,17,23,.5) 0%,rgba(13,17,23,.12) 26%,rgba(13,17,23,.5) 62%,rgba(13,17,23,.88) 100%)}
 .btop,.bbot{position:relative;z-index:2}
-.heroB .h1{color:#fff;max-width:14ch}
+.heroB .h1{color:#fff;max-width:14ch;margin-top:20px}
 .heroB .lead{color:rgba(255,255,255,.82);margin:22px 0 32px;max-width:46ch}
 .brail{display:flex;flex-wrap:wrap;gap:0;margin:46px 0 0;border-top:1px solid rgba(255,255,255,.18);padding-top:16px}
 .brail a{font-size:14px;color:rgba(255,255,255,.72);padding:6px 20px 6px 0;margin-right:20px;
@@ -204,8 +206,6 @@ body.dk .hd:not(.sc) .btn.sm{background:rgba(255,255,255,.14);color:#fff;
 </style>
 <section class="heroC hero" data-hero="C">
   <div class="cglow"></div>
-  <div class="cstrip">
-    <div class="czoom zoomwrap"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KNPb5B9emxUGRFEcUcJbr5ztqA/2d9bd05b-b1e3-44cc-b10c-6cc9f0378195.webp" alt=""></div>
     <div class="czoom zoomwrap"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KNPb5B9emxUGRFEcUcJbr5ztqA/9a3cc61f-6560-414d-baf9-37824650af6c.webp" alt=""></div>
     <div class="czoom zoomwrap"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KNPb5B9emxUGRFEcUcJbr5ztqA/f4dbf710-7b5b-45e6-ad12-56e6b5d46825.webp" alt=""></div>
     <div class="czoom zoomwrap"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KNPb5B9emxUGRFEcUcJbr5ztqA/e90af646-52a0-42bd-9a95-f7e46714d0a8.webp" alt=""></div>
@@ -224,6 +224,8 @@ body.dk .hd:not(.sc) .btn.sm{background:rgba(255,255,255,.14);color:#fff;
       <span><i class="ck"></i>Не нашли — не платите</span>
     </div>
   </div>
+  <div class="cstrip">
+    <div class="czoom zoomwrap"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3KNPb5B9emxUGRFEcUcJbr5ztqA/2d9bd05b-b1e3-44cc-b10c-6cc9f0378195.webp" alt=""></div>
 </section>
 <style>
 .heroC{position:relative;padding:104px 0 0;overflow:hidden}
@@ -244,7 +246,7 @@ body.dk .hd:not(.sc) .btn.sm{background:rgba(255,255,255,.14);color:#fff;
 .ck{width:16px;height:16px;border-radius:50%;background:var(--accsoft);flex:0 0 auto;position:relative}
 .ck:after{content:"";position:absolute;left:4.6px;top:5px;width:6px;height:3.4px;
   border-left:1.7px solid var(--acc);border-bottom:1.7px solid var(--acc);transform:rotate(-45deg)}
-.cstrip{margin:66px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+.cstrip{margin:72px auto 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
   max-width:1480px;padding:0 28px}
 .czoom{aspect-ratio:4/3.1;box-shadow:var(--sh2)}
 .czoom:nth-child(2){transform:translateY(-22px)}
@@ -442,6 +444,8 @@ body.dk .hd:not(.sc) .btn.sm{background:rgba(255,255,255,.14);color:#fff;
 .frow .btn{flex:0 0 auto;padding:13px 22px}
 .ft{padding:34px 0 46px;font-size:13.5px;color:var(--ink3);text-align:center;letter-spacing:-.008em}
 .ft span{opacity:.75}
+.pcard{transition:transform .4s var(--e),box-shadow .4s var(--e)}
+.pcard:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--line),0 26px 56px -30px rgba(13,17,23,.5)}
 @media(prefers-reduced-motion:reduce){.rv{transition:none!important;opacity:1!important;transform:none!important}
   .zoomwrap img{transform:none!important;opacity:1!important}}
 </style>
