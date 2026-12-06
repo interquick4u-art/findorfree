@@ -146,6 +146,13 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 .hv-box video{display:block;width:100%;height:auto;max-height:78vh;background:#0d1117}
 .hv-snd{position:absolute;right:14px;top:14px;border:0;border-radius:999px;padding:10px 16px;font:600 14px/1 Inter,system-ui,sans-serif;background:rgba(251,250,248,.94);color:var(--ink);cursor:pointer;box-shadow:var(--sh1)}
 @media(max-width:700px){.how-vid{padding:48px 14px 0}}
+
+.ex-vid{padding:56px 20px 8px}
+.ex-vid .ev-in{max-width:760px;margin:0 auto;text-align:center}
+.ex-vid h2{margin:14px 0 26px}
+.ev-row{display:flex;gap:18px;justify-content:center}
+.ev-row video{width:calc(50% - 9px);max-width:340px;height:auto;aspect-ratio:9/16;border-radius:var(--rl);background:#fbfaf8;box-shadow:var(--sh2)}
+@media(max-width:700px){.ex-vid{padding:40px 14px 0}.ev-row{gap:10px}.ev-row video{width:calc(50% - 5px)}}
 .heroA{padding:118px 0 0}
 .hA-top{text-align:center;max-width:900px}
 .heroA .h1{margin:26px 0 0}
@@ -446,6 +453,16 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
     <div class="hv-box">
       <video id="hv-v" muted playsinline loop preload="none" controls controlslist="nodownload"></video>
       <button type="button" class="hv-snd" id="hv-snd" data-goatcounter-click="video-sound">🔊 Sound</button>
+    </div>
+  </div>
+</section>
+<section class="ex-vid" id="exvid">
+  <div class="ev-in">
+    <span class="eyebrow" id="ev-eb">In 12 seconds</span>
+    <h2 class="h2" id="ev-h">Two searches. <em class="ser">Zero risk.</em></h2>
+    <div class="ev-row">
+      <video id="ev-a" muted playsinline loop preload="none" poster="/video/ex_find_poster.jpg"></video>
+      <video id="ev-b" muted playsinline loop preload="none" poster="/video/ex_price_poster.jpg"></video>
     </div>
   </div>
 </section>
@@ -1193,6 +1210,17 @@ lang=detect(); render(); selTier("standard");
   var _r=window.render; 
   window.render=function(){_r.apply(this,arguments);apply();};
   apply();
+})();
+</script>
+<script>
+(function(){
+  var T={ru:["За 12 секунд","Два поиска. <em class=\"ser\">Ноль риска.</em>"],he:["ב-12 שניות","שני חיפושים. <em class=\"ser\">אפס סיכון.</em>"],en:["In 12 seconds","Two searches. <em class=\"ser\">Zero risk.</em>"]};
+  var a=document.getElementById("ev-a"),b=document.getElementById("ev-b"),cur="",on=false;
+  function apply(){var k=T[lang]?lang:"en";
+    document.getElementById("ev-eb").textContent=T[k][0];document.getElementById("ev-h").innerHTML=T[k][1];
+    if(cur!==k){cur=k;a.src="/video/ex_find_"+k+".mp4";b.src="/video/ex_price_"+k+".mp4";if(on){a.play().catch(function(){});b.play().catch(function(){});}}}
+  if("IntersectionObserver" in window){new IntersectionObserver(function(e){on=e[0].isIntersecting;[a,b].forEach(function(v){if(on)v.play().catch(function(){});else v.pause();});},{threshold:.4}).observe(document.getElementById("ev-a"));}
+  var _r2=window.render;window.render=function(){_r2.apply(this,arguments);apply();};apply();
 })();
 </script>
 <script id="paid-js">
