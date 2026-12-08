@@ -78,7 +78,7 @@ body.notes .note{display:block}
 .gcard div{padding:10px 12px;font-size:13px}.gcard b{display:block;font-size:14px}
 textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:16px;padding:14px;font:16px Inter;margin:12px 0;background:#fff;resize:vertical}
 .chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:13px;font-weight:500;margin:0 6px 8px 0;cursor:pointer}
-.foot{font-size:12px;color:var(--ink2);text-align:center;margin-top:30px}.foot a{color:var(--ink2)}
+.qh{font-weight:600;font-size:14px;margin:20px 0 8px}.qchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:12px 16px;font:600 15px Inter;margin:0 8px 8px 0;cursor:pointer}.qchip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.shut{display:flex;gap:12px;align-items:center;background:var(--warm);border-radius:16px;padding:10px;margin:8px 0}.shut b{display:block;font-size:14.5px}.shut span{font-size:12.5px;color:var(--ink2)}.shut svg{width:20px;height:20px;margin-left:auto;color:var(--ink2)}.shimg{width:56px;height:56px;border-radius:12px;background-size:cover;background-position:center;filter:blur(7px) brightness(.95);flex:none}.foot{font-size:12px;color:var(--ink2);text-align:center;margin-top:30px}.foot a{color:var(--ink2)}
 </style></head><body>
 <div class="demo"><span><b>ПРЕДПРОСМОТР.</b> Деньги не списываются, оплата — имитация.</span><button id="nt">Пояснения: выкл</button></div>
 <div class="wrap">
@@ -103,13 +103,25 @@ sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" 
 lk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
 const TILES=[['apt','key','Квартира','от $19','#e8f3ee','#0f6b4f',1],['master','wr','Мастер','от $19','#fdf0e3','#b4621a'],['doc','dr','Врач или юрист','от $39','#e9f0fb','#2a5fb0'],['part','pt','Редкая деталь','от $89','#f3ecf8','#7a4aa0'],['soft','sw','Программа','от $39','#eaf4f8','#1d7791'],['trip','gl','Отпуск','от $89','#fff3e0','#c47a00']];
 /* настоящие объявления (bezrealitky), фото по прямой ссылке */
-const P=[{n:'3+kk, 71 м², Карлин, Прага 8',m:'Прямо от хозяина · комиссии нет',c:['34 400 Kč','3+kk','Терраса'],p:'34 400 Kč',img:'https://api.bezrealitky.cz/media/cache/record_main/data/images/advert/1092k/1092980/1795549996-lahlaznusk-dsc02602-28kopie-29.jpg',url:'https://www.bezrealitky.cz/nemovitosti-byty-domy/1092980-nabidka-pronajem-bytu-sokolovska-praha',addr:'Sokolovská, Praha-Karlín',rows:[['Аренда','34 400 Kč / мес.'],['Услуги и энергия','2 500 + 1 800 Kč'],['Залог (возвращается)','68 800 Kč'],['Комиссия агентству','0 Kč, напрямую от хозяина'],['Площадь','71 м², терраса 4 м²']]},
-{n:'3+1, 105 м², Вршовице, Прага 10',m:'С мебелью · лифт, парковка',c:['36 000 Kč','3+1','Лифт'],p:'36 000 Kč',img:'https://api.bezrealitky.cz/media/cache/record_main/data/images/advert/949k/949890/1758983634-nmxjnkstvm-img-8264.jpg',url:'https://www.bezrealitky.cz/nemovitosti-byty-domy/949890-nabidka-pronajem-bytu-cernomorska-hlavni-mesto-praha',addr:'Černomořská, Praha-Vršovice',rows:[['Аренда','36 000 Kč / мес.'],['Услуги и энергия','5 000 + 1 000 Kč'],['Залог (возвращается)','40 000 Kč'],['Площадь','105 м², балкон 5 м²'],['Что есть','мебель, лифт, парковка']]}];
-const $=s=>document.querySelector(s),app=$('#app');let sel=+(sessionStorage.fofSel||0),paid=sessionStorage.fofPaid==='1',cur='home',topic='apt';
+const POOL=[
+{id:'1092980',slug:'nabidka-pronajem-bytu-sokolovska-praha',disp:'3+kk',m2:71,rent:34400,fee:4300,dep:68800,loc:'Карлин',addr:'Sokolovská, Praha-Karlín',img:'1092k/1092980/1795549996-lahlaznusk-dsc02602-28kopie-29.jpg',extra:'терраса 4 м², комиссии агентству нет'},
+{id:'949890',slug:'nabidka-pronajem-bytu-cernomorska-hlavni-mesto-praha',disp:'3+1',m2:105,rent:36000,fee:6000,dep:40000,loc:'Вршовице',addr:'Černomořská, Praha-Vršovice',img:'949k/949890/1758983634-nmxjnkstvm-img-8264.jpg',extra:'мебель, лифт, парковка, балкон 5 м²'},
+{id:'1097393',slug:'nabidka-pronajem-bytu-vondrousova-praha',disp:'3+1',m2:74,rent:28000,fee:6000,dep:28000,loc:'Řepy',addr:'Vondroušova, Praha-Řepy',img:'1097k/1097393/1796670327-opfmdanbit-pl-c3-a1nek.jpg',extra:''},
+{id:'1012917',slug:'nabidka-pronajem-bytu-druzstevni-ochoz-praha',disp:'3+1',m2:121,rent:30000,fee:9500,dep:50000,loc:'Michle',addr:'Družstevní ochoz, Praha-Michle',img:'1012k/1012917/1776248587-llenqixhrp-img-3455.jpg',extra:''},
+{id:'1097315',slug:'nabidka-pronajem-bytu-sazovicka-praha',disp:'3+kk',m2:83,rent:33000,fee:8000,dep:60000,loc:'Zličín',addr:'Sazovická, Praha-Zličín',img:'1097k/1097315/1796628418-gpeiyqejft-img-2119.jpg',extra:''},
+{id:'712632',slug:'nabidka-pronajem-bytu-stepanska-praha',disp:'3+1',m2:106,rent:35000,fee:6000,dep:60000,loc:'Nové Město',addr:'Štěpánská, Praha-Nové Město',img:'712k/712632/1648891919-skrnnptpsg.jpg',extra:''},
+{id:'1056685',slug:'nabidka-pronajem-bytu-klicanska-praha',disp:'4+kk',m2:84,rent:35000,fee:6768,dep:35000,loc:'Kobylisy',addr:'Klíčanská, Praha-Kobylisy',img:'1056k/1056685/1786984019-fabocerxkd-1786983884077-ueegj5d0tt.jpg',extra:''},
+{id:'661115',slug:'nabidka-pronajem-bytu-vinohradska-praha',disp:'3+1',m2:133,rent:39000,fee:4396,dep:86794,loc:'Vinohrady',addr:'Vinohradská, Praha-Vinohrady',img:'661k/661115/1673964869-layzgzudbo-phprkbzcj.jpg',extra:''}
+].map(o=>({...o,img:'https://api.bezrealitky.cz/media/cache/record_main/data/images/advert/'+o.img,url:'https://www.bezrealitky.cz/nemovitosti-byty-domy/'+o.id+'-'+o.slug}));
+const CHECKED='8 декабря';
+const K=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' Kč';
+let Q=JSON.parse(sessionStorage.fofQ||'{"city":"","budget":0,"rooms":""}');
+function matches(){return POOL.filter(o=>o.rent<=Q.budget&&o.disp.startsWith(Q.rooms)).sort((a,b)=>(a.rent+a.fee)-(b.rent+b.fee))}
+const $=s=>document.querySelector(s),app=$('#app');let paid=sessionStorage.fofPaid==='1',cur='home',topic='apt';
 /* ===== события (в бою — GoatCounter; здесь только консоль) ===== */
 function ev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true})}catch(e){}console.log('[event]',n)}
 const depth={};addEventListener('scroll',()=>{const p=Math.round((scrollY+innerHeight)/document.documentElement.scrollHeight*100);[25,50,75,100].forEach(d=>{if(p>=d&&!depth[cur+d]){depth[cur+d]=1;ev('scroll-'+cur+'-'+d)}})},{passive:true});
-const STL=['','1 из 4 · выберите задачу','2 из 4 · смотрите находку','3 из 4 · оплата','4 из 4 · всё открыто'];
+const STL=['','1 из 4 · выберите задачу','2 из 4 · три вопроса','3 из 4 · ваша находка','4 из 4 · всё открыто'];
 function setStep(n){document.querySelectorAll('#steps i').forEach((e,i)=>e.classList.toggle('on',i<n));$('#stl').textContent=STL[n]||''}
 function dock(html){const d=$('#dock');if(!html){d.style.display='none';return}d.style.display='block';$('#dockin').innerHTML=html}
 function go(h){location.hash=h}
@@ -130,7 +142,7 @@ app.innerHTML=`<div class="screen">
 <div class="note"><b>Что здесь:</b> первый экран сразу даёт обещание и кнопку. Цены нет, лишнего нет, 1 действие. Доверие — под кнопкой, история — ниже.</div>
 <div class="story" id="story"></div>
 <h2 style="margin-top:26px">Настоящие находки</h2><p class="sub" style="font-size:14px">Наши собственные поиски, не заказы клиентов. Объявления были живыми на дату проверки.</p>
-<div class="gallery">${P.map(o=>`<div class="gcard"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div><b>${o.n}</b>${o.p}</div></div>`).join('')}</div>
+<div class="gallery">${POOL.slice(0,2).map(o=>`<div class="gcard"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div><b>${o.disp}, ${o.loc}</b>${K(o.rent)}</div></div>`).join('')}</div>
 <div class="guar" style="margin-top:22px">${IC.sh}<div><b>Одна гарантия</b>Показали находку — вы видите её до оплаты. Открыли и она не подошла — вернём деньги за открытие. <i style="color:#7a5a00;font-size:11.5px">(формулировка — черновик, ждёт вашего «да»)</i></div></div>
 </div>`;renderStory();ev('view-home')}
 function pick(){cur='pick';setStep(1);dock('');
@@ -139,35 +151,45 @@ app.innerHTML=`<div class="screen"><button class="back" onclick="go('#')">← Н
 <div class="grid">${TILES.map(t=>`<button class="tile ${t[6]?'live':''}" style="background:${t[4]};color:${t[5]}" onclick="tile('${t[0]}')"><div class="ic">${IC[t[1]]}</div><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>
 <div class="note"><b>Что здесь:</b> шесть иконок, один тап. «Квартира» открывает настоящую находку. Остальные пока ведут в чат — настоящие находки добавим по мере готовности.</div>
 <div style="text-align:center;margin-top:18px"><a class="sub" href="#ask" style="color:var(--acc);font-weight:600;font-size:14.5px">Нет вашей темы? Опишите задачу</a></div></div>`;ev('view-pick')}
-function tile(t){ev('tile-'+t);topic=t;go(t==='apt'?'#find':'#ask')}
-function find(){cur='find';setStep(2);dock(`<button class="btn" onclick="openPay()">Открыть находку · ₪${CFG.priceILS}</button><div class="nt">≈ $${CFG.priceUSD} · не подошло — вернём деньги</div>`);
-app.innerHTML=`<div class="screen"><button class="back" onclick="go('#pick')">← Назад</button>
-<div><span class="flag">Образец: так выглядит ваша находка</span></div>
-<h1 style="font-size:34px;margin-top:14px">Квартира в вашем городе</h1><p class="sub">Вы описываете, что нужно. Мы находим живые объявления и показываем их вот так.</p>
-${P.map((o,i)=>`<div class="pv ${i==sel?'sel':''}" onclick="sel=${i};ev('preview-tap');find()"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div class="pt"><div class="pn">${o.n}</div><div class="pm">${o.m}</div><div class="blur">████████.cz · ██████ ██</div><div class="chips">${o.c.map(x=>`<i>${x}</i>`).join('')}</div></div></div>`).join('')}
-<div class="box"><div class="r"><span>Адрес и улица</span><span class="lock">Ulice 000/00</span></div><div class="r"><span>Ссылка на объявление</span><span class="lock">██████████</span></div><div class="r"><span>Контакт хозяина</span><span class="lock">+420 ███ ███ ███</span></div><div class="r"><span>Наша проверка</span><span class="lock">███████ ███</span></div></div>
-<div class="note"><b>Что здесь:</b> фото и цена настоящие, улица и источник размыты. Нажимаете «Открыть» — оплата в один тап, без почты и ожидания.</div>
-<div class="guar">${IC.sh}<div><b>Не подошло — вернём</b>Открыли находку и она не та, что вы искали: возвращаем ₪${CFG.priceILS}. <i style="color:#7a5a00;font-size:11.5px">(черновик)</i></div></div></div>`;ev('view-find')}
-function openPay(){ev('pay-open');const o=P[sel];$('#sheet').innerHTML=`<h3>Открыть находку</h3><div class="sum"><span>${o.n}</span><b>₪${CFG.priceILS}</b></div>
+function tile(t){ev('tile-'+t);topic=t;go(t==='apt'?'#quiz':'#ask')}
+function chip(k,v,l){return `<button class="qchip ${Q[k]==v?'on':''}" onclick="Q['${k}']=${typeof v==='number'?v:`'${v}'`};sessionStorage.fofQ=JSON.stringify(Q);ev('quiz-${k}');quiz()">${l}</button>`}
+function quiz(){cur='quiz';setStep(2);const ok=Q.city&&Q.budget&&Q.rooms;
+dock(`<button class="btn" ${ok?'':'disabled style="opacity:.45"'} onclick="${ok?"ev('quiz-done');go('#res')":'void 0'}">Показать мою находку</button><div class="nt">Без почты и регистрации</div>`);
+app.innerHTML=`<div class="screen"><button class="back" onclick="go('#pick')">← Назад</button><h1 style="font-size:34px">Три вопроса</h1><p class="sub">Чтобы мы нашли именно вашу квартиру.</p>
+<div class="qh">Город</div><div>${chip('city','prague','Прага')}${chip('city','tlv','Тель-Авив')}</div>
+<div class="qh">Бюджет в месяц</div><div>${chip('budget',30000,'до 30 000 Kč')}${chip('budget',35000,'до 35 000 Kč')}${chip('budget',40000,'до 40 000 Kč')}</div>
+<div class="qh">Комнат</div><div>${chip('rooms','2','2')}${chip('rooms','3','3')}${chip('rooms','4','4+')}</div>
+<div class="note"><b>Что здесь:</b> три тапа, никаких писем. Тель-Авив пока честно ведёт в чат: готовых находок там нет, мы их не выдумываем.</div></div>`}
+function res(){cur='res';if(!(Q.city&&Q.budget&&Q.rooms)){go('#quiz');return}setStep(3);
+if(Q.city==='tlv'){dock(`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('tlv-tg')">Описать в Telegram</a><div class="nt">Первая находка бесплатно. Нет находки, нет оплаты</div>`);
+app.innerHTML=`<div class="screen"><button class="back" onclick="go('#quiz')">← Назад</button><h1 style="font-size:34px">Тель-Авив: ищем под вас</h1><p class="sub">Готовых находок по Тель-Авиву у нас пока нет, и мы не показываем то, чего нет. Мы найдём вручную и покажем первую находку бесплатно.</p></div>`;ev('view-tlv');return}
+const m=matches();
+if(!m.length){dock(`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('nomatch-tg')">Попросить найти вручную</a><div class="nt">Нет находки, нет оплаты</div>`);
+app.innerHTML=`<div class="screen"><button class="back" onclick="go('#quiz')">← Изменить ответы</button><h1 style="font-size:34px">Готового под ваш запрос нет</h1><p class="sub">Под такие условия готовых вариантов сейчас нет. Мы найдём вручную. Нашли, вы увидите первым делом. Не нашли, вы ничего не платите.</p></div>`;ev('view-nomatch');return}
+const f=m[0],rest=m.length-1;
+dock(rest>0?`<button class="btn" onclick="openPay()">Открыть ещё ${rest} · ₪${CFG.priceILS}</button><div class="nt">≈ $${CFG.priceUSD} · откроются сразу, на этой странице</div>`:`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('more-tg')">Искать ещё варианты</a><div class="nt">Это единственный готовый вариант под ваши условия</div>`);
+app.innerHTML=`<div class="screen"><button class="back" onclick="go('#quiz')">← Изменить ответы</button><div><span class="flag">Нашли для вас ${m.length}. Показываем самую подходящую</span></div>
+<h1 style="font-size:32px;margin-top:14px">Вот ваша находка</h1>${full(f)}
+${rest>0?`<div class="story" style="margin-top:20px"><b style="font-size:17px">Ещё ${rest} под ваш запрос найдено</b><p class="sub" style="font-size:14.5px;margin:6px 0 12px">Показываем после оплаты. Выбирать между ними будете уже вы.</p>${m.slice(1,4).map((o,i)=>`<div class="shut"><div class="shimg" style="background-image:url(${o.img})"></div><div><b>Вариант ${i+2}</b><span>${o.disp} · улица закрыта</span></div>${IC.lk}</div>`).join('')}${rest>3?`<div class="fine" style="margin-top:8px">и ещё ${rest-3}</div>`:''}</div>`:''}
+<div class="note"><b>Что здесь:</b> бесплатная находка открыта полностью: адрес, условия и настоящая ссылка. Остальные закрыты, платят за них. Все данные настоящие, сняты ${CHECKED}.</div></div>`;ev('view-res')}
+function full(o){return `<div class="pv sel" style="flex-direction:column;align-items:stretch;padding:0;overflow:hidden"><img style="width:100%;height:190px;border-radius:0" referrerpolicy="no-referrer" src="${o.img}" alt=""><div style="padding:14px"><div class="pn" style="font-size:18px">${o.disp}, ${o.m2} м², ${o.loc}</div><div class="pm">${o.addr}</div><div class="chips"><i>${K(o.rent)} в месяц</i><i>+ платежи ${K(o.fee)}</i><i>залог ${K(o.dep)}</i></div>${o.extra?`<div class="pm" style="margin-top:8px">${o.extra}</div>`:''}<a class="btn" style="margin-top:12px;padding:13px;font-size:15px" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing')">Открыть объявление</a><div class="fine" style="margin-top:8px">Данные объявления на ${CHECKED}</div></div></div>`}
+function openPay(){ev('pay-open');const rest=matches().length-1;$('#sheet').innerHTML=`<h3>Открыть ещё ${rest}</h3><div class="sum"><span>Все варианты под ваш запрос</span><b>₪${CFG.priceILS}</b></div>
 <button class="pay ap" onclick="doPay('applepay')"> Pay</button><button class="pay gp" onclick="doPay('googlepay')">G Pay</button><button class="pay cd" onclick="doPay('card')">Картой</button>
-<div class="fine">Имитация. В бою здесь откроется защищённая страница оплаты PayPlus. Apple Pay показывается на iPhone, Google Pay на Android.</div>`;$('#sbg').classList.add('on')}
+<div class="fine">Имитация. В бою здесь откроется защищённая страница оплаты PayPlus. Apple Pay на iPhone, Google Pay на Android.</div>`;$('#sbg').classList.add('on')}
 $('#sbg').onclick=e=>{if(e.target.id==='sbg')$('#sbg').classList.remove('on')};
-function doPay(m){ev('pay-'+m);$('#sheet').innerHTML='<div class="spin"></div><div style="text-align:center;font-weight:600">Оплата…</div><div class="fine" style="margin-bottom:30px">имитация</div>';setTimeout(()=>{$('#sbg').classList.remove('on');paid=true;sessionStorage.fofPaid='1';sessionStorage.fofSel=sel;go('#done')},1300)}
-function done(){cur='done';if(!paid){go('#find');return}setStep(4);const o=P[sel];
-dock(`<a class="btn" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing')">Открыть объявление</a><div class="nt">Откроется страница объявления. Эта находка сохранена здесь</div>`);
+function doPay(m){ev('pay-'+m);$('#sheet').innerHTML='<div class="spin"></div><div style="text-align:center;font-weight:600">Оплата…</div><div class="fine" style="margin-bottom:30px">имитация</div>';setTimeout(()=>{$('#sbg').classList.remove('on');paid=true;sessionStorage.fofPaid='1';go('#done')},1300)}
+function done(){cur='done';if(!paid||!(Q.city&&Q.budget)){go('#res');return}setStep(4);const m=matches();
+dock(`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('viewing-tg')">Договориться о просмотре</a><div class="nt">Мы свяжемся с хозяевами и поедем с вами</div>`);
 app.innerHTML=`<div class="screen"><div style="text-align:center;margin-top:18px"><div style="width:64px;height:64px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 10px;color:var(--acc)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div></div>
-<h1 style="font-size:34px;text-align:center;margin-top:0">Находка открыта</h1><div class="story" style="margin:14px 0;border:2px solid var(--acc)"><b style="font-size:16px">Где ваша находка</b><p class="sub" style="font-size:14.5px;margin:6px 0 10px">Она хранится по вашей личной ссылке. Откройте её с любого телефона, когда нужно. Сохраните её сейчас:</p>
+<h1 style="font-size:34px;text-align:center;margin-top:0">Открыто: ${m.length}</h1>
+<div class="story" style="margin:14px 0;border:2px solid var(--acc)"><b style="font-size:16px">Где ваши находки</b><p class="sub" style="font-size:14.5px;margin:6px 0 10px">Они хранятся по вашей личной ссылке. Откройте её с любого телефона, когда нужно. Сохраните сейчас:</p>
 <div id="plink" style="background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12.5px;word-break:break-all;color:var(--acc2)"></div>
 <div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost" style="padding:12px;font-size:14px" onclick="copyLink()" id="cpb">Скопировать</button><a class="btn ghost" style="padding:12px;font-size:14px" id="shtg" target="_blank" rel="noopener" onclick="ev('save-telegram')">В Telegram</a><a class="btn ghost" style="padding:12px;font-size:14px" id="shml" onclick="ev('save-mail')">На почту</a></div>
 <div class="fine" style="margin-top:8px">В бою эту же ссылку сразу присылает чек об оплате на вашу почту.</div></div>
-<div class="pv sel"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div class="pt"><div class="pn">${o.n}</div><div class="pm">${o.m}</div><div class="chips">${o.c.map(x=>`<i>${x}</i>`).join('')}</div></div></div>
-<div class="box"><div class="r"><span>Адрес</span><span class="ok">${o.addr}</span></div>${o.rows.map(r=>`<div class="r"><span>${r[0]}</span><span style="text-align:right;font-weight:600">${r[1]}</span></div>`).join('')}</div>
-<a class="btn" style="margin:14px 0 8px" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing-inline')">Открыть объявление и записаться на просмотр</a>
-<div class="note"><b>Что здесь:</b> после оплаты размытие снимается, видны улица, полные условия и живая ссылка. Данные и ссылки в этом образце настоящие, проверены 8.12. В бою сюда добавится наша проверка и контакт, а ссылка на эту страницу придёт в Telegram.</div>
-<div class="story" style="margin-top:18px"><b style="font-size:16px">Нужны ещё варианты?</b><p class="sub" style="font-size:14.5px;margin:6px 0 14px">Дадим ещё 3–5 находок под ваши условия, а при необходимости возьмём весь проект: просмотры, договор, ключи.</p><a class="btn ghost" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('more-tg')">Написать в Telegram</a></div>
+${m.map(full).join('')}
+<div class="story"><b style="font-size:16px">Выбрали? Мы поедем с вами</b><p class="sub" style="font-size:14.5px;margin:6px 0 0">Свяжемся с хозяином, договоримся о просмотре, проверим договор и платежи, останемся до ключей. Весь проект от $300.</p></div>
 <div class="story"><b style="font-size:16px">Всё получилось?</b><p class="sub" style="font-size:14.5px;margin:6px 0 0">Через день спросим, как прошло. Ваш честный отзыв (хоть плохой) появится у нас как есть.</p></div></div>`;ev('view-done');initLink()}
-
-function plinkUrl(){let t=sessionStorage.fofTok;if(!t){t=Math.random().toString(36).slice(2,10);sessionStorage.fofTok=t}return location.origin+location.pathname+'#done-'+t+'-'+sel}
+function plinkUrl(){let t=sessionStorage.fofTok;if(!t){t=Math.random().toString(36).slice(2,10);sessionStorage.fofTok=t}return location.origin+location.pathname+'#done-'+t+'-'+Q.city+'-'+Q.budget+'-'+Q.rooms}
 function initLink(){const u=plinkUrl();document.getElementById('plink').textContent=u;document.getElementById('shtg').href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent('Моя находка FindOrFree');document.getElementById('shml').href='mailto:?subject='+encodeURIComponent('Моя находка FindOrFree')+'&body='+encodeURIComponent(u)}
 function copyLink(){const u=plinkUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}).finally(()=>{document.getElementById('cpb').textContent='Скопировано';ev('save-copy')})}
 function ask(){cur='ask';setStep(1);const names={master:'Мастер',doc:'Врач или юрист',part:'Редкая деталь',soft:'Программа',trip:'Отпуск'};
@@ -176,8 +198,8 @@ app.innerHTML=`<div class="screen"><button class="back" onclick="go('#pick')">�
 <div style="margin-top:14px"><span class="chip">Срочно</span><span class="chip">В моём городе</span><span class="chip">На моём языке</span><span class="chip">Подешевле</span></div>
 <textarea placeholder="Например: нужен сантехник в Тель-Авиве завтра до 12:00"></textarea>
 <div class="note"><b>Что здесь:</b> для тем, где настоящей находки на витрине ещё нет, человек пишет одной строкой и сразу попадает в чат. Никакой почты и «ответим в течение часа».</div></div>`;ev('view-ask')}
-const R={'':home,pick:pick,find:find,done:done,ask:ask};
-function route(){const h=location.hash.slice(1);if(h.startsWith('done-')){const m=h.split('-');paid=true;sel=+m[2]||0;sessionStorage.fofTok=m[1];sessionStorage.fofPaid='1';sessionStorage.fofSel=sel;done();scrollTo(0,0);return}$('#sbg').classList.remove('on');(R[location.hash.slice(1)]||home)();scrollTo(0,0)}
+const R={'':home,pick:pick,quiz:quiz,res:res,done:done,ask:ask};
+function route(){const h=location.hash.slice(1);if(h.startsWith('done-')){const m=h.split('-');paid=true;Q={city:m[2],budget:+m[3],rooms:m[4]};sessionStorage.fofQ=JSON.stringify(Q);sessionStorage.fofTok=m[1];sessionStorage.fofPaid='1';done();scrollTo(0,0);return}$('#sbg').classList.remove('on');(R[location.hash.slice(1)]||home)();scrollTo(0,0)}
 addEventListener('hashchange',route);
 $('#nt').onclick=()=>{document.body.classList.toggle('notes');$('#nt').textContent='Пояснения: '+(document.body.classList.contains('notes')?'вкл':'выкл')};
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>c.style.background='var(--soft)');
