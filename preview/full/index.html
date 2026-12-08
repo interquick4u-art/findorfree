@@ -8,23 +8,23 @@ html{scroll-behavior:smooth}
 body{font-family:Inter,system-ui,sans-serif;background:var(--warm);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45}
 .demo{position:sticky;top:0;z-index:90;background:#0d1117;color:#fff;font-size:12px;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .demo b{color:#7ee0b5}.demo button{background:#1f2933;color:#fff;border:0;border-radius:99px;padding:6px 11px;font:600 11.5px Inter;cursor:pointer}
-.wrap{max-width:520px;margin:0 auto;padding:0 18px 150px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,64px) 170px}
 .brand{display:flex;justify-content:space-between;align-items:center;padding:16px 0 0}
 .brand a{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .nf{background:var(--acc);color:#fff;font-weight:700;font-size:11px;padding:7px 12px;border-radius:99px;letter-spacing:.04em;box-shadow:0 8px 18px -10px var(--acc)}
 .steps{display:flex;gap:6px;margin:16px 0 0}.steps i{flex:1;height:4px;border-radius:9px;background:#e3e1db;transition:.4s}.steps i.on{background:var(--acc)}
 .stl{font-size:11.5px;color:var(--ink2);margin:6px 0 0;font-weight:500}
-h1{font:400 42px/1.0 "Instrument Serif",serif;letter-spacing:-.015em;margin:20px 0 10px}
+h1{font:400 clamp(40px,5.2vw,78px)/1.0 "Instrument Serif",serif;letter-spacing:-.015em;margin:20px 0 12px}
 h1 em{color:var(--acc)}
 h2{font:400 30px/1.05 "Instrument Serif",serif;margin:0 0 8px}
-.sub{color:var(--ink2);font-size:15.5px}
+.sub{color:var(--ink2);font-size:clamp(15.5px,1.5vw,20px)}
 .screen{animation:in .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .btn{display:block;width:100%;border:0;background:var(--acc);color:#fff;font:600 16.5px Inter;border-radius:16px;padding:17px;text-align:center;text-decoration:none;box-shadow:0 16px 28px -16px var(--acc);cursor:pointer}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
 .nt{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:9px}
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:14px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,248,243,0),var(--warm) 30%)}
-.dock>div{max-width:520px;margin:0 auto}
+.dock>div{max-width:680px;margin:0 auto}
 .trust{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .trust span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:600;display:flex;gap:6px;align-items:center}
 .trust svg{width:15px;height:15px;color:var(--acc)}
@@ -78,7 +78,31 @@ body.notes .note{display:block}
 .gcard div{padding:10px 12px;font-size:13px}.gcard b{display:block;font-size:14px}
 textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:16px;padding:14px;font:16px Inter;margin:12px 0;background:#fff;resize:vertical}
 .chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:13px;font-weight:500;margin:0 6px 8px 0;cursor:pointer}
-.qh{font-weight:600;font-size:14px;margin:20px 0 8px}.qchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:12px 16px;font:600 15px Inter;margin:0 8px 8px 0;cursor:pointer}.qchip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.shut{display:flex;gap:12px;align-items:center;background:var(--warm);border-radius:16px;padding:10px;margin:8px 0}.shut b{display:block;font-size:14.5px}.shut span{font-size:12.5px;color:var(--ink2)}.shut svg{width:20px;height:20px;margin-left:auto;color:var(--ink2)}.shimg{width:56px;height:56px;border-radius:12px;background-size:cover;background-position:center;filter:blur(7px) brightness(.95);flex:none}.foot{font-size:12px;color:var(--ink2);text-align:center;margin-top:30px}.foot a{color:var(--ink2)}
+.qh{font-weight:600;font-size:14px;margin:20px 0 8px}.qchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:12px 16px;font:600 15px Inter;margin:0 8px 8px 0;cursor:pointer}.qchip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.shut{display:flex;gap:12px;align-items:center;background:var(--warm);border-radius:16px;padding:10px;margin:8px 0}.shut b{display:block;font-size:14.5px}.shut span{font-size:12.5px;color:var(--ink2)}.shut svg{width:20px;height:20px;margin-left:auto;color:var(--ink2)}.shimg{width:56px;height:56px;border-radius:12px;background-size:cover;background-position:center;filter:blur(7px) brightness(.95);flex:none}.hero2{display:grid;gap:clamp(18px,4vw,64px);align-items:center}
+.cards{display:grid;gap:20px}
+.fcard{background:#fff;border:2px solid var(--acc);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(13,17,23,.6)}
+.fcard img{width:100%;height:clamp(210px,40vw,300px);object-fit:cover;display:block;background:#e9e6df}
+.fcard .fb{padding:clamp(16px,2.4vw,28px)}
+.fcard .fn{font-weight:600;font-size:clamp(18px,2vw,26px);line-height:1.2}
+.resgrid{display:grid;gap:22px}
+.qwrap{max-width:980px;margin:0 auto}
+.qchip{font-size:clamp(15px,1.5vw,19px)!important;padding:clamp(12px,1.4vw,18px) clamp(16px,2vw,28px)!important}
+.gcard img{height:clamp(130px,16vw,210px)}
+.wide{max-width:1100px;margin:0 auto}
+@media(min-width:900px){
+ .hero2{grid-template-columns:1.1fr .9fr}
+ .grid{grid-template-columns:repeat(3,1fr);gap:22px}.tile{min-height:220px;padding:26px}.tile .ic{width:64px;height:64px}.tile b{font-size:24px}.tile span{font-size:16px}
+ .gallery{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 0;padding:0;overflow:visible}.gcard{width:auto}
+ .resgrid{grid-template-columns:1.25fr .75fr;align-items:start}
+ .fcard img{height:clamp(260px,27vw,400px)}
+ .cards{grid-template-columns:repeat(auto-fill,minmax(460px,1fr))}
+ .sheet-bg{align-items:center}.sheet{border-radius:28px;max-width:500px;animation:fade .3s}
+ .story{padding:30px}.story p{font-size:18px}.story p.q{font-size:34px}
+ .btn{font-size:18px;padding:19px}
+ .back{font-size:15px}
+ .steps{margin-top:22px}
+}
+.foot{font-size:12px;color:var(--ink2);text-align:center;margin-top:30px}.foot a{color:var(--ink2)}
 </style></head><body>
 <div class="demo"><span><b>ПРЕДПРОСМОТР.</b> Деньги не списываются, оплата — имитация.</span><button id="nt">Пояснения: выкл</button></div>
 <div class="wrap">
@@ -136,18 +160,19 @@ el.innerHTML=`<div class="who"><div class="av">${slang==='ru'?'Ю':slang==='he'?
 
 function home(){cur='home';setStep(0);dock('<button class="btn" onclick="go(\'#pick\')">Что вам найти?</button><div class="nt">Сначала вы видите находку. Платите, только если она ваша</div>');
 app.innerHTML=`<div class="screen">
+<div class="hero2"><div>
 <h1>Мы находим то, что <em>не нашли вы</em>.</h1>
 <p class="sub">Квартиру, мастера, врача, редкую деталь. Вы говорите, что нужно, мы ищем на языке страны и показываем настоящую находку.</p>
 <div class="trust"><span>${IC.sh}No find · no pay</span><span>${IC.lk}Оплата картой, Apple Pay и Google Pay</span></div>
 <div class="note"><b>Что здесь:</b> первый экран сразу даёт обещание и кнопку. Цены нет, лишнего нет, 1 действие. Доверие — под кнопкой, история — ниже.</div>
-<div class="story" id="story"></div>
+</div><div class="story" id="story"></div></div>
 <h2 style="margin-top:26px">Настоящие находки</h2><p class="sub" style="font-size:14px">Наши собственные поиски, не заказы клиентов. Объявления были живыми на дату проверки.</p>
-<div class="gallery">${POOL.slice(0,2).map(o=>`<div class="gcard"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div><b>${o.disp}, ${o.loc}</b>${K(o.rent)}</div></div>`).join('')}</div>
+<div class="gallery">${POOL.slice(0,4).map(o=>`<div class="gcard"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div><b>${o.disp}, ${o.loc}</b>${K(o.rent)}</div></div>`).join('')}</div>
 <div class="guar" style="margin-top:22px">${IC.sh}<div><b>Одна гарантия</b>Показали находку — вы видите её до оплаты. Открыли и она не подошла — вернём деньги за открытие. <i style="color:#7a5a00;font-size:11.5px">(формулировка — черновик, ждёт вашего «да»)</i></div></div>
 </div>`;renderStory();ev('view-home')}
 function pick(){cur='pick';setStep(1);dock('');
 app.innerHTML=`<div class="screen"><button class="back" onclick="go('#')">← Назад</button>
-<h1 style="font-size:36px">Что вам найти?</h1><p class="sub">Выберите. Всё остальное мы покажем сразу.</p>
+<h1>Что вам найти?</h1><p class="sub">Выберите. Всё остальное мы покажем сразу.</p>
 <div class="grid">${TILES.map(t=>`<button class="tile ${t[6]?'live':''}" style="background:${t[4]};color:${t[5]}" onclick="tile('${t[0]}')"><div class="ic">${IC[t[1]]}</div><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>
 <div class="note"><b>Что здесь:</b> шесть иконок, один тап. «Квартира» открывает настоящую находку. Остальные пока ведут в чат — настоящие находки добавим по мере готовности.</div>
 <div style="text-align:center;margin-top:18px"><a class="sub" href="#ask" style="color:var(--acc);font-weight:600;font-size:14.5px">Нет вашей темы? Опишите задачу</a></div></div>`;ev('view-pick')}
@@ -155,24 +180,24 @@ function tile(t){ev('tile-'+t);topic=t;go(t==='apt'?'#quiz':'#ask')}
 function chip(k,v,l){return `<button class="qchip ${Q[k]==v?'on':''}" onclick="Q['${k}']=${typeof v==='number'?v:`'${v}'`};sessionStorage.fofQ=JSON.stringify(Q);ev('quiz-${k}');quiz()">${l}</button>`}
 function quiz(){cur='quiz';setStep(2);const ok=Q.city&&Q.budget&&Q.rooms;
 dock(`<button class="btn" ${ok?'':'disabled style="opacity:.45"'} onclick="${ok?"ev('quiz-done');go('#res')":'void 0'}">Показать мою находку</button><div class="nt">Без почты и регистрации</div>`);
-app.innerHTML=`<div class="screen"><button class="back" onclick="go('#pick')">← Назад</button><h1 style="font-size:34px">Три вопроса</h1><p class="sub">Чтобы мы нашли именно вашу квартиру.</p>
+app.innerHTML=`<div class="screen qwrap"><button class="back" onclick="go('#pick')">← Назад</button><h1>Три вопроса</h1><p class="sub">Чтобы мы нашли именно вашу квартиру.</p>
 <div class="qh">Город</div><div>${chip('city','prague','Прага')}${chip('city','tlv','Тель-Авив')}</div>
 <div class="qh">Бюджет в месяц</div><div>${chip('budget',30000,'до 30 000 Kč')}${chip('budget',35000,'до 35 000 Kč')}${chip('budget',40000,'до 40 000 Kč')}</div>
 <div class="qh">Комнат</div><div>${chip('rooms','2','2')}${chip('rooms','3','3')}${chip('rooms','4','4+')}</div>
 <div class="note"><b>Что здесь:</b> три тапа, никаких писем. Тель-Авив пока честно ведёт в чат: готовых находок там нет, мы их не выдумываем.</div></div>`}
 function res(){cur='res';if(!(Q.city&&Q.budget&&Q.rooms)){go('#quiz');return}setStep(3);
 if(Q.city==='tlv'){dock(`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('tlv-tg')">Описать в Telegram</a><div class="nt">Первая находка бесплатно. Нет находки, нет оплаты</div>`);
-app.innerHTML=`<div class="screen"><button class="back" onclick="go('#quiz')">← Назад</button><h1 style="font-size:34px">Тель-Авив: ищем под вас</h1><p class="sub">Готовых находок по Тель-Авиву у нас пока нет, и мы не показываем то, чего нет. Мы найдём вручную и покажем первую находку бесплатно.</p></div>`;ev('view-tlv');return}
+app.innerHTML=`<div class="screen qwrap"><button class="back" onclick="go('#quiz')">← Назад</button><h1>Тель-Авив: ищем под вас</h1><p class="sub">Готовых находок по Тель-Авиву у нас пока нет, и мы не показываем то, чего нет. Мы найдём вручную и покажем первую находку бесплатно.</p></div>`;ev('view-tlv');return}
 const m=matches();
 if(!m.length){dock(`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('nomatch-tg')">Попросить найти вручную</a><div class="nt">Нет находки, нет оплаты</div>`);
-app.innerHTML=`<div class="screen"><button class="back" onclick="go('#quiz')">← Изменить ответы</button><h1 style="font-size:34px">Готового под ваш запрос нет</h1><p class="sub">Под такие условия готовых вариантов сейчас нет. Мы найдём вручную. Нашли, вы увидите первым делом. Не нашли, вы ничего не платите.</p></div>`;ev('view-nomatch');return}
+app.innerHTML=`<div class="screen qwrap"><button class="back" onclick="go('#quiz')">← Изменить ответы</button><h1>Готового под ваш запрос нет</h1><p class="sub">Под такие условия готовых вариантов сейчас нет. Мы найдём вручную. Нашли, вы увидите первым делом. Не нашли, вы ничего не платите.</p></div>`;ev('view-nomatch');return}
 const f=m[0],rest=m.length-1;
 dock(rest>0?`<button class="btn" onclick="openPay()">Открыть ещё ${rest} · ₪${CFG.priceILS}</button><div class="nt">≈ $${CFG.priceUSD} · откроются сразу, на этой странице</div>`:`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('more-tg')">Искать ещё варианты</a><div class="nt">Это единственный готовый вариант под ваши условия</div>`);
 app.innerHTML=`<div class="screen"><button class="back" onclick="go('#quiz')">← Изменить ответы</button><div><span class="flag">Нашли для вас ${m.length}. Показываем самую подходящую</span></div>
-<h1 style="font-size:32px;margin-top:14px">Вот ваша находка</h1>${full(f)}
-${rest>0?`<div class="story" style="margin-top:20px"><b style="font-size:17px">Ещё ${rest} под ваш запрос найдено</b><p class="sub" style="font-size:14.5px;margin:6px 0 12px">Показываем после оплаты. Выбирать между ними будете уже вы.</p>${m.slice(1,4).map((o,i)=>`<div class="shut"><div class="shimg" style="background-image:url(${o.img})"></div><div><b>Вариант ${i+2}</b><span>${o.disp} · улица закрыта</span></div>${IC.lk}</div>`).join('')}${rest>3?`<div class="fine" style="margin-top:8px">и ещё ${rest-3}</div>`:''}</div>`:''}
-<div class="note"><b>Что здесь:</b> бесплатная находка открыта полностью: адрес, условия и настоящая ссылка. Остальные закрыты, платят за них. Все данные настоящие, сняты ${CHECKED}.</div></div>`;ev('view-res')}
-function full(o){return `<div class="pv sel" style="flex-direction:column;align-items:stretch;padding:0;overflow:hidden"><img style="width:100%;height:190px;border-radius:0" referrerpolicy="no-referrer" src="${o.img}" alt=""><div style="padding:14px"><div class="pn" style="font-size:18px">${o.disp}, ${o.m2} м², ${o.loc}</div><div class="pm">${o.addr}</div><div class="chips"><i>${K(o.rent)} в месяц</i><i>+ платежи ${K(o.fee)}</i><i>залог ${K(o.dep)}</i></div>${o.extra?`<div class="pm" style="margin-top:8px">${o.extra}</div>`:''}<a class="btn" style="margin-top:12px;padding:13px;font-size:15px" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing')">Открыть объявление</a><div class="fine" style="margin-top:8px">Данные объявления на ${CHECKED}</div></div></div>`}
+<h1 style="margin-top:14px">Вот ваша находка</h1><div class="resgrid"><div>${full(f)}</div><div>
+${rest>0?`<div class="story" style="margin-top:0"><b style="font-size:17px">Ещё ${rest} под ваш запрос найдено</b><p class="sub" style="font-size:14.5px;margin:6px 0 12px">Показываем после оплаты. Выбирать между ними будете уже вы.</p>${m.slice(1,4).map((o,i)=>`<div class="shut"><div class="shimg" style="background-image:url(${o.img})"></div><div><b>Вариант ${i+2}</b><span>${o.disp} · улица закрыта</span></div>${IC.lk}</div>`).join('')}${rest>3?`<div class="fine" style="margin-top:8px">и ещё ${rest-3}</div>`:''}</div>`:''}
+<div class="note"><b>Что здесь:</b> бесплатная находка открыта полностью: адрес, условия и настоящая ссылка. Остальные закрыты, платят за них. Все данные настоящие, сняты ${CHECKED}.</div></div></div></div>`;ev('view-res')}
+function full(o){return `<div class="fcard"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div class="fb"><div class="fn">${o.disp}, ${o.m2} м², ${o.loc}</div><div class="pm" style="font-size:15px;margin:4px 0 12px">${o.addr}</div><div class="chips"><i>${K(o.rent)} в месяц</i><i>+ платежи ${K(o.fee)}</i><i>залог ${K(o.dep)}</i></div>${o.extra?`<div class="pm" style="margin-top:10px;font-size:14.5px">${o.extra}</div>`:''}<a class="btn" style="margin-top:16px" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing')">Открыть объявление</a><div class="fine" style="margin-top:8px">Данные объявления на ${CHECKED}</div></div></div>`}
 function openPay(){ev('pay-open');const rest=matches().length-1;$('#sheet').innerHTML=`<h3>Открыть ещё ${rest}</h3><div class="sum"><span>Все варианты под ваш запрос</span><b>₪${CFG.priceILS}</b></div>
 <button class="pay ap" onclick="doPay('applepay')"> Pay</button><button class="pay gp" onclick="doPay('googlepay')">G Pay</button><button class="pay cd" onclick="doPay('card')">Картой</button>
 <div class="fine">Имитация. В бою здесь откроется защищённая страница оплаты PayPlus. Apple Pay на iPhone, Google Pay на Android.</div>`;$('#sbg').classList.add('on')}
@@ -181,12 +206,12 @@ function doPay(m){ev('pay-'+m);$('#sheet').innerHTML='<div class="spin"></div><d
 function done(){cur='done';if(!paid||!(Q.city&&Q.budget)){go('#res');return}setStep(4);const m=matches();
 dock(`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('viewing-tg')">Договориться о просмотре</a><div class="nt">Мы свяжемся с хозяевами и поедем с вами</div>`);
 app.innerHTML=`<div class="screen"><div style="text-align:center;margin-top:18px"><div style="width:64px;height:64px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 10px;color:var(--acc)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div></div>
-<h1 style="font-size:34px;text-align:center;margin-top:0">Открыто: ${m.length}</h1>
+<h1 style="text-align:center;margin-top:0">Открыто: ${m.length}</h1>
 <div class="story" style="margin:14px 0;border:2px solid var(--acc)"><b style="font-size:16px">Где ваши находки</b><p class="sub" style="font-size:14.5px;margin:6px 0 10px">Они хранятся по вашей личной ссылке. Откройте её с любого телефона, когда нужно. Сохраните сейчас:</p>
 <div id="plink" style="background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12.5px;word-break:break-all;color:var(--acc2)"></div>
 <div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost" style="padding:12px;font-size:14px" onclick="copyLink()" id="cpb">Скопировать</button><a class="btn ghost" style="padding:12px;font-size:14px" id="shtg" target="_blank" rel="noopener" onclick="ev('save-telegram')">В Telegram</a><a class="btn ghost" style="padding:12px;font-size:14px" id="shml" onclick="ev('save-mail')">На почту</a></div>
 <div class="fine" style="margin-top:8px">В бою эту же ссылку сразу присылает чек об оплате на вашу почту.</div></div>
-${m.map(full).join('')}
+<div class="cards">${m.map(full).join('')}</div>
 <div class="story"><b style="font-size:16px">Выбрали? Мы поедем с вами</b><p class="sub" style="font-size:14.5px;margin:6px 0 0">Свяжемся с хозяином, договоримся о просмотре, проверим договор и платежи, останемся до ключей. Весь проект от $300.</p></div>
 <div class="story"><b style="font-size:16px">Всё получилось?</b><p class="sub" style="font-size:14.5px;margin:6px 0 0">Через день спросим, как прошло. Ваш честный отзыв (хоть плохой) появится у нас как есть.</p></div></div>`;ev('view-done');initLink()}
 function plinkUrl(){let t=sessionStorage.fofTok;if(!t){t=Math.random().toString(36).slice(2,10);sessionStorage.fofTok=t}return location.origin+location.pathname+'#done-'+t+'-'+Q.city+'-'+Q.budget+'-'+Q.rooms}
@@ -194,7 +219,7 @@ function initLink(){const u=plinkUrl();document.getElementById('plink').textCont
 function copyLink(){const u=plinkUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}).finally(()=>{document.getElementById('cpb').textContent='Скопировано';ev('save-copy')})}
 function ask(){cur='ask';setStep(1);const names={master:'Мастер',doc:'Врач или юрист',part:'Редкая деталь',soft:'Программа',trip:'Отпуск'};
 dock(`<a class="btn" id="tgb" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('ask-tg')">Отправить в Telegram</a><div class="nt">Ответ придёт в тот же чат, не на почту. Находка бесплатно, платите, только если подошла</div>`);
-app.innerHTML=`<div class="screen"><button class="back" onclick="go('#pick')">← Назад</button><h1 style="font-size:34px">${names[topic]||'Опишите задачу'}</h1><p class="sub">Напишите, что нужно, одной-двумя фразами.</p>
+app.innerHTML=`<div class="screen"><button class="back" onclick="go('#pick')">← Назад</button><h1>${names[topic]||'Опишите задачу'}</h1><p class="sub">Напишите, что нужно, одной-двумя фразами.</p>
 <div style="margin-top:14px"><span class="chip">Срочно</span><span class="chip">В моём городе</span><span class="chip">На моём языке</span><span class="chip">Подешевле</span></div>
 <textarea placeholder="Например: нужен сантехник в Тель-Авиве завтра до 12:00"></textarea>
 <div class="note"><b>Что здесь:</b> для тем, где настоящей находки на витрине ещё нет, человек пишет одной строкой и сразу попадает в чат. Никакой почты и «ответим в течение часа».</div></div>`;ev('view-ask')}
