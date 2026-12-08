@@ -168,7 +168,7 @@ app.innerHTML=`<div class="screen">
 </div><div class="story" id="story"></div></div>
 <h2 style="margin-top:26px">Настоящие находки</h2><p class="sub" style="font-size:14px">Наши собственные поиски, не заказы клиентов. Объявления были живыми на дату проверки.</p>
 <div class="gallery">${POOL.slice(0,4).map(o=>`<div class="gcard"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div><b>${o.disp}, ${o.loc}</b>${K(o.rent)}</div></div>`).join('')}</div>
-<div class="guar" style="margin-top:22px">${IC.sh}<div><b>Одна гарантия</b>Показали находку — вы видите её до оплаты. Открыли и она не подошла — вернём деньги за открытие. <i style="color:#7a5a00;font-size:11.5px">(формулировка — черновик, ждёт вашего «да»)</i></div></div>
+<div class="guar" style="margin-top:22px">${IC.sh}<div><b>Наша гарантия</b>Первая находка бесплатна и открыта полностью. Вы платите только за остальные варианты. Не нашли ничего: вы ничего не платите. Открыли остальные и ни один не подошёл: вернём деньги.</div></div>
 </div>`;renderStory();ev('view-home')}
 function pick(){cur='pick';setStep(1);dock('');
 app.innerHTML=`<div class="screen"><button class="back" onclick="go('#')">← Назад</button>
@@ -196,6 +196,7 @@ dock(rest>0?`<button class="btn" onclick="openPay()">Открыть ещё ${res
 app.innerHTML=`<div class="screen"><button class="back" onclick="go('#quiz')">← Изменить ответы</button><div><span class="flag">Нашли для вас ${m.length}. Показываем самую подходящую</span></div>
 <h1 style="margin-top:14px">Вот ваша находка</h1><div class="resgrid"><div>${full(f)}</div><div>
 ${rest>0?`<div class="story" style="margin-top:0"><b style="font-size:17px">Ещё ${rest} под ваш запрос найдено</b><p class="sub" style="font-size:14.5px;margin:6px 0 12px">Показываем после оплаты. Выбирать между ними будете уже вы.</p>${m.slice(1,4).map((o,i)=>`<div class="shut"><div class="shimg" style="background-image:url(${o.img})"></div><div><b>Вариант ${i+2}</b><span>${o.disp} · улица закрыта</span></div>${IC.lk}</div>`).join('')}${rest>3?`<div class="fine" style="margin-top:8px">и ещё ${rest-3}</div>`:''}</div>`:''}
+<div class="guar">${IC.sh}<div><b>Не подошло — вернём ₪${CFG.priceILS}</b>Открыли остальные варианты и ни один не подошёл: возвращаем деньги.</div></div>
 <div class="note"><b>Что здесь:</b> бесплатная находка открыта полностью: адрес, условия и настоящая ссылка. Остальные закрыты, платят за них. Все данные настоящие, сняты ${CHECKED}.</div></div></div></div>`;ev('view-res')}
 function full(o){return `<div class="fcard"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div class="fb"><div class="fn">${o.disp}, ${o.m2} м², ${o.loc}</div><div class="pm" style="font-size:15px;margin:4px 0 12px">${o.addr}</div><div class="chips"><i>${K(o.rent)} в месяц</i><i>+ платежи ${K(o.fee)}</i><i>залог ${K(o.dep)}</i></div>${o.extra?`<div class="pm" style="margin-top:10px;font-size:14.5px">${o.extra}</div>`:''}<a class="btn" style="margin-top:16px" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing')">Открыть объявление</a><div class="fine" style="margin-top:8px">Данные объявления на ${CHECKED}</div></div></div>`}
 function openPay(){ev('pay-open');const rest=matches().length-1;$('#sheet').innerHTML=`<h3>Открыть ещё ${rest}</h3><div class="sum"><span>Все варианты под ваш запрос</span><b>₪${CFG.priceILS}</b></div>
