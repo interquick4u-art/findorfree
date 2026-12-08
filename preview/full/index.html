@@ -115,7 +115,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
 <script>
 /* ===== настройки ===== */
-const CFG={priceILS:69,priceUSD:19,tg:'https://t.me/findorfree_inbox_bot'};
+const CFG={priceILS:69,priceUSD:19,tg:'https://t.me/findorfree_inbox_bot',payUrl:'https://payments.payplus.co.il/l/24613629-600e-4225-855e-0503ad52e0d2',live:/(^|\.)findorfree\.com$/.test(location.hostname)};
 const IC={
 key:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 24 9l16 13"/><path d="M12 20v18h24V20"/><circle cx="24" cy="29" r="3.5"/><path d="M24 32.5V37"/></svg>',
 wr:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8a9 9 0 0 0-8 12L8 34a4 4 0 0 0 6 6l14-14a9 9 0 0 0 12-8l-6 5-5-1-1-5z"/></svg>',
@@ -139,7 +139,7 @@ const POOL=[
 ].map(o=>({...o,img:'https://api.bezrealitky.cz/media/cache/record_main/data/images/advert/'+o.img,url:'https://www.bezrealitky.cz/nemovitosti-byty-domy/'+o.id+'-'+o.slug}));
 const CHECKED='8 декабря';
 const K=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' Kč';
-let Q=JSON.parse(sessionStorage.fofQ||'{"city":"","budget":0,"rooms":""}');
+let Q=JSON.parse(sessionStorage.fofQ||localStorage.fofQ||'{"city":"","budget":0,"rooms":""}');
 function matches(){return POOL.filter(o=>o.rent<=Q.budget&&o.disp.startsWith(Q.rooms)).sort((a,b)=>(a.rent+a.fee)-(b.rent+b.fee))}
 const $=s=>document.querySelector(s),app=$('#app');let paid=sessionStorage.fofPaid==='1',cur='home',topic='apt';
 /* ===== события (в бою — GoatCounter; здесь только консоль) ===== */
@@ -177,7 +177,7 @@ app.innerHTML=`<div class="screen"><button class="back" onclick="go('#')">← Н
 <div class="note"><b>Что здесь:</b> шесть иконок, один тап. «Квартира» открывает настоящую находку. Остальные пока ведут в чат — настоящие находки добавим по мере готовности.</div>
 <div style="text-align:center;margin-top:18px"><a class="sub" href="#ask" style="color:var(--acc);font-weight:600;font-size:14.5px">Нет вашей темы? Опишите задачу</a></div></div>`;ev('view-pick')}
 function tile(t){ev('tile-'+t);topic=t;go(t==='apt'?'#quiz':'#ask')}
-function chip(k,v,l){return `<button class="qchip ${Q[k]==v?'on':''}" onclick="Q['${k}']=${typeof v==='number'?v:`'${v}'`};sessionStorage.fofQ=JSON.stringify(Q);ev('quiz-${k}');quiz()">${l}</button>`}
+function chip(k,v,l){return `<button class="qchip ${Q[k]==v?'on':''}" onclick="Q['${k}']=${typeof v==='number'?v:`'${v}'`};sessionStorage.fofQ=localStorage.fofQ=JSON.stringify(Q);ev('quiz-${k}');quiz()">${l}</button>`}
 function quiz(){cur='quiz';setStep(2);const ok=Q.city&&Q.budget&&Q.rooms;
 dock(`<button class="btn" ${ok?'':'disabled style="opacity:.45"'} onclick="${ok?"ev('quiz-done');go('#res')":'void 0'}">Показать мою находку</button><div class="nt">Без почты и регистрации</div>`);
 app.innerHTML=`<div class="screen qwrap"><button class="back" onclick="go('#pick')">← Назад</button><h1>Три вопроса</h1><p class="sub">Чтобы мы нашли именно вашу квартиру.</p>
@@ -201,9 +201,9 @@ ${rest>0?`<div class="story" style="margin-top:0"><b style="font-size:17px">Ещ
 function full(o){return `<div class="fcard"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div class="fb"><div class="fn">${o.disp}, ${o.m2} м², ${o.loc}</div><div class="pm" style="font-size:15px;margin:4px 0 12px">${o.addr}</div><div class="chips"><i>${K(o.rent)} в месяц</i><i>+ платежи ${K(o.fee)}</i><i>залог ${K(o.dep)}</i></div>${o.extra?`<div class="pm" style="margin-top:10px;font-size:14.5px">${o.extra}</div>`:''}<a class="btn" style="margin-top:16px" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing')">Открыть объявление</a><div class="fine" style="margin-top:8px">Данные объявления на ${CHECKED}</div></div></div>`}
 function openPay(){ev('pay-open');const rest=matches().length-1;$('#sheet').innerHTML=`<h3>Открыть ещё ${rest}</h3><div class="sum"><span>Все варианты под ваш запрос</span><b>₪${CFG.priceILS}</b></div>
 <button class="pay ap" onclick="doPay('applepay')"> Pay</button><button class="pay gp" onclick="doPay('googlepay')">G Pay</button><button class="pay cd" onclick="doPay('card')">Картой</button>
-<div class="fine">Имитация. В бою здесь откроется защищённая страница оплаты PayPlus. Apple Pay на iPhone, Google Pay на Android.</div>`;$('#sbg').classList.add('on')}
+<div class="fine">${CFG.live?'Откроется защищённая страница оплаты PayPlus. Списывается ₪'+CFG.priceILS+', ваш банк сам пересчитает в вашу валюту.':'Имитация. В бою здесь откроется защищённая страница оплаты PayPlus. Apple Pay на iPhone, Google Pay на Android.'}</div>`;$('#sbg').classList.add('on')}
 $('#sbg').onclick=e=>{if(e.target.id==='sbg')$('#sbg').classList.remove('on')};
-function doPay(m){ev('pay-'+m);$('#sheet').innerHTML='<div class="spin"></div><div style="text-align:center;font-weight:600">Оплата…</div><div class="fine" style="margin-bottom:30px">имитация</div>';setTimeout(()=>{$('#sbg').classList.remove('on');paid=true;sessionStorage.fofPaid='1';go('#done')},1300)}
+function doPay(m){ev('pay-'+m);if(CFG.live){localStorage.fofQ=JSON.stringify(Q);localStorage.fofWait='1';location.href=CFG.payUrl;return}$('#sheet').innerHTML='<div class="spin"></div><div style="text-align:center;font-weight:600">Оплата…</div><div class="fine" style="margin-bottom:30px">имитация</div>';setTimeout(()=>{$('#sbg').classList.remove('on');paid=true;sessionStorage.fofPaid='1';go('#done')},1300)}
 function done(){cur='done';if(!paid||!(Q.city&&Q.budget)){go('#res');return}setStep(4);const m=matches();
 dock(`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('viewing-tg')">Договориться о просмотре</a><div class="nt">Мы свяжемся с хозяевами и поедем с вами</div>`);
 app.innerHTML=`<div class="screen"><div style="text-align:center;margin-top:18px"><div style="width:64px;height:64px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 10px;color:var(--acc)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div></div>
@@ -225,7 +225,7 @@ app.innerHTML=`<div class="screen"><button class="back" onclick="go('#pick')">�
 <textarea placeholder="Например: нужен сантехник в Тель-Авиве завтра до 12:00"></textarea>
 <div class="note"><b>Что здесь:</b> для тем, где настоящей находки на витрине ещё нет, человек пишет одной строкой и сразу попадает в чат. Никакой почты и «ответим в течение часа».</div></div>`;ev('view-ask')}
 const R={'':home,pick:pick,quiz:quiz,res:res,done:done,ask:ask};
-function route(){const h=location.hash.slice(1);if(h.startsWith('done-')){const m=h.split('-');paid=true;Q={city:m[2],budget:+m[3],rooms:m[4]};sessionStorage.fofQ=JSON.stringify(Q);sessionStorage.fofTok=m[1];sessionStorage.fofPaid='1';done();scrollTo(0,0);return}$('#sbg').classList.remove('on');(R[location.hash.slice(1)]||home)();scrollTo(0,0)}
+function route(){const sp=new URLSearchParams(location.search);if(sp.get('paid')==='1'&&localStorage.fofWait){localStorage.removeItem('fofWait');Q=JSON.parse(localStorage.fofQ||'{}');paid=true;sessionStorage.fofPaid='1';ev('paid-return');history.replaceState(null,'',location.pathname+'#done');}else if(sp.get('paid')==='0'){history.replaceState(null,'',location.pathname+'#res')}const h=location.hash.slice(1);if(h.startsWith('done-')){const m=h.split('-');paid=true;Q={city:m[2],budget:+m[3],rooms:m[4]};sessionStorage.fofQ=JSON.stringify(Q);sessionStorage.fofTok=m[1];sessionStorage.fofPaid='1';done();scrollTo(0,0);return}$('#sbg').classList.remove('on');(R[location.hash.slice(1)]||home)();scrollTo(0,0)}
 addEventListener('hashchange',route);
 $('#nt').onclick=()=>{document.body.classList.toggle('notes');$('#nt').textContent='Пояснения: '+(document.body.classList.contains('notes')?'вкл':'выкл')};
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>c.style.background='var(--soft)');
