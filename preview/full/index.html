@@ -12,9 +12,9 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--warm);color:var(--i
 .brand{display:flex;justify-content:space-between;align-items:center;padding:16px 0 0}
 .brand a{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
 .nf{background:var(--acc);color:#fff;font-weight:700;font-size:11px;padding:7px 12px;border-radius:99px;letter-spacing:.04em;box-shadow:0 8px 18px -10px var(--acc)}
-.steps{display:flex;gap:6px;margin:16px 0 0}.steps i{flex:1;height:4px;border-radius:9px;background:#e3e1db;transition:.4s}.steps i.on{background:var(--acc)}
+.steps{display:flex;gap:6px;margin:12px 0 0}.steps i{flex:1;height:4px;border-radius:9px;background:#e3e1db;transition:.4s}.steps i.on{background:var(--acc)}
 .stl{font-size:11.5px;color:var(--ink2);margin:6px 0 0;font-weight:500}
-h1{font:400 clamp(40px,5.2vw,78px)/1.0 "Instrument Serif",serif;letter-spacing:-.015em;margin:20px 0 12px}
+h1{font:400 clamp(36px,min(5.2vw,9vh),78px)/1.0 "Instrument Serif",serif;letter-spacing:-.015em;margin:20px 0 12px}
 h1 em{color:var(--acc)}
 h2{font:400 30px/1.05 "Instrument Serif",serif;margin:0 0 8px}
 .sub{color:var(--ink2);font-size:clamp(15.5px,1.5vw,20px)}
@@ -22,8 +22,8 @@ h2{font:400 30px/1.05 "Instrument Serif",serif;margin:0 0 8px}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .btn{display:block;width:100%;border:0;background:var(--acc);color:#fff;font:600 16.5px Inter;border-radius:16px;padding:17px;text-align:center;text-decoration:none;box-shadow:0 16px 28px -16px var(--acc);cursor:pointer}
 .btn.ghost{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
-.nt{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:9px}
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:14px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,248,243,0),var(--warm) 30%)}
+.nt{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:6px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,248,243,0),var(--warm) 30%)}
 .dock>div{max-width:680px;margin:0 auto}
 .trust{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .trust span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:600;display:flex;gap:6px;align-items:center}
@@ -40,7 +40,7 @@ h2{font:400 30px/1.05 "Instrument Serif",serif;margin:0 0 8px}
 .tile:active{transform:scale(.96)}
 .tile .ic{width:46px;height:46px;margin-bottom:auto}
 .tile b{color:var(--ink);font-size:16.5px;line-height:1.15}.tile span{font-size:13px;font-weight:600}
-.tile.live::after{content:"есть живая находка";font-size:10.5px;font-weight:700;background:#fff;color:var(--acc);border-radius:99px;padding:3px 8px;align-self:flex-start;margin-top:4px}
+.tile{position:relative}.tile.live::after{content:"есть живая находка";position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:700;background:#fff;color:var(--acc);border-radius:99px;padding:4px 9px}
 .back{display:inline-block;margin:16px 0 2px;color:var(--ink2);font-size:13.5px;font-weight:600;cursor:pointer;background:none;border:0;font-family:inherit}
 .flag{display:inline-block;background:var(--soft);color:var(--acc2);font-weight:700;font-size:11.5px;padding:6px 11px;border-radius:99px}
 .pv{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:12px;margin:12px 0;background:#fff;box-shadow:0 14px 28px -22px rgba(13,17,23,.5);position:relative}
@@ -78,7 +78,7 @@ body.notes .note{display:block}
 .gcard div{padding:10px 12px;font-size:13px}.gcard b{display:block;font-size:14px}
 textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:16px;padding:14px;font:16px Inter;margin:12px 0;background:#fff;resize:vertical}
 .chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:13px;font-weight:500;margin:0 6px 8px 0;cursor:pointer}
-.qh{font-weight:600;font-size:14px;margin:20px 0 8px}.qchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:12px 16px;font:600 15px Inter;margin:0 8px 8px 0;cursor:pointer}.qchip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.shut{display:flex;gap:12px;align-items:center;background:var(--warm);border-radius:16px;padding:10px;margin:8px 0}.shut b{display:block;font-size:14.5px}.shut span{font-size:12.5px;color:var(--ink2)}.shut svg{width:20px;height:20px;margin-left:auto;color:var(--ink2)}.shimg{width:56px;height:56px;border-radius:12px;background-size:cover;background-position:center;filter:blur(7px) brightness(.95);flex:none}.hero2{display:grid;gap:clamp(18px,4vw,64px);align-items:center}
+.qh{font-weight:600;font-size:14px;margin:20px 0 8px}.qgrid>div{background:transparent}.qchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:12px 16px;font:600 15px Inter;margin:0 8px 8px 0;cursor:pointer}.qchip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.shut{display:flex;gap:12px;align-items:center;background:var(--warm);border-radius:16px;padding:10px;margin:8px 0}.shut b{display:block;font-size:14.5px}.shut span{font-size:12.5px;color:var(--ink2)}.shut svg{width:20px;height:20px;margin-left:auto;color:var(--ink2)}.shimg{width:56px;height:56px;border-radius:12px;background-size:cover;background-position:center;filter:blur(7px) brightness(.95);flex:none}.hero2{display:grid;gap:clamp(18px,4vw,64px);align-items:center}
 .cards{display:grid;gap:20px}
 .fcard{background:#fff;border:2px solid var(--acc);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(13,17,23,.6)}
 .fcard img{width:100%;height:clamp(210px,40vw,300px);object-fit:cover;display:block;background:#e9e6df}
@@ -91,10 +91,11 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 .wide{max-width:1100px;margin:0 auto}
 @media(min-width:900px){
  .hero2{grid-template-columns:1.1fr .9fr}
- .grid{grid-template-columns:repeat(3,1fr);gap:22px}.tile{min-height:220px;padding:26px}.tile .ic{width:64px;height:64px}.tile b{font-size:24px}.tile span{font-size:16px}
+ .grid{grid-template-columns:repeat(3,1fr);gap:22px}.tile{min-height:clamp(150px,24vh,220px);padding:24px}.tile .ic{width:clamp(44px,8vh,64px);height:clamp(44px,8vh,64px)}.tile b{font-size:24px}.tile span{font-size:16px}
  .gallery{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 0;padding:0;overflow:visible}.gcard{width:auto}
- .resgrid{grid-template-columns:1.25fr .75fr;align-items:start}
- .fcard img{height:clamp(260px,27vw,400px)}
+ .resgrid{grid-template-columns:1fr}
+ .fcard.big{display:grid;grid-template-columns:1.1fr 1fr}.fcard.big img{height:100%;min-height:300px;max-height:420px}.fcard.big .fb{display:flex;flex-direction:column;justify-content:center}
+ .shutgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
  .cards{grid-template-columns:repeat(auto-fill,minmax(460px,1fr))}
  .sheet-bg{align-items:center}.sheet{border-radius:28px;max-width:500px;animation:fade .3s}
  .story{padding:30px}.story p{font-size:18px}.story p.q{font-size:34px}
@@ -178,14 +179,16 @@ app.innerHTML=`<div class="screen"><button class="back" onclick="go('#')">← Н
 <div class="note"><b>Что здесь:</b> шесть иконок, один тап. «Квартира» открывает настоящую находку. Остальные пока ведут в чат — настоящие находки добавим по мере готовности.</div>
 <div style="text-align:center;margin-top:18px"><a class="sub" href="#ask" style="color:var(--acc);font-weight:600;font-size:14.5px">Нет вашей темы? Опишите задачу</a></div></div>`;ev('view-pick')}
 function tile(t){ev('tile-'+t);topic=t;go(t==='apt'?'#quiz':'#ask')}
-function chip(k,v,l){return `<button class="qchip ${Q[k]==v?'on':''}" onclick="Q['${k}']=${typeof v==='number'?v:`'${v}'`};sessionStorage.fofQ=localStorage.fofQ=JSON.stringify(Q);ev('quiz-${k}');quiz()">${l}</button>`}
+function chip(k,v,l){return `<button class="qchip ${Q[k]==v?'on':''}" onclick="pickQ(this,'${k}',${typeof v==='number'?v:`'${v}'`})">${l}</button>`}
+function pickQ(el,k,v){Q[k]=v;sessionStorage.fofQ=localStorage.fofQ=JSON.stringify(Q);ev('quiz-'+k);el.parentElement.querySelectorAll('.qchip').forEach(x=>x.classList.remove('on'));el.classList.add('on');const h=document.getElementById('qhint');if(h){h.textContent=Q.city&&Q.budget&&Q.rooms?'Всё выбрано. Нажмите кнопку':'Без почты и регистрации';h.style.color='';h.style.fontWeight=''}}
 function quiz(){cur='quiz';setStep(2);const ok=Q.city&&Q.budget&&Q.rooms;
-dock(`<button class="btn" ${ok?'':'disabled style="opacity:.45"'} onclick="${ok?"ev('quiz-done');go('#res')":'void 0'}">Показать мою находку</button><div class="nt">Без почты и регистрации</div>`);
-app.innerHTML=`<div class="screen qwrap"><button class="back" onclick="go('#pick')">← Назад</button><h1>Три вопроса</h1><p class="sub">Чтобы мы нашли именно вашу квартиру.</p>
-<div class="qh">Город</div><div>${chip('city','prague','Прага')}${chip('city','tlv','Тель-Авив')}</div>
-<div class="qh">Бюджет в месяц</div><div>${chip('budget',30000,'до 30 000 Kč')}${chip('budget',35000,'до 35 000 Kč')}${chip('budget',40000,'до 40 000 Kč')}</div>
-<div class="qh">Комнат</div><div>${chip('rooms','2','2')}${chip('rooms','3','3')}${chip('rooms','4','4+')}</div>
+dock(`<button class="btn" onclick="quizGo()">Показать мою находку</button><div class="nt" id="qhint">Без почты и регистрации</div>`);
+app.innerHTML=`<div class="screen"><button class="back" onclick="go('#pick')">← Назад</button><h1>Три вопроса</h1><p class="sub">Чтобы мы нашли именно вашу квартиру.</p>
+<div class="qgrid"><div id="q1"><div class="qh">Город</div><div>${chip('city','prague','Прага')}${chip('city','tlv','Тель-Авив')}</div></div>
+<div id="q2"><div class="qh">Бюджет в месяц</div><div>${chip('budget',30000,'до 30 000 Kč')}${chip('budget',35000,'до 35 000 Kč')}${chip('budget',40000,'до 40 000 Kč')}</div></div>
+<div id="q3"><div class="qh">Комнат</div><div>${chip('rooms','2','2')}${chip('rooms','3','3')}${chip('rooms','4','4+')}</div></div></div>
 <div class="note"><b>Что здесь:</b> три тапа, никаких писем. Тель-Авив пока честно ведёт в чат: готовых находок там нет, мы их не выдумываем.</div></div>`}
+function quizGo(){const miss=!Q.city?['q1','Выберите город']:!Q.budget?['q2','Выберите бюджет']:!Q.rooms?['q3','Выберите число комнат']:null;if(miss){const h=document.getElementById('qhint');h.textContent=miss[1];h.style.color='#b4281e';h.style.fontWeight='600';document.getElementById(miss[0]).scrollIntoView({behavior:'smooth',block:'center'});return}ev('quiz-done');go('#res')}
 function res(){cur='res';if(!(Q.city&&Q.budget&&Q.rooms)){go('#quiz');return}setStep(3);
 if(Q.city==='tlv'){dock(`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('tlv-tg')">Описать в Telegram</a><div class="nt">Первая находка бесплатно. Нет находки, нет оплаты</div>`);
 app.innerHTML=`<div class="screen qwrap"><button class="back" onclick="go('#quiz')">← Назад</button><h1>Тель-Авив: ищем под вас</h1><p class="sub">Готовых находок по Тель-Авиву у нас пока нет, и мы не показываем то, чего нет. Мы найдём вручную и покажем первую находку бесплатно.</p></div>`;ev('view-tlv');return}
@@ -195,13 +198,13 @@ app.innerHTML=`<div class="screen qwrap"><button class="back" onclick="go('#quiz
 const f=m[0],rest=m.length-1;
 dock(rest>0?`<button class="btn" onclick="openPay()">Открыть ещё ${rest} · ${PR()}</button><div class="nt">Откроются сразу, на этой странице</div>`:`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('more-tg')">Искать ещё варианты</a><div class="nt">Это единственный готовый вариант под ваши условия</div>`);
 app.innerHTML=`<div class="screen"><button class="back" onclick="go('#quiz')">← Изменить ответы</button><div><span class="flag">Нашли для вас ${m.length}. Показываем самую подходящую</span></div>
-<h1 style="margin-top:14px">Вот ваша находка</h1><div class="resgrid"><div>${full(f)}</div><div>
-${rest>0?`<div class="story" style="margin-top:0"><b style="font-size:17px">Ещё ${rest} под ваш запрос найдено</b><p class="sub" style="font-size:14.5px;margin:6px 0 12px">Показываем после оплаты. Выбирать между ними будете уже вы.</p>${m.slice(1,4).map((o,i)=>`<div class="shut"><div class="shimg" style="background-image:url(${o.img})"></div><div><b>Вариант ${i+2}</b><span>${o.disp} · улица закрыта</span></div>${IC.lk}</div>`).join('')}${rest>3?`<div class="fine" style="margin-top:8px">и ещё ${rest-3}</div>`:''}</div>`:''}
+<h1 style="margin-top:14px">Вот ваша находка</h1><div class="resgrid"><div>${full(f,1)}</div><div>
+${rest>0?`<div class="story" style="margin-top:0"><b style="font-size:17px">Ещё ${rest} под ваш запрос найдено</b><p class="sub" style="font-size:14.5px;margin:6px 0 12px">Показываем после оплаты. Выбирать между ними будете уже вы.</p><div class="shutgrid">${m.slice(1,4).map((o,i)=>`<div class="shut"><div class="shimg" style="background-image:url(${o.img})"></div><div><b>Вариант ${i+2}</b><span>${o.disp} · улица закрыта</span></div>${IC.lk}</div>`).join('')}</div>${rest>3?`<div class="fine" style="margin-top:8px">и ещё ${rest-3}</div>`:''}</div>`:''}
 <div class="guar">${IC.sh}<div><b>Не подошло — вернём ${PR()}</b>Открыли остальные варианты и ни один не подошёл: возвращаем деньги.</div></div>
 <div class="note"><b>Что здесь:</b> бесплатная находка открыта полностью: адрес, условия и настоящая ссылка. Остальные закрыты, платят за них. Все данные настоящие, сняты ${CHECKED}.</div></div></div></div>`;ev('view-res')}
-function full(o){return `<div class="fcard"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div class="fb"><div class="fn">${o.disp}, ${o.m2} м², ${o.loc}</div><div class="pm" style="font-size:15px;margin:4px 0 12px">${o.addr}</div><div class="chips"><i>${K(o.rent)} в месяц</i><i>+ платежи ${K(o.fee)}</i><i>залог ${K(o.dep)}</i></div>${o.extra?`<div class="pm" style="margin-top:10px;font-size:14.5px">${o.extra}</div>`:''}<a class="btn" style="margin-top:16px" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing')">Открыть объявление</a><div class="fine" style="margin-top:8px">Данные объявления на ${CHECKED}</div></div></div>`}
+function full(o,big){return `<div class="fcard${big?' big':''}"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div class="fb"><div class="fn">${o.disp}, ${o.m2} м², ${o.loc}</div><div class="pm" style="font-size:15px;margin:4px 0 12px">${o.addr}</div><div class="chips"><i>${K(o.rent)} в месяц</i><i>+ платежи ${K(o.fee)}</i><i>залог ${K(o.dep)}</i></div>${o.extra?`<div class="pm" style="margin-top:10px;font-size:14.5px">${o.extra}</div>`:''}<a class="btn ghost" style="margin-top:16px;border:2px solid var(--acc);color:var(--acc2)" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing')">Открыть объявление</a><div class="fine" style="margin-top:8px">Данные объявления на ${CHECKED}</div></div></div>`}
 function openPay(){ev('pay-open');const rest=matches().length-1;$('#sheet').innerHTML=`<h3>Открыть ещё ${rest}</h3><div class="sum"><span>Все варианты под ваш запрос</span><b>${PR()}</b></div>${IL?'':`<div class="guar" style="margin:0 0 12px;font-size:13px">${IC.sh}<div>Цена: <b style="display:inline">$${CFG.priceUSD}</b>. ${PN()}Это нормально: списание придёт в вашей валюте.</div></div>`}
-<button class="pay ap" onclick="doPay('applepay')"> Pay</button><button class="pay gp" onclick="doPay('googlepay')">G Pay</button><button class="pay cd" onclick="doPay('card')">Картой</button>
+<button class="pay ap" onclick="doPay('applepay')">Apple Pay</button><button class="pay gp" onclick="doPay('googlepay')">Google Pay</button><button class="pay cd" onclick="doPay('card')">Картой</button>
 <div class="fine">${CFG.live?'Откроется защищённая страница оплаты PayPlus.':'Имитация. В бою здесь откроется защищённая страница оплаты PayPlus. Apple Pay на iPhone, Google Pay на Android.'}</div>`;$('#sbg').classList.add('on')}
 $('#sbg').onclick=e=>{if(e.target.id==='sbg')$('#sbg').classList.remove('on')};
 function doPay(m){ev('pay-'+m);if(CFG.live){localStorage.fofQ=JSON.stringify(Q);localStorage.fofWait='1';location.href=CFG.payUrl;return}$('#sheet').innerHTML='<div class="spin"></div><div style="text-align:center;font-weight:600">Оплата…</div><div class="fine" style="margin-bottom:30px">имитация</div>';setTimeout(()=>{$('#sbg').classList.remove('on');paid=true;sessionStorage.fofPaid='1';go('#done')},1300)}
