@@ -156,13 +156,20 @@ function doPay(m){ev('pay-'+m);$('#sheet').innerHTML='<div class="spin"></div><d
 function done(){cur='done';if(!paid){go('#find');return}setStep(4);const o=P[sel];
 dock(`<a class="btn" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing')">Открыть объявление</a><div class="nt">Откроется страница объявления. Эта находка сохранена здесь</div>`);
 app.innerHTML=`<div class="screen"><div style="text-align:center;margin-top:18px"><div style="width:64px;height:64px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 10px;color:var(--acc)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div></div>
-<h1 style="font-size:34px;text-align:center;margin-top:0">Находка открыта</h1>
+<h1 style="font-size:34px;text-align:center;margin-top:0">Находка открыта</h1><div class="story" style="margin:14px 0;border:2px solid var(--acc)"><b style="font-size:16px">Где ваша находка</b><p class="sub" style="font-size:14.5px;margin:6px 0 10px">Она хранится по вашей личной ссылке. Откройте её с любого телефона, когда нужно. Сохраните её сейчас:</p>
+<div id="plink" style="background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12.5px;word-break:break-all;color:var(--acc2)"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost" style="padding:12px;font-size:14px" onclick="copyLink()" id="cpb">Скопировать</button><a class="btn ghost" style="padding:12px;font-size:14px" id="shtg" target="_blank" rel="noopener" onclick="ev('save-telegram')">В Telegram</a><a class="btn ghost" style="padding:12px;font-size:14px" id="shml" onclick="ev('save-mail')">На почту</a></div>
+<div class="fine" style="margin-top:8px">В бою эту же ссылку сразу присылает чек об оплате на вашу почту.</div></div>
 <div class="pv sel"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div class="pt"><div class="pn">${o.n}</div><div class="pm">${o.m}</div><div class="chips">${o.c.map(x=>`<i>${x}</i>`).join('')}</div></div></div>
 <div class="box"><div class="r"><span>Адрес</span><span class="ok">${o.addr}</span></div>${o.rows.map(r=>`<div class="r"><span>${r[0]}</span><span style="text-align:right;font-weight:600">${r[1]}</span></div>`).join('')}</div>
 <a class="btn" style="margin:14px 0 8px" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing-inline')">Открыть объявление и записаться на просмотр</a>
 <div class="note"><b>Что здесь:</b> после оплаты размытие снимается, видны улица, полные условия и живая ссылка. Данные и ссылки в этом образце настоящие, проверены 8.12. В бою сюда добавится наша проверка и контакт, а ссылка на эту страницу придёт в Telegram.</div>
 <div class="story" style="margin-top:18px"><b style="font-size:16px">Нужны ещё варианты?</b><p class="sub" style="font-size:14.5px;margin:6px 0 14px">Дадим ещё 3–5 находок под ваши условия, а при необходимости возьмём весь проект: просмотры, договор, ключи.</p><a class="btn ghost" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('more-tg')">Написать в Telegram</a></div>
-<div class="story"><b style="font-size:16px">Всё получилось?</b><p class="sub" style="font-size:14.5px;margin:6px 0 0">Через день спросим, как прошло. Ваш честный отзыв (хоть плохой) появится у нас как есть.</p></div></div>`;ev('view-done')}
+<div class="story"><b style="font-size:16px">Всё получилось?</b><p class="sub" style="font-size:14.5px;margin:6px 0 0">Через день спросим, как прошло. Ваш честный отзыв (хоть плохой) появится у нас как есть.</p></div></div>`;ev('view-done');initLink()}
+
+function plinkUrl(){let t=sessionStorage.fofTok;if(!t){t=Math.random().toString(36).slice(2,10);sessionStorage.fofTok=t}return location.origin+location.pathname+'#done-'+t+'-'+sel}
+function initLink(){const u=plinkUrl();document.getElementById('plink').textContent=u;document.getElementById('shtg').href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent('Моя находка FindOrFree');document.getElementById('shml').href='mailto:?subject='+encodeURIComponent('Моя находка FindOrFree')+'&body='+encodeURIComponent(u)}
+function copyLink(){const u=plinkUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}).finally(()=>{document.getElementById('cpb').textContent='Скопировано';ev('save-copy')})}
 function ask(){cur='ask';setStep(1);const names={master:'Мастер',doc:'Врач или юрист',part:'Редкая деталь',soft:'Программа',trip:'Отпуск'};
 dock(`<a class="btn" id="tgb" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('ask-tg')">Отправить в Telegram</a><div class="nt">Ответ придёт в тот же чат, не на почту. Находка бесплатно, платите, только если подошла</div>`);
 app.innerHTML=`<div class="screen"><button class="back" onclick="go('#pick')">← Назад</button><h1 style="font-size:34px">${names[topic]||'Опишите задачу'}</h1><p class="sub">Напишите, что нужно, одной-двумя фразами.</p>
@@ -170,7 +177,7 @@ app.innerHTML=`<div class="screen"><button class="back" onclick="go('#pick')">�
 <textarea placeholder="Например: нужен сантехник в Тель-Авиве завтра до 12:00"></textarea>
 <div class="note"><b>Что здесь:</b> для тем, где настоящей находки на витрине ещё нет, человек пишет одной строкой и сразу попадает в чат. Никакой почты и «ответим в течение часа».</div></div>`;ev('view-ask')}
 const R={'':home,pick:pick,find:find,done:done,ask:ask};
-function route(){$('#sbg').classList.remove('on');(R[location.hash.slice(1)]||home)();scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);if(h.startsWith('done-')){const m=h.split('-');paid=true;sel=+m[2]||0;sessionStorage.fofTok=m[1];sessionStorage.fofPaid='1';sessionStorage.fofSel=sel;done();scrollTo(0,0);return}$('#sbg').classList.remove('on');(R[location.hash.slice(1)]||home)();scrollTo(0,0)}
 addEventListener('hashchange',route);
 $('#nt').onclick=()=>{document.body.classList.toggle('notes');$('#nt').textContent='Пояснения: '+(document.body.classList.contains('notes')?'вкл':'выкл')};
 document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>c.style.background='var(--soft)');
