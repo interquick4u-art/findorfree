@@ -1,0 +1,172 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>FindOrFree — предпросмотр пути покупки</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1117;--ink2:#5a6270;--acc:#0f6b4f;--acc2:#0a553e;--soft:#edf5f1;--line:rgba(13,17,23,.09);--warm:#fbf8f3}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--warm);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45}
+.demo{position:sticky;top:0;z-index:90;background:#0d1117;color:#fff;font-size:12px;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.demo b{color:#7ee0b5}.demo button{background:#1f2933;color:#fff;border:0;border-radius:99px;padding:6px 11px;font:600 11.5px Inter;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;padding:0 18px 150px}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:16px 0 0}
+.brand a{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.nf{background:var(--acc);color:#fff;font-weight:700;font-size:11px;padding:7px 12px;border-radius:99px;letter-spacing:.04em;box-shadow:0 8px 18px -10px var(--acc)}
+.steps{display:flex;gap:6px;margin:16px 0 0}.steps i{flex:1;height:4px;border-radius:9px;background:#e3e1db;transition:.4s}.steps i.on{background:var(--acc)}
+.stl{font-size:11.5px;color:var(--ink2);margin:6px 0 0;font-weight:500}
+h1{font:400 42px/1.0 "Instrument Serif",serif;letter-spacing:-.015em;margin:20px 0 10px}
+h1 em{color:var(--acc)}
+h2{font:400 30px/1.05 "Instrument Serif",serif;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:15.5px}
+.screen{animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{display:block;width:100%;border:0;background:var(--acc);color:#fff;font:600 16.5px Inter;border-radius:16px;padding:17px;text-align:center;text-decoration:none;box-shadow:0 16px 28px -16px var(--acc);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.nt{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:9px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:14px 16px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,248,243,0),var(--warm) 30%)}
+.dock>div{max-width:520px;margin:0 auto}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.trust span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:600;display:flex;gap:6px;align-items:center}
+.trust svg{width:15px;height:15px;color:var(--acc)}
+.story{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin:18px 0;box-shadow:0 20px 40px -32px rgba(13,17,23,.5)}
+.story .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#0f6b4f,#3ea77f);color:#fff;font:400 24px "Instrument Serif",serif;display:grid;place-items:center}
+.story .who b{font-size:15px;display:block}.story .who span{font-size:12.5px;color:var(--ink2)}
+.story p{font-size:16px;margin:0 0 10px}
+.story p.q{font:400 24px/1.15 "Instrument Serif",serif;color:var(--acc2)}
+.draft{display:inline-block;background:#fff3cd;color:#7a5a00;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tile{border:0;text-align:left;font:inherit;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:5px;cursor:pointer;min-height:148px;transition:transform .25s}
+.tile:active{transform:scale(.96)}
+.tile .ic{width:46px;height:46px;margin-bottom:auto}
+.tile b{color:var(--ink);font-size:16.5px;line-height:1.15}.tile span{font-size:13px;font-weight:600}
+.tile.live::after{content:"есть живая находка";font-size:10.5px;font-weight:700;background:#fff;color:var(--acc);border-radius:99px;padding:3px 8px;align-self:flex-start;margin-top:4px}
+.back{display:inline-block;margin:16px 0 2px;color:var(--ink2);font-size:13.5px;font-weight:600;cursor:pointer;background:none;border:0;font-family:inherit}
+.flag{display:inline-block;background:var(--soft);color:var(--acc2);font-weight:700;font-size:11.5px;padding:6px 11px;border-radius:99px}
+.pv{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:12px;margin:12px 0;background:#fff;box-shadow:0 14px 28px -22px rgba(13,17,23,.5);position:relative}
+.pv.sel{border:2px solid var(--acc)}
+.pv img{width:96px;height:96px;border-radius:16px;object-fit:cover;flex:none;background:#e9e6df}
+.pt{flex:1;min-width:0}.pn{font-weight:600;font-size:15px;line-height:1.2}.pm{font-size:12.5px;color:var(--ink2);margin:3px 0 6px}
+.blur{filter:blur(4.5px);user-select:none;font-size:12px;color:var(--ink2);margin:0 0 6px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}.chips i{font-style:normal;background:#f3f1ed;border-radius:99px;padding:3px 8px;font-size:11.5px;font-weight:500}
+.pp{font-weight:700;font-size:14.5px;text-align:right;white-space:nowrap}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 16px;margin:12px 0;font-size:14.5px}
+.box .r{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.box .r:last-child{border:0}.box .r span:first-child{color:var(--ink2)}
+.lock{filter:blur(5px);user-select:none}
+.ok{color:var(--acc);font-weight:700}
+.guar{display:flex;gap:12px;background:var(--soft);border-radius:18px;padding:14px;margin:14px 0;font-size:14px}
+.guar svg{width:26px;height:26px;color:var(--acc);flex:none}
+.guar b{display:block}
+.sheet-bg{position:fixed;inset:0;background:rgba(13,17,23,.5);z-index:100;display:none;align-items:flex-end}
+.sheet-bg.on{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:#fff;width:100%;max-width:520px;margin:0 auto;border-radius:28px 28px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(60%)}}
+.sheet h3{font:400 28px "Instrument Serif",serif;margin-bottom:2px}
+.sum{display:flex;justify-content:space-between;font-size:14.5px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.pay{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:600 16px Inter;margin-bottom:10px;cursor:pointer}
+.pay.ap{background:#000;color:#fff}.pay.gp{background:#fff;color:#000;border:1px solid #cfd3d8}.pay.cd{background:var(--acc);color:#fff}
+.fine{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:4px}
+.spin{width:44px;height:44px;border:4px solid #e3e1db;border-top-color:var(--acc);border-radius:50%;animation:sp 0.8s linear infinite;margin:50px auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.note{background:#fff8e1;border:1px dashed #e0b800;color:#6b5200;border-radius:14px;padding:11px 13px;font-size:12.5px;margin:12px 0;display:none}
+body.notes .note{display:block}
+.gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -18px 0;padding:0 18px 6px}
+.gallery::-webkit-scrollbar{display:none}
+.gcard{flex:none;width:210px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.gcard img{width:100%;height:130px;object-fit:cover;display:block;background:#e9e6df}
+.gcard div{padding:10px 12px;font-size:13px}.gcard b{display:block;font-size:14px}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:16px;padding:14px;font:16px Inter;margin:12px 0;background:#fff;resize:vertical}
+.chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:13px;font-weight:500;margin:0 6px 8px 0;cursor:pointer}
+.foot{font-size:12px;color:var(--ink2);text-align:center;margin-top:30px}.foot a{color:var(--ink2)}
+</style></head><body>
+<div class="demo"><span><b>ПРЕДПРОСМОТР.</b> Деньги не списываются, оплата — имитация.</span><button id="nt">Пояснения: выкл</button></div>
+<div class="wrap">
+ <div class="brand"><a href="#" id="logo">FindOrFree</a><span class="nf">NO FIND · NO PAY</span></div>
+ <div class="steps" id="steps"><i></i><i></i><i></i><i></i></div><div class="stl" id="stl"></div>
+ <div id="app"></div>
+ <div class="foot">© FindOrFree · <a href="../../legal.html">Условия и возврат</a> · <a href="https://t.me/findorfree_inbox_bot">Telegram</a></div>
+</div>
+<div class="dock" id="dock" style="display:none"><div id="dockin"></div></div>
+<div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
+<script>
+/* ===== настройки ===== */
+const CFG={priceILS:69,priceUSD:19,tg:'https://t.me/findorfree_inbox_bot'};
+const IC={
+key:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 24 9l16 13"/><path d="M12 20v18h24V20"/><circle cx="24" cy="29" r="3.5"/><path d="M24 32.5V37"/></svg>',
+wr:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8a9 9 0 0 0-8 12L8 34a4 4 0 0 0 6 6l14-14a9 9 0 0 0 12-8l-6 5-5-1-1-5z"/></svg>',
+dr:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="32" rx="9"/><path d="M24 16v16M16 24h16"/></svg>',
+pt:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7 40 15v18L24 41 8 33V15z"/><path d="M8 15l16 8 16-8M24 23v18"/></svg>',
+sw:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="24" rx="4"/><path d="M16 40h16M24 34v6M15 22l5 5 9-9"/></svg>',
+gl:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c6 5 6 27 0 32M24 8c-6 5-6 27 0 32"/></svg>',
+sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+lk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+const TILES=[['apt','key','Квартира','от $19','#e8f3ee','#0f6b4f',1],['master','wr','Мастер','от $19','#fdf0e3','#b4621a'],['doc','dr','Врач или юрист','от $39','#e9f0fb','#2a5fb0'],['part','pt','Редкая деталь','от $89','#f3ecf8','#7a4aa0'],['soft','sw','Программа','от $39','#eaf4f8','#1d7791'],['trip','gl','Отпуск','от $89','#fff3e0','#c47a00']];
+/* настоящие объявления (bezrealitky), фото по прямой ссылке */
+const P=[{n:'3+kk, Карлин, Прага 8',m:'Свежее объявление · после ремонта',c:['34 400 Kč','3+kk','Терраса'],p:'34 400 Kč',img:'https://api.bezrealitky.cz/media/cache/record_main/data/images/advert/1092k/1092980/1795549996-lahlaznusk-dsc02602-28kopie-29.jpg'},
+{n:'3+kk, Вршовице, Прага 10',m:'Свежее объявление · у парка',c:['36 000 Kč','3+kk','Лифт'],p:'36 000 Kč',img:'https://api.bezrealitky.cz/media/cache/record_main/data/images/advert/949k/949890/1758983634-nmxjnkstvm-img-8264.jpg'}];
+const $=s=>document.querySelector(s),app=$('#app');let sel=0,paid=false,cur='home',topic='apt';
+/* ===== события (в бою — GoatCounter; здесь только консоль) ===== */
+function ev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true})}catch(e){}console.log('[event]',n)}
+const depth={};addEventListener('scroll',()=>{const p=Math.round((scrollY+innerHeight)/document.documentElement.scrollHeight*100);[25,50,75,100].forEach(d=>{if(p>=d&&!depth[cur+d]){depth[cur+d]=1;ev('scroll-'+cur+'-'+d)}})},{passive:true});
+const STL=['','1 из 4 · выберите задачу','2 из 4 · смотрите находку','3 из 4 · оплата','4 из 4 · всё открыто'];
+function setStep(n){document.querySelectorAll('#steps i').forEach((e,i)=>e.classList.toggle('on',i<n));$('#stl').textContent=STL[n]||''}
+function dock(html){const d=$('#dock');if(!html){d.style.display='none';return}d.style.display='block';$('#dockin').innerHTML=html}
+function go(h){location.hash=h}
+/* ===== экраны ===== */
+function home(){cur='home';setStep(0);dock('<button class="btn" onclick="go(\'#pick\')">Что вам найти?</button><div class="nt">Сначала вы видите находку. Платите, только если она ваша</div>');
+app.innerHTML=`<div class="screen">
+<h1>Мы находим то, что <em>не нашли вы</em>.</h1>
+<p class="sub">Квартиру, мастера, врача, редкую деталь. Вы говорите, что нужно, мы ищем на языке страны и показываем настоящую находку.</p>
+<div class="trust"><span>${IC.sh}No find · no pay</span><span>${IC.lk}Оплата картой, Apple Pay и Google Pay</span></div>
+<div class="note"><b>Что здесь:</b> первый экран сразу даёт обещание и кнопку. Цены нет, лишнего нет, 1 действие. Доверие — под кнопкой, история — ниже.</div>
+<div class="story"><span class="draft">ЧЕРНОВИК ИЗ ВАШИХ СЛОВ · ждёт ваших правок</span>
+<div class="who"><div class="av">Ю</div><div><b>Юрий, основатель</b><span>Почему появился FindOrFree</span></div></div>
+<p class="q">«Я сам долго искал то, что мне было нужно. И в конце концов нашёл.»</p>
+<p>После этого я сделал этот сайт специально для тех, кто уже отчаялся найти именно то, что хочет. Чтобы никому не приходилось так долго искать в одиночку.</p>
+<p style="color:var(--ink2);font-size:14px">Я отвечаю за каждый результат лично. Нет находки — вы ничего не платите.</p></div>
+<h2 style="margin-top:26px">Настоящие находки</h2><p class="sub" style="font-size:14px">Наши собственные поиски, не заказы клиентов. Объявления были живыми на дату проверки.</p>
+<div class="gallery">${P.map(o=>`<div class="gcard"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div><b>${o.n}</b>${o.p}</div></div>`).join('')}</div>
+<div class="guar" style="margin-top:22px">${IC.sh}<div><b>Одна гарантия</b>Показали находку — вы видите её до оплаты. Открыли и она не подошла — вернём деньги за открытие. <i style="color:#7a5a00;font-size:11.5px">(формулировка — черновик, ждёт вашего «да»)</i></div></div>
+</div>`;ev('view-home')}
+function pick(){cur='pick';setStep(1);dock('');
+app.innerHTML=`<div class="screen"><button class="back" onclick="go('#')">← Назад</button>
+<h1 style="font-size:36px">Что вам найти?</h1><p class="sub">Выберите. Всё остальное мы покажем сразу.</p>
+<div class="grid">${TILES.map(t=>`<button class="tile ${t[6]?'live':''}" style="background:${t[4]};color:${t[5]}" onclick="tile('${t[0]}')"><div class="ic">${IC[t[1]]}</div><b>${t[2]}</b><span>${t[3]}</span></button>`).join('')}</div>
+<div class="note"><b>Что здесь:</b> шесть иконок, один тап. «Квартира» открывает настоящую находку. Остальные пока ведут в чат — настоящие находки добавим по мере готовности.</div>
+<div style="text-align:center;margin-top:18px"><a class="sub" href="#ask" style="color:var(--acc);font-weight:600;font-size:14.5px">Нет вашей темы? Опишите задачу</a></div></div>`;ev('view-pick')}
+function tile(t){ev('tile-'+t);topic=t;go(t==='apt'?'#find':'#ask')}
+function find(){cur='find';setStep(2);dock(`<button class="btn" onclick="openPay()">Открыть находку · ₪${CFG.priceILS}</button><div class="nt">≈ $${CFG.priceUSD} · не подошло — вернём деньги</div>`);
+app.innerHTML=`<div class="screen"><button class="back" onclick="go('#pick')">← Назад</button>
+<div><span class="flag">Образец: так выглядит ваша находка</span></div>
+<h1 style="font-size:34px;margin-top:14px">Квартира в вашем городе</h1><p class="sub">Вы описываете, что нужно. Мы находим живые объявления и показываем их вот так.</p>
+${P.map((o,i)=>`<div class="pv ${i==sel?'sel':''}" onclick="sel=${i};ev('preview-tap');find()"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div class="pt"><div class="pn">${o.n}</div><div class="pm">${o.m}</div><div class="blur">████████.cz · ██████ ██</div><div class="chips">${o.c.map(x=>`<i>${x}</i>`).join('')}</div></div></div>`).join('')}
+<div class="box"><div class="r"><span>Адрес и улица</span><span class="lock">Ulice 000/00</span></div><div class="r"><span>Ссылка на объявление</span><span class="lock">██████████</span></div><div class="r"><span>Контакт хозяина</span><span class="lock">+420 ███ ███ ███</span></div><div class="r"><span>Наша проверка</span><span class="lock">███████ ███</span></div></div>
+<div class="note"><b>Что здесь:</b> фото и цена настоящие, улица и источник размыты. Нажимаете «Открыть» — оплата в один тап, без почты и ожидания.</div>
+<div class="guar">${IC.sh}<div><b>Не подошло — вернём</b>Открыли находку и она не та, что вы искали: возвращаем ₪${CFG.priceILS}. <i style="color:#7a5a00;font-size:11.5px">(черновик)</i></div></div></div>`;ev('view-find')}
+function openPay(){ev('pay-open');const o=P[sel];$('#sheet').innerHTML=`<h3>Открыть находку</h3><div class="sum"><span>${o.n}</span><b>₪${CFG.priceILS}</b></div>
+<button class="pay ap" onclick="doPay('applepay')"> Pay</button><button class="pay gp" onclick="doPay('googlepay')">G Pay</button><button class="pay cd" onclick="doPay('card')">Картой</button>
+<div class="fine">Имитация. В бою здесь откроется защищённая страница оплаты PayPlus. Apple Pay показывается на iPhone, Google Pay на Android.</div>`;$('#sbg').classList.add('on')}
+$('#sbg').onclick=e=>{if(e.target.id==='sbg')$('#sbg').classList.remove('on')};
+function doPay(m){ev('pay-'+m);$('#sheet').innerHTML='<div class="spin"></div><div style="text-align:center;font-weight:600">Оплата…</div><div class="fine" style="margin-bottom:30px">имитация</div>';setTimeout(()=>{$('#sbg').classList.remove('on');paid=true;go('#done')},1300)}
+function done(){cur='done';if(!paid){go('#find');return}setStep(4);const o=P[sel];dock(`<a class="btn" href="javascript:void(0)" onclick="ev('open-listing')">Открыть объявление</a><div class="nt">Ссылка и контакты сохранены на этой странице</div>`);
+app.innerHTML=`<div class="screen"><div style="text-align:center;margin-top:18px"><div style="width:64px;height:64px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 10px;color:var(--acc)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div></div>
+<h1 style="font-size:34px;text-align:center;margin-top:0">Находка открыта</h1>
+<div class="pv sel"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div class="pt"><div class="pn">${o.n}</div><div class="pm">${o.m}</div><div class="chips">${o.c.map(x=>`<i>${x}</i>`).join('')}</div></div></div>
+<div class="box"><div class="r"><span>Адрес</span><span class="ok">пример: улица и дом</span></div><div class="r"><span>Объявление</span><span class="ok">ссылка</span></div><div class="r"><span>Контакт хозяина</span><span class="ok">телефон и почта</span></div><div class="r"><span>Наша проверка</span><span class="ok">цена по району, владелец</span></div></div>
+<div class="note"><b>Что здесь:</b> после оплаты то же место на той же странице открывается без размытия. В бою тут настоящие адрес, ссылка, контакт и наша проверка. Ссылка на эту страницу также придёт в Telegram или на почту, чтобы не потерять.</div>
+<div class="story" style="margin-top:18px"><b style="font-size:16px">Нужны ещё варианты?</b><p class="sub" style="font-size:14.5px;margin:6px 0 14px">Дадим ещё 3–5 находок под ваши условия, а при необходимости возьмём весь проект: просмотры, договор, ключи.</p><a class="btn ghost" href="${CFG.tg}" onclick="ev('more-tg')">Написать в Telegram</a></div>
+<div class="story"><b style="font-size:16px">Всё получилось?</b><p class="sub" style="font-size:14.5px;margin:6px 0 0">Через день спросим, как прошло. Ваш честный отзыв (хоть плохой) появится у нас как есть.</p></div></div>`;ev('view-done')}
+function ask(){cur='ask';setStep(1);const names={master:'Мастер',doc:'Врач или юрист',part:'Редкая деталь',soft:'Программа',trip:'Отпуск'};
+dock(`<a class="btn" id="tgb" href="${CFG.tg}" target="_blank" onclick="ev('ask-tg')">Отправить в Telegram</a><div class="nt">Ответ придёт в тот же чат, не на почту. Находка бесплатно, платите, только если подошла</div>`);
+app.innerHTML=`<div class="screen"><button class="back" onclick="go('#pick')">← Назад</button><h1 style="font-size:34px">${names[topic]||'Опишите задачу'}</h1><p class="sub">Напишите, что нужно, одной-двумя фразами.</p>
+<div style="margin-top:14px"><span class="chip">Срочно</span><span class="chip">В моём городе</span><span class="chip">На моём языке</span><span class="chip">Подешевле</span></div>
+<textarea placeholder="Например: нужен сантехник в Тель-Авиве завтра до 12:00"></textarea>
+<div class="note"><b>Что здесь:</b> для тем, где настоящей находки на витрине ещё нет, человек пишет одной строкой и сразу попадает в чат. Никакой почты и «ответим в течение часа».</div></div>`;ev('view-ask')}
+const R={'':home,pick:pick,find:find,done:done,ask:ask};
+function route(){$('#sbg').classList.remove('on');(R[location.hash.slice(1)]||home)();scrollTo(0,0)}
+addEventListener('hashchange',route);
+$('#nt').onclick=()=>{document.body.classList.toggle('notes');$('#nt').textContent='Пояснения: '+(document.body.classList.contains('notes')?'вкл':'выкл')};
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>c.style.background='var(--soft)');
+route();
+</script></body></html>
