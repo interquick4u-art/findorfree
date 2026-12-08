@@ -34,7 +34,7 @@ h2{font:400 30px/1.05 "Instrument Serif",serif;margin:0 0 8px}
 .story .who b{font-size:15px;display:block}.story .who span{font-size:12.5px;color:var(--ink2)}
 .story p{font-size:16px;margin:0 0 10px}
 .story p.q{font:400 24px/1.15 "Instrument Serif",serif;color:var(--acc2)}
-.draft{display:inline-block;background:#fff3cd;color:#7a5a00;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.lg{display:flex;gap:4px;direction:ltr}.lg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 7px;font:600 11px Inter;cursor:pointer;color:var(--ink2)}.lg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}.draft{display:inline-block;background:#fff3cd;color:#7a5a00;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;margin-bottom:8px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .tile{border:0;text-align:left;font:inherit;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:5px;cursor:pointer;min-height:148px;transition:transform .25s}
 .tile:active{transform:scale(.96)}
@@ -114,21 +114,25 @@ function setStep(n){document.querySelectorAll('#steps i').forEach((e,i)=>e.class
 function dock(html){const d=$('#dock');if(!html){d.style.display='none';return}d.style.display='block';$('#dockin').innerHTML=html}
 function go(h){location.hash=h}
 /* ===== экраны ===== */
+const STORY={
+ru:{t:'Почему появился FindOrFree',q:'«Однажды мне был нужен мастер. Простая вещь.»',p:['Я искал неделями: звонил, спрашивал, листал объявления, и нигде его не было.','Нашёл только тогда, когда научился искать по-настоящему: не там, где ищут все, и не теми словами.','Тогда я понял: мне в жизни многого не хватало не потому, что этого нет, а потому что я не мог это найти. И так живут почти все.'],f:'Поэтому я сделал FindOrFree: вы говорите, что вам нужно, а мы ищем до конца. Не нашли, не платите.',who:'Юрий, основатель'},
+en:{t:'Why FindOrFree exists',q:'“One day I needed a craftsman. A simple thing.”',p:['I searched for weeks: I called, I asked around, I scrolled through listings, and he was nowhere to be found.','I found him only when I learned to search for real: not where everyone looks, and not with the usual words.','That is when I understood: I was missing a lot in life not because it did not exist, but because I could not find it. Almost everyone lives like this.'],f:'So I built FindOrFree: you tell us what you need, and we keep searching until we find it. No find, no pay.',who:'Yuri, founder'},
+he:{t:'למה FindOrFree קיים',q:'„יום אחד הייתי צריך בעל מקצוע. דבר פשוט.”',p:['חיפשתי שבועות: התקשרתי, שאלתי, דפדפתי במודעות, ואף אחד לא נמצא.','מצאתי אותו רק כשלמדתי לחפש באמת: לא במקום שכולם מחפשים, ולא במילים הרגילות.','אז הבנתי: חסרו לי בחיים הרבה דברים לא כי הם לא קיימים, אלא כי לא ידעתי למצוא אותם. כמעט כולם חיים ככה.'],f:'בגלל זה בניתי את FindOrFree: אתם אומרים מה אתם צריכים, ואנחנו מחפשים עד הסוף. לא מצאנו, לא משלמים.',who:'יורי, המייסד'}};
+let slang=(navigator.language||'ru').slice(0,2);slang=({he:'he',iw:'he',en:'en'})[slang]||'ru';
+function renderStory(l){if(l)slang=l;const e=STORY[slang],el=document.getElementById('story');if(!el)return;el.dir=slang==='he'?'rtl':'ltr';
+el.innerHTML=`<div class="who"><div class="av">${slang==='ru'?'Ю':slang==='he'?'י':'Y'}</div><div style="flex:1"><b>${e.who}</b><span>${e.t}</span></div><div class="lg">${['ru','en','he'].map(x=>`<button onclick="renderStory('${x}');ev('story-lang-${x}')" class="${x===slang?'on':''}">${x.toUpperCase()}</button>`).join('')}</div></div><p class="q">${e.q}</p>${e.p.map(x=>`<p>${x}</p>`).join('')}<p style="font-weight:600;color:var(--acc2)">${e.f}</p>`}
+
 function home(){cur='home';setStep(0);dock('<button class="btn" onclick="go(\'#pick\')">Что вам найти?</button><div class="nt">Сначала вы видите находку. Платите, только если она ваша</div>');
 app.innerHTML=`<div class="screen">
 <h1>Мы находим то, что <em>не нашли вы</em>.</h1>
 <p class="sub">Квартиру, мастера, врача, редкую деталь. Вы говорите, что нужно, мы ищем на языке страны и показываем настоящую находку.</p>
 <div class="trust"><span>${IC.sh}No find · no pay</span><span>${IC.lk}Оплата картой, Apple Pay и Google Pay</span></div>
 <div class="note"><b>Что здесь:</b> первый экран сразу даёт обещание и кнопку. Цены нет, лишнего нет, 1 действие. Доверие — под кнопкой, история — ниже.</div>
-<div class="story"><span class="draft">ЧЕРНОВИК ИЗ ВАШИХ СЛОВ · ждёт ваших правок</span>
-<div class="who"><div class="av">Ю</div><div><b>Юрий, основатель</b><span>Почему появился FindOrFree</span></div></div>
-<p class="q">«Я сам долго искал то, что мне было нужно. И в конце концов нашёл.»</p>
-<p>После этого я сделал этот сайт специально для тех, кто уже отчаялся найти именно то, что хочет. Чтобы никому не приходилось так долго искать в одиночку.</p>
-<p style="color:var(--ink2);font-size:14px">Я отвечаю за каждый результат лично. Нет находки — вы ничего не платите.</p></div>
+<div class="story" id="story"></div>
 <h2 style="margin-top:26px">Настоящие находки</h2><p class="sub" style="font-size:14px">Наши собственные поиски, не заказы клиентов. Объявления были живыми на дату проверки.</p>
 <div class="gallery">${P.map(o=>`<div class="gcard"><img referrerpolicy="no-referrer" src="${o.img}" alt=""><div><b>${o.n}</b>${o.p}</div></div>`).join('')}</div>
 <div class="guar" style="margin-top:22px">${IC.sh}<div><b>Одна гарантия</b>Показали находку — вы видите её до оплаты. Открыли и она не подошла — вернём деньги за открытие. <i style="color:#7a5a00;font-size:11.5px">(формулировка — черновик, ждёт вашего «да»)</i></div></div>
-</div>`;ev('view-home')}
+</div>`;renderStory();ev('view-home')}
 function pick(){cur='pick';setStep(1);dock('');
 app.innerHTML=`<div class="screen"><button class="back" onclick="go('#')">← Назад</button>
 <h1 style="font-size:36px">Что вам найти?</h1><p class="sub">Выберите. Всё остальное мы покажем сразу.</p>
