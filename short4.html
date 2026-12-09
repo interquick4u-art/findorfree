@@ -420,7 +420,7 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
     <a class="lg" href="#">Find<i>Or</i>Free</a>
     <nav class="hdn"></nav>
     <div class="hdr">
-      <div class="lang" id="lang"><select class="on" aria-label="Language"><option value="en">English</option><option value="ru">Русский</option><option value="he">עברית</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ja">日本語</option></select></div>
+      <div class="lang" id="lang"><select class="on" aria-label="Language"><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="he">עברית</option><option value="it">Italiano</option><option value="pt">Português</option><option value="zh">中文</option><option value="ja">日本語</option><option value="tr">Türkçe</option><option value="ar">العربية</option><option value="uk">Українська</option><option value="ru">Русский</option></select></div>
     </div>
   </div>
 </header>
@@ -563,9 +563,9 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 </style>
 <script id="tp-js">(function(){
 var TOP={
-Apartment:{t:"Find your apartment",s:"Tell us where, how much and how many rooms. We open your first find right away.",q:[["Which city?","Prague, Berlin, Lisbon…"],["Monthly budget","e.g. 800 EUR"],["Rooms / size","e.g. 2 rooms, 55 m²"]],p:"First find free, instantly. Other options <b>$19</b>.",b:"Show my find →",go:"/shop/"},
-Repairman:{t:"Find a repairman",s:"Describe the job. For a simple job we answer fast, for a bigger one we name the price first.",q:[["What needs fixing?","e.g. leaking pipe under the sink"],["City / area","Tel Aviv, Berlin…"],["When?","today, this week…"]],p:"Simple job: <b>$19</b>. Bigger job: we name the price after your description.",b:"Find a repairman →"},
-Doctor:{t:"Find a doctor",s:"A specialist who speaks your language, in your city.",q:[["Which kind of doctor?","e.g. dermatologist"],["City","Prague, London…"],["Language","Russian, English…"]],p:"Search <b>$19</b>–<b>$39</b>. First find free.",b:"Find a doctor →"},
+Apartment:{t:"Find your apartment",s:"Tell us where, how much and how many rooms. We open your first find right away.",q:[["Which city?","New York, London, Berlin…"],["Monthly budget","e.g. 2,000 USD"],["Rooms / size","e.g. 2 rooms, 55 m²"]],p:"First find free, instantly. Other options <b>$19</b>.",b:"Show my find →",go:"/shop/"},
+Repairman:{t:"Find a repairman",s:"Describe the job. For a simple job we answer fast, for a bigger one we name the price first.",q:[["What needs fixing?","e.g. leaking pipe under the sink"],["City / area","London, New York, Berlin…"],["When?","today, this week…"]],p:"Simple job: <b>$19</b>. Bigger job: we name the price after your description.",b:"Find a repairman →"},
+Doctor:{t:"Find a doctor",s:"A specialist who speaks your language, in your city.",q:[["Which kind of doctor?","e.g. dermatologist"],["City","London, New York…"],["Language","Russian, English…"]],p:"Search <b>$19</b>–<b>$39</b>. First find free.",b:"Find a doctor →"},
 "Rare part":{t:"Find a rare part or product",s:"A part, a model, a supplier. The harder it is to find, the more work it is.",q:[["What exactly?","name, model, photo link"],["Where to deliver?","country / city"],["Budget (optional)","e.g. up to 200 USD"]],p:"Usually <b>$39</b>–<b>$89</b>. Hard cases: we name the price first.",b:"Find it →"},
 Software:{t:"Find the right program",s:"The tool for your task, compared and checked.",q:[["What must it do?","e.g. invoices for a small shop"],["Your device","Windows, Mac, phone…"],["Budget (optional)","free / up to 20 USD"]],p:"Search <b>$19</b>. First find free.",b:"Find a program →"}};
 var tp=document.getElementById("tp"),cur=null;
@@ -789,7 +789,7 @@ const IS_IL=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||
  try{return (navigator.languages||[navigator.language||""]).some(x=>/^(he|iw)/i.test(String(x)));}catch(e){return false;}})();
 const MAIN_LANGS=IS_IL?["en","ru","he","es","de"]:["en","ru","es","de"];
 const LANG_NAMES={en:"English",ru:"Русский",he:"עברית",es:"Español",de:"Deutsch",fr:"Français",it:"Italiano",pt:"Português",uk:"Українська",tr:"Türkçe",ar:"العربية",zh:"中文",ja:"日本語"};
-const LANG_ORDER=["en","ru","he","es","de","fr","it","pt","uk","tr","ar","zh","ja"];
+const LANG_ORDER=["en","es","fr","de","he","it","pt","zh","ja","tr","ar","uk","ru"];
 Object.assign(I18N, window.I18N_EXTRA||{});
 let lang="en", tier="standard";
 /* i18n-extra.js грузится после показа страницы (не тормозит первый показ); до этого меню языков — из готового HTML. */
