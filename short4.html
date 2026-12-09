@@ -546,6 +546,7 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 </footer>
 <a class="mcta" href="#request" data-goatcounter-click="to-form-sticky" data-i18n="mcta">First find free — start →</a>
 <script id="mcta-js">(function(){var b=document.querySelector(".mcta"),c=document.querySelector(".hA-cta"),f=document.getElementById("request");if(!b||!c||!f)return;function u(){var r=c.getBoundingClientRect(),q=f.getBoundingClientRect();b.classList.toggle("show",r.bottom<0&&!(q.top<innerHeight&&q.bottom>0))}addEventListener("scroll",u,{passive:true});u()})();</script>
+<datalist id="dl_city"><option>Berlin</option><option>London</option><option>New York</option><option>Paris</option><option>Madrid</option><option>Vienna</option><option>Zurich</option><option>Tokyo</option><option>Prague</option></datalist><datalist id="dl_lang"><option>English</option><option>German</option><option>French</option><option>Spanish</option><option>Italian</option><option>Russian</option><option>Hebrew</option><option>Arabic</option></datalist>
 <div id="tp" class="fofov" hidden><div class="tpc"><button class="tpx" id="tpx" aria-label="Close">×</button>
 <div class="tph" id="tph"></div><h2 id="tpt"></h2><p class="tps" id="tps"></p>
 <form id="tpf"><div id="tpq"></div><div class="tpp" id="tpp"></div><button type="submit" class="tpb" id="tpb"></button></form></div></div>
@@ -565,12 +566,12 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 var TOP={
 Apartment:{t:"Find your apartment",s:"Tell us where, how much and how many rooms. We open your first find right away.",q:[["Which city?","New York, London, Berlin…"],["Monthly budget","e.g. 2,000 USD"],["Rooms / size","e.g. 2 rooms, 55 m²"]],p:"First find free, instantly. Other options <b>$19</b>.",b:"Show my find →",go:"/shop/"},
 Repairman:{t:"Find a repairman",s:"Describe the job. For a simple job we answer fast, for a bigger one we name the price first.",q:[["What needs fixing?","e.g. leaking pipe under the sink"],["City / area","London, New York, Berlin…"],["When?","today, this week…"]],p:"Simple job: <b>$19</b>. Bigger job: we name the price after your description.",b:"Find a repairman →"},
-Doctor:{t:"Find a doctor",s:"A specialist who speaks your language, in your city.",q:[["Which kind of doctor?","e.g. dermatologist"],["City","London, New York…"],["Language","Russian, English…"]],p:"Search <b>$19</b>–<b>$39</b>. First find free.",b:"Find a doctor →"},
+Doctor:{t:"Find a doctor",s:"A specialist who speaks your language, in your city.",q:[["Which kind of doctor?","e.g. dermatologist"],["City","Berlin, London, New York…","city"],["Language","German, English, Russian…","lang"]],p:"Search <b>$19</b>–<b>$39</b>. First find free.",b:"Find a doctor →"},
 "Rare part":{t:"Find a rare part or product",s:"A part, a model, a supplier. The harder it is to find, the more work it is.",q:[["What exactly?","name, model, photo link"],["Where to deliver?","country / city"],["Budget (optional)","e.g. up to 200 USD"]],p:"Usually <b>$39</b>–<b>$89</b>. Hard cases: we name the price first.",b:"Find it →"},
 Software:{t:"Find the right program",s:"The tool for your task, compared and checked.",q:[["What must it do?","e.g. invoices for a small shop"],["Your device","Windows, Mac, phone…"],["Budget (optional)","free / up to 20 USD"]],p:"Search <b>$19</b>. First find free.",b:"Find a program →"}};
 var tp=document.getElementById("tp"),cur=null;
 function open(k){cur=TOP[k];if(!cur)return;document.getElementById("tph").textContent=k;document.getElementById("tpt").textContent=cur.t;document.getElementById("tps").textContent=cur.s;
-document.getElementById("tpq").innerHTML=cur.q.map(function(x,i){return '<label>'+x[0]+'</label><input data-i="'+i+'" placeholder="'+x[1]+'">'}).join("");
+document.getElementById("tpq").innerHTML=cur.q.map(function(x,i){return '<label>'+x[0]+'</label><input data-i="'+i+'" placeholder="'+x[1]+'"'+(x[2]?' list="dl_'+x[2]+'"':'')+'>'}).join("");
 document.getElementById("tpp").innerHTML=cur.p;document.getElementById("tpb").textContent=cur.b;tp.hidden=false;document.body.style.overflow="hidden";setTimeout(function(){tp.querySelector("input").focus()},50)}
 function close(){tp.hidden=true;document.body.style.overflow=""}
 document.querySelector(".gal").addEventListener("click",function(e){var c=e.target.closest(".gcard");if(!c)return;e.stopImmediatePropagation();open(c.querySelector("figcaption").textContent.trim())},true);
