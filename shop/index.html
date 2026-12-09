@@ -1,56 +1,217 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Сначала вы видите находку. Платите, только если она ваша. Не нашли, не платите."><link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <title>FindOrFree: найдём то, что не нашли вы. Первая находка бесплатно</title>
-<meta name="description" content="Квартира, мастер, врач, редкая деталь. Первая находка бесплатно. Не нашли, не платите.">
-<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0d1117;--ink2:#5a6270;--acc:#0f6b4f;--soft:#edf5f1;--line:rgba(13,17,23,.09)}
+:root{--ink:#0d1117;--ink2:#5a6270;--acc:#0f6b4f;--acc2:#0a553e;--soft:#edf5f1;--line:rgba(13,17,23,.09);--warm:#fbf8f3}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-body{font-family:Inter,system-ui,sans-serif;background:#fff;color:var(--ink);-webkit-font-smoothing:antialiased}
-.wrap{max-width:520px;margin:0 auto;padding:0 18px 120px}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--warm);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45}
+.demo{position:sticky;top:0;z-index:90;background:#0d1117;color:#fff;font-size:12px;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.demo b{color:#7ee0b5}.demo button{background:#1f2933;color:#fff;border:0;border-radius:99px;padding:6px 11px;font:600 11.5px Inter;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,64px) 170px}
 .brand{display:flex;justify-content:space-between;align-items:center;padding:16px 0 0}
 .brand a{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
-.nf{background:var(--soft);color:#0a553e;font-weight:600;font-size:11.5px;padding:6px 11px;border-radius:99px}
-h1{font:400 38px/1.02 "Instrument Serif",serif;margin:18px 0 6px}
-.sub{color:var(--ink2);font-size:15px;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.tile{border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-height:140px;transition:transform .3s;text-decoration:none}
-.tile:active{transform:scale(.97)}
-.tile .ic{width:44px;height:44px;margin-bottom:auto}
-.tile b{color:var(--ink);font-size:16px;line-height:1.15}.tile span{font-size:13px;font-weight:600}
-.back{display:inline-block;margin:14px 0 4px;color:var(--ink2);font-size:13px;font-weight:600;cursor:pointer}
-.flag{display:inline-block;background:var(--acc);color:#fff;font-weight:600;font-size:11px;padding:5px 10px;border-radius:99px}
-.pv{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:12px;margin:10px 0;background:#fff;box-shadow:0 10px 24px -20px rgba(13,17,23,.5)}
-.pv.open{border:2px solid var(--acc)}
-.ph{width:84px;height:84px;border-radius:16px;object-fit:cover;flex:none;background:#eee}
-.pt{flex:1;min-width:0}.pn{font-weight:600;font-size:14.5px;line-height:1.2}.pm{font-size:12px;color:var(--ink2);margin:2px 0 6px}
-.src{font-size:11.5px;color:var(--ink2);margin:0 0 6px;font-weight:500;filter:blur(4px);user-select:none}
-.chips{display:flex;gap:5px;flex-wrap:wrap}.chips i{font-style:normal;background:#f3f1ed;border-radius:99px;padding:3px 8px;font-size:11px;font-weight:500}
-.pp{text-align:right;font-size:14px}.pp span{display:block;font-size:12px;margin-top:4px}
-.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0;font-size:14px}
-.box .r{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)}.box .r:last-child{border:0}.box .r span:first-child{color:var(--ink2)}
-.lk{filter:blur(4px);user-select:none}
-.dock{position:fixed;left:0;right:0;bottom:0;padding:12px 16px 20px;background:linear-gradient(transparent,#fff 28%)}
-.dock>div{max-width:520px;margin:0 auto}
-.btn{display:block;border:0;background:var(--acc);color:#fff;font:600 16px Inter;border-radius:16px;padding:16px;text-align:center;text-decoration:none;box-shadow:0 14px 26px -14px var(--acc)}
-.nt{font-size:12px;color:var(--ink2);text-align:center;margin-top:8px}
-</style></head><body><div class="wrap" id="app"></div>
+.nf{background:var(--acc);color:#fff;font-weight:700;font-size:11px;padding:7px 12px;border-radius:99px;letter-spacing:.04em;box-shadow:0 8px 18px -10px var(--acc)}
+.steps{display:flex;gap:6px;margin:12px 0 0}.steps i{flex:1;height:4px;border-radius:9px;background:#e3e1db;transition:.4s}.steps i.on{background:var(--acc)}
+.stl{font-size:11.5px;color:var(--ink2);margin:6px 0 0;font-weight:500}
+h1{font:400 clamp(36px,min(5.2vw,9vh),78px)/1.0 "Instrument Serif",serif;letter-spacing:-.015em;margin:20px 0 12px}
+h1 em{color:var(--acc)}
+h2{font:400 30px/1.05 "Instrument Serif",serif;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:clamp(15.5px,1.5vw,20px)}
+.screen{animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{display:block;width:100%;border:0;background:var(--acc);color:#fff;font:600 16.5px Inter;border-radius:16px;padding:17px;text-align:center;text-decoration:none;box-shadow:0 16px 28px -16px var(--acc);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.nt{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:6px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,248,243,0),var(--warm) 30%)}
+.dock>div{max-width:680px;margin:0 auto}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.trust span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:600;display:flex;gap:6px;align-items:center}
+.trust svg{width:15px;height:15px;color:var(--acc)}
+.story{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin:18px 0;box-shadow:0 20px 40px -32px rgba(13,17,23,.5)}
+.story .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#0f6b4f,#3ea77f);color:#fff;font:400 24px "Instrument Serif",serif;display:grid;place-items:center}
+.story .who b{font-size:15px;display:block}.story .who span{font-size:12.5px;color:var(--ink2)}
+.story p{font-size:16px;margin:0 0 10px}
+.story p.q{font:400 24px/1.15 "Instrument Serif",serif;color:var(--acc2)}
+.lg{display:flex;gap:4px;direction:ltr}.lg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 7px;font:600 11px Inter;cursor:pointer;color:var(--ink2)}.lg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}.draft{display:inline-block;background:#fff3cd;color:#7a5a00;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tile{border:0;text-align:left;font:inherit;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:5px;cursor:pointer;min-height:148px;transition:transform .25s}
+.tile:active{transform:scale(.96)}
+.tile .ic{width:46px;height:46px;margin-bottom:auto}
+.tile b{color:var(--ink);font-size:16.5px;line-height:1.15}.tile span{font-size:13px;font-weight:600}
+.tile{position:relative}.tile.live::after{content:"есть живая находка";position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:700;background:#fff;color:var(--acc);border-radius:99px;padding:4px 9px}
+.back{display:inline-block;margin:16px 0 2px;color:var(--ink2);font-size:13.5px;font-weight:600;cursor:pointer;background:none;border:0;font-family:inherit}
+.flag{display:inline-block;background:var(--soft);color:var(--acc2);font-weight:700;font-size:11.5px;padding:6px 11px;border-radius:99px}
+.pv{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:12px;margin:12px 0;background:#fff;box-shadow:0 14px 28px -22px rgba(13,17,23,.5);position:relative}
+.pv.sel{border:2px solid var(--acc)}
+.pv img{width:96px;height:96px;border-radius:16px;object-fit:cover;flex:none;background:#e9e6df}
+.pt{flex:1;min-width:0}.pn{font-weight:600;font-size:15px;line-height:1.2}.pm{font-size:12.5px;color:var(--ink2);margin:3px 0 6px}
+.blur{filter:blur(4.5px);user-select:none;font-size:12px;color:var(--ink2);margin:0 0 6px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}.chips i{font-style:normal;background:#f3f1ed;border-radius:99px;padding:3px 8px;font-size:11.5px;font-weight:500}
+.pp{font-weight:700;font-size:14.5px;text-align:right;white-space:nowrap}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 16px;margin:12px 0;font-size:14.5px}
+.box .r{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.box .r:last-child{border:0}.box .r span:first-child{color:var(--ink2)}
+.lock{filter:blur(5px);user-select:none}
+.ok{color:var(--acc);font-weight:700}
+.guar{display:flex;gap:12px;background:var(--soft);border-radius:18px;padding:14px;margin:14px 0;font-size:14px}
+.guar svg{width:26px;height:26px;color:var(--acc);flex:none}
+.guar b{display:block}
+.sheet-bg{position:fixed;inset:0;background:rgba(13,17,23,.5);z-index:100;display:none;align-items:flex-end}
+.sheet-bg.on{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:#fff;width:100%;max-width:520px;margin:0 auto;border-radius:28px 28px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(60%)}}
+.sheet h3{font:400 28px "Instrument Serif",serif;margin-bottom:2px}
+.sum{display:flex;justify-content:space-between;font-size:14.5px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.pay{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:600 16px Inter;margin-bottom:10px;cursor:pointer}
+.pay.ap{background:#000;color:#fff}.pay.gp{background:#fff;color:#000;border:1px solid #cfd3d8}.pay.cd{background:var(--acc);color:#fff}
+.fine{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:4px}
+.spin{width:44px;height:44px;border:4px solid #e3e1db;border-top-color:var(--acc);border-radius:50%;animation:sp 0.8s linear infinite;margin:50px auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.note{background:#fff8e1;border:1px dashed #e0b800;color:#6b5200;border-radius:14px;padding:11px 13px;font-size:12.5px;margin:12px 0;display:none}
+body.notes .note{display:block}
+.gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -18px 0;padding:0 18px 6px}
+.gallery::-webkit-scrollbar{display:none}
+.gcard{flex:none;width:210px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.gcard img{width:100%;height:130px;object-fit:cover;display:block;background:#e9e6df}
+.gcard div{padding:10px 12px;font-size:13px}.gcard b{display:block;font-size:14px}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:16px;padding:14px;font:16px Inter;margin:12px 0;background:#fff;resize:vertical}
+.chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:13px;font-weight:500;margin:0 6px 8px 0;cursor:pointer}
+.qh{font-weight:600;font-size:14px;margin:20px 0 8px}.qgrid>div{background:transparent}.qchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:12px 16px;font:600 15px Inter;margin:0 8px 8px 0;cursor:pointer}.qchip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.shut{display:flex;gap:12px;align-items:center;background:var(--warm);border-radius:16px;padding:10px;margin:8px 0}.shut b{display:block;font-size:14.5px}.shut span{font-size:12.5px;color:var(--ink2)}.shut svg{width:20px;height:20px;margin-left:auto;color:var(--ink2)}.shimg{width:56px;height:56px;border-radius:12px;background-size:cover;background-position:center;filter:blur(7px) brightness(.95);flex:none}.hero2{display:grid;gap:clamp(18px,4vw,64px);align-items:center}
+.cards{display:grid;gap:20px}
+.fcard{background:#fff;border:2px solid var(--acc);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(13,17,23,.6)}
+.fcard img{width:100%;height:clamp(210px,40vw,300px);object-fit:cover;display:block;background:#e9e6df}
+.fcard .fb{padding:clamp(16px,2.4vw,28px)}
+.fcard .fn{font-weight:600;font-size:clamp(18px,2vw,26px);line-height:1.2}
+.resgrid{display:grid;gap:22px}
+.qwrap{max-width:980px;margin:0 auto}
+.qchip{font-size:clamp(15px,1.5vw,19px)!important;padding:clamp(12px,1.4vw,18px) clamp(16px,2vw,28px)!important}
+.gcard img{height:clamp(130px,16vw,210px)}
+.wide{max-width:1100px;margin:0 auto}
+@media(min-width:900px){
+ .hero2{grid-template-columns:1.1fr .9fr}
+ .grid{grid-template-columns:repeat(3,1fr);gap:22px}.tile{min-height:clamp(150px,24vh,220px);padding:24px}.tile .ic{width:clamp(44px,8vh,64px);height:clamp(44px,8vh,64px)}.tile b{font-size:24px}.tile span{font-size:16px}
+ .gallery{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 0;padding:0;overflow:visible}.gcard{width:auto}
+ .resgrid{grid-template-columns:1fr}
+ .fcard.big{display:grid;grid-template-columns:1.1fr 1fr}.fcard.big img{height:100%;min-height:300px;max-height:420px}.fcard.big .fb{display:flex;flex-direction:column;justify-content:center}
+ .shutgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+ .cards{grid-template-columns:repeat(auto-fill,minmax(460px,1fr))}
+ .sheet-bg{align-items:center}.sheet{border-radius:28px;max-width:500px;animation:fade .3s}
+ .story{padding:30px}.story p{font-size:18px}.story p.q{font-size:34px}
+ .btn{font-size:18px;padding:19px}
+ .back{font-size:15px}
+ .steps{margin-top:22px}
+}
+.foot{font-size:12px;color:var(--ink2);text-align:center;margin-top:30px}.foot a{color:var(--ink2)}
+.snap{display:block;width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(13,17,23,.55);cursor:zoom-in;background:#f2f0f1}
+.sbadge{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.sbadge i{font-style:normal;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.lockcard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;height:clamp(110px,15vh,150px)}
+.lockcard .lb{position:absolute;inset:-12px;background-size:cover;background-position:top;filter:blur(13px) saturate(.9)}
+.lockcard .lt{position:absolute;inset:0;display:flex;gap:8px;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:rgba(251,248,243,.45)}
+.lockcard .lt svg{width:18px;height:18px}
+.resgrid2{display:grid;gap:22px}
+.lbx{position:fixed;inset:0;background:rgba(13,17,23,.86);z-index:200;display:none;overflow:auto;padding:20px;cursor:zoom-out}.lbx.on{display:block}.lbx img{display:block;max-width:1200px;width:100%;margin:0 auto;border-radius:14px}
+.fcard .a{font-weight:700;font-size:17px}
+.cards2{display:grid;gap:26px}.fcard img.snap{height:auto!important;object-fit:initial}
+@media(min-width:900px){.resgrid2{grid-template-columns:1.55fr 1fr;align-items:start}.cards2{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div class="wrap">
+ <div class="brand"><a href="#" id="logo">FindOrFree</a><span class="nf">NO FIND · NO PAY</span></div>
+ <div class="steps" id="steps"><i></i><i></i></div><div class="stl" id="stl"></div>
+ <div id="app"></div>
+ <div class="foot">© FindOrFree · <a href="../legal.html">Условия и возврат</a></div>
+</div>
+<div class="dock" id="dock" style="display:none"><div id="dockin"></div></div>
+<div class="lbx" id="lbx" onclick="this.classList.remove('on')"><img id="lbi" alt=""></div>
+<div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
+<script data-goatcounter="https://findorfree.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
+/* ===== настройки ===== */
+const CFG={priceILS:69,priceUSD:19,tg:'https://t.me/findorfree_inbox_bot',payUrl:'https://payments.payplus.co.il/l/24613629-600e-4225-855e-0503ad52e0d2',live:/(^|\.)findorfree\.com$/.test(location.hostname)};
 const IC={
 key:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 24 9l16 13"/><path d="M12 20v18h24V20"/><circle cx="24" cy="29" r="3.5"/><path d="M24 32.5V37"/></svg>',
 wr:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8a9 9 0 0 0-8 12L8 34a4 4 0 0 0 6 6l14-14a9 9 0 0 0 12-8l-6 5-5-1-1-5z"/></svg>',
 dr:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="32" rx="9"/><path d="M24 16v16M16 24h16"/></svg>',
 pt:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7 40 15v18L24 41 8 33V15z"/><path d="M8 15l16 8 16-8M24 23v18"/></svg>',
 sw:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="24" rx="4"/><path d="M16 40h16M24 34v6M15 22l5 5 9-9"/></svg>',
-gl:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c6 5 6 27 0 32M24 8c-6 5-6 27 0 32"/></svg>'};
+gl:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c6 5 6 27 0 32M24 8c-6 5-6 27 0 32"/></svg>',
+sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+lk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+/* настоящие объявления (bezrealitky), фото по прямой ссылке */
+const POOL=[
+{id:'1097393',slug:'nabidka-pronajem-bytu-vondrousova-praha',disp:'3+1',m2:74,rent:28000,fee:6000,dep:28000,loc:'Řepy',addr:'Vondroušova, Praha-Řepy',extra:'частично с мебелью, лифт, подвал 2,5 м², лоджия 6 м²'},
+{id:'1092980',slug:'nabidka-pronajem-bytu-sokolovska-praha',disp:'3+kk',m2:71,rent:34400,fee:4300,dep:68800,loc:'Карлин',addr:'Sokolovská, Praha-Karlín',extra:'терраса 4 м², после реконструкции'},
+{id:'1097315',slug:'nabidka-pronajem-bytu-sazovicka-praha',disp:'3+kk',m2:83,rent:33000,fee:8000,dep:60000,loc:'Зличин',addr:'Sazovická, Praha-Zličín',extra:'с мебелью, лифт, балкон 7 м²'},
+{id:'949890',slug:'nabidka-pronajem-bytu-cernomorska-hlavni-mesto-praha',disp:'3+1',m2:105,rent:36000,fee:6000,dep:40000,loc:'Вршовице',addr:'Černomořská, Praha-Vršovice',extra:'мебель, лифт, парковка, балкон 5 м²'}
+].map(o=>({...o,snap:'img/find-'+o.id+'.jpg',url:'https://www.bezrealitky.cz/nemovitosti-byty-domy/'+o.id+'-'+o.slug}));
+const CHECKED='8 декабря';
+const K=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' Kč';
+function matches(){return POOL.slice()}
+const $=s=>document.querySelector(s),app=$('#app');const IL=/^(he|iw)/i.test(navigator.language||'')||(Intl.DateTimeFormat().resolvedOptions().timeZone||'')==='Asia/Jerusalem';const PR=()=>IL?'₪'+CFG.priceILS:'$'+CFG.priceUSD;const PN=()=>IL?'':'На странице оплаты сумма будет в шекелях (₪'+CFG.priceILS+'), ваш банк сам пересчитает по курсу. ';
+let paid=sessionStorage.fofPaid==='1',cur='home',topic='apt';
+/* ===== события (в бою — GoatCounter; здесь только консоль) ===== */
+function ev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true})}catch(e){}console.log('[event]',n)}
+const depth={};addEventListener('scroll',()=>{const p=Math.round((scrollY+innerHeight)/document.documentElement.scrollHeight*100);[25,50,75,100].forEach(d=>{if(p>=d&&!depth[cur+d]){depth[cur+d]=1;ev('scroll-'+cur+'-'+d)}})},{passive:true});
+const STL=['','1 из 2 · ваша находка','2 из 2 · всё открыто'];
+function setStep(n){document.querySelectorAll('#steps i').forEach((e,i)=>e.classList.toggle('on',i<n));$('#stl').textContent=STL[n]||''}
+function dock(html){const d=$('#dock');if(!html){d.style.display='none';return}d.style.display='block';$('#dockin').innerHTML=html}
+function go(h){location.hash=h}
+/* ===== экраны ===== */
+const STORY={
+ru:{t:'Почему появился FindOrFree',q:'«Однажды мне был нужен мастер. Простая вещь.»',p:['Я искал долго: звонил, спрашивал, листал объявления, и нигде его не было.','А нашёл случайно: знакомый дал телефон. Один звонок, и всё решилось.','Тогда я понял, что почти всё нужное в жизни люди находят случайно или не находят совсем. Я решил, что случайностей больше не будет.'],f:'Так появился FindOrFree: поиск как профессия. Вы говорите, что вам нужно, а мы ищем до конца. Не нашли, не платите.',who:'Юрий, основатель'},
+en:{t:'Why FindOrFree exists',q:'“One day I needed a craftsman. A simple thing.”',p:['I searched for a long time: I called, I asked around, I scrolled through listings, and he was nowhere to be found.','I found him by chance: an acquaintance gave me a phone number. One call, and it was solved.','That is when I understood that people find almost everything they need in life by chance, or not at all. I decided there would be no more chance.'],f:'That is how FindOrFree began: search as a profession. You tell us what you need, and we keep searching until we find it. No find, no pay.',who:'Yuri, founder'},
+he:{t:'למה FindOrFree קיים',q:'„יום אחד הייתי צריך בעל מקצוע. דבר פשוט.”',p:['חיפשתי הרבה זמן: התקשרתי, שאלתי, דפדפתי במודעות, ואף אחד לא נמצא.','ומצאתי במקרה: מכר נתן לי מספר טלפון. שיחה אחת, והעניין נסגר.','אז הבנתי שכמעט כל מה שאנשים צריכים בחיים הם מוצאים במקרה, או לא מוצאים בכלל. החלטתי שלא יהיו עוד מקרים.'],f:'כך נולד FindOrFree: חיפוש כמקצוע. אתם אומרים מה אתם צריכים, ואנחנו מחפשים עד הסוף. לא מצאנו, לא משלמים.',who:'יורי, המייסד'}};
+let slang=(navigator.language||'ru').slice(0,2);slang=({he:'he',iw:'he',en:'en'})[slang]||'ru';
+function renderStory(l){if(l)slang=l;const e=STORY[slang],el=document.getElementById('story');if(!el)return;el.dir=slang==='he'?'rtl':'ltr';
+el.innerHTML=`<div class="who"><div class="av">${slang==='ru'?'Ю':slang==='he'?'י':'Y'}</div><div style="flex:1"><b>${e.who}</b><span>${e.t}</span></div><div class="lg">${['ru','en','he'].map(x=>`<button onclick="renderStory('${x}');ev('story-lang-${x}')" class="${x===slang?'on':''}">${x.toUpperCase()}</button>`).join('')}</div></div><p class="q">${e.q}</p>${e.p.map(x=>`<p>${x}</p>`).join('')}<p style="font-weight:600;color:var(--acc2)">${e.f}</p>`}
 
-const cards=[['key','Квартира','от $19','#e8f3ee','#0f6b4f',1],['wr','Мастер','от $19','#fdf0e3','#b4621a'],['dr','Врач или юрист','от $39','#e9f0fb','#2a5fb0'],['pt','Редкая деталь','от $89','#f3ecf8','#7a4aa0'],['sw','Программа','от $39','#eaf4f8','#1d7791'],['gl','Отпуск','от $89','#fff3e0','#c47a00']];
-const P=[{n:'3+kk, Карлин, Прага 8',m:'Свежее объявление · после ремонта',c:['34 400 Kč','3+kk','Терраса'],p:'34 400 Kč',img:'https://api.bezrealitky.cz/media/cache/record_main/data/images/advert/1092k/1092980/1795549996-lahlaznusk-dsc02602-28kopie-29.jpg'},{n:'3+kk, Вршовице, Прага 10',m:'Свежее объявление · у парка',c:['36 000 Kč','3+kk','Лифт'],p:'36 000 Kč',img:'https://api.bezrealitky.cz/media/cache/record_main/data/images/advert/949k/949890/1758983634-nmxjnkstvm-img-8264.jpg'}];
-const app=document.getElementById('app');
-const head='<div class="brand"><a href="../">FindOrFree</a><span class="nf">No Find · No Pay</span></div>';
-function pv(o,i){return `<div class="pv ${i?'':'open'}"><img class="ph" referrerpolicy="no-referrer" src="${o.img}" alt=""><div class="pt"><div class="pn">${o.n}</div><div class="pm">${o.m}</div><div class="src">████████.cz · ██████ ██</div><div class="chips">${o.c.map(x=>`<i>${x}</i>`).join('')}</div></div><div class="pp"><b>${o.p}</b></div></div>`}
-function feed(){app.innerHTML=head+'<h1>Что вам найти?</h1><div class="sub">Первая находка бесплатно. Не нашли, не платите.</div><div class="grid">'+cards.map((c,i)=>`<a class="tile" style="background:${c[3]};color:${c[4]}" ${c[5]?'href="#apartment"':'href="../#request"'}><div class="ic">${IC[c[0]]}</div><b>${c[1]}</b><span>${c[2]}</span></a>`).join('')+'</div><div class="sub" style="text-align:center;margin-top:16px"><a href="../#request" style="color:var(--acc);font-weight:600">Нет вашей темы? Напишите нам</a></div>';window.scrollTo(0,0)}
-function apt(){app.innerHTML=head+'<a class="back" href="#">← Назад</a><div><span class="flag">Пример: так выглядит находка</span></div><h1 style="font-size:32px">Квартира в вашем городе</h1><div class="sub">Вы описываете, что нужно. Мы находим живые объявления и показываем их вот так.</div>'+pv(P[0],0)+pv(P[1],1)+'<div class="box"><div class="r"><span>Ссылка на объявление</span><span class="lk">██████████</span></div><div class="r"><span>Контакт хозяина</span><span class="lk">+███ ███ ███</span></div><div class="r"><span>Наша рекомендация</span><span>в вашей находке</span></div></div><div class="sub" style="font-size:13px">Адрес и контакты вы получите в своей находке. Первая бесплатно, платите, только если подходит.</div><div class="dock"><div><a class="btn" href="../#request">Найти мне такое. Первая находка бесплатно</a><div class="nt">От $19 за поиск · не нашли, не платите</div></div></div>';window.scrollTo(0,0)}
-function route(){location.hash==='#apartment'?apt():feed()}
-addEventListener('hashchange',route);route();
+function home(){cur='home';setStep(0);dock('<button class="btn" onclick="go(\'#res\')">Показать мою находку</button><div class="nt">Сначала вы видите находку. Платите, только если она ваша</div>');
+app.innerHTML=`<div class="screen">
+<div class="hero2"><div>
+<h1>Мы находим то, что <em>не нашли вы</em>.</h1>
+<p class="sub">Сегодня готовы находки по квартирам в Праге: настоящие объявления, которые мы проверили. Нажмите кнопку, и самая подходящая откроется сразу, без вопросов и без почты.</p>
+<div class="trust"><span>${IC.sh}No find · no pay</span><span>${IC.lk}Оплата картой, Apple Pay и Google Pay</span></div>
+<div class="note"><b>Что здесь:</b> одна кнопка, никаких выборов. Мастера, врачи и редкие вещи добавим, когда будут такие же настоящие находки.</div>
+</div><div class="story" id="story"></div></div>
+<h2 style="margin-top:26px">Настоящие находки</h2><p class="sub" style="font-size:14px">Скриншоты настоящих объявлений, сняты ${CHECKED}. Источник и адрес скрыты.</p>
+<div class="gallery">${POOL.map(o=>`<div class="gcard" onclick="go('#res')" style="cursor:pointer"><img src="${o.snap}" alt="" style="object-position:top"><div><b>${o.disp}, ${o.loc}</b>${K(o.rent)}</div></div>`).join('')}</div>
+<div class="guar" style="margin-top:22px">${IC.sh}<div><b>Наша гарантия</b>Первая находка бесплатна: вы видите всё объявление, кроме источника и адреса. Вы платите только за остальные варианты и за открытие адресов. Не нашли ничего: вы ничего не платите. Открыли остальные и ни один не подошёл: вернём деньги.</div></div>
+</div>`;renderStory();ev('view-home')}
+function lbx(src){document.getElementById('lbi').src=src;document.getElementById('lbx').classList.add('on')}
+function res(){cur='res';setStep(1);const m=matches(),f=m[0],rest=m.length-1;
+dock(`<button class="btn" onclick="openPay()">Открыть ещё ${rest} и адреса · ${PR()}</button><div class="nt">Откроются сразу, на этой странице. Не подошло — вернём ${PR()}</div>`);
+app.innerHTML=`<div class="screen"><button class="back" onclick="go('#')">← Назад</button><div><span class="flag">Нашли для вас ${m.length}. Показываем самую подходящую</span></div>
+<h1 style="margin-top:14px">Вот ваша находка</h1><div class="resgrid2"><div>
+<img class="snap" src="${f.snap}" alt="Скриншот настоящего объявления" onclick="lbx(this.src)">
+<div class="sbadge"><i>Настоящее объявление</i><i>Снято ${CHECKED}</i><i>Источник и адрес откроются после оплаты</i></div>
+<div class="fine" style="text-align:left;margin-top:8px">Нажмите на картинку, чтобы увеличить.</div></div>
+<div><div class="story" style="margin-top:0"><b style="font-size:17px">Ещё ${rest} под ваш запрос найдено</b><p class="sub" style="font-size:14.5px;margin:6px 0 12px">Показываем после оплаты. Выбирать между ними будете уже вы.</p><div style="display:grid;gap:10px">${m.slice(1).map((o,i)=>`<div class="lockcard"><div class="lb" style="background-image:url(${o.snap})"></div><div class="lt">${IC.lk}Вариант ${i+2}</div></div>`).join('')}</div></div>
+<div class="guar">${IC.sh}<div><b>Не подошло — вернём ${PR()}</b>Открыли остальные варианты и ни один не подошёл: возвращаем деньги.</div></div>
+<div class="note"><b>Что здесь:</b> бесплатная находка показана целиком, как на сайте объявлений. Скрыты только название сайта, адрес и контакты. Остальные размыты и открываются после оплаты вместе с адресами и ссылками.</div></div></div></div>`;ev('view-res')}
+function full(o){return `<div class="fcard"><img class="snap" style="border:0;border-radius:0;box-shadow:none" src="${o.snap}" alt="" onclick="lbx(this.src)"><div class="fb"><div class="a">${o.addr}</div><div class="chips" style="margin-top:8px"><i>${K(o.rent)} в месяц</i><i>+ платежи ${K(o.fee)}</i><i>залог ${K(o.dep)}</i></div><div class="pm" style="margin-top:8px;font-size:14px">${o.disp}, ${o.m2} м², ${o.loc}. ${o.extra}</div><a class="btn" style="margin-top:14px" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing')">Открыть объявление на сайте</a><div class="fine" style="margin-top:8px">Данные объявления на ${CHECKED}</div></div></div>`}
+function openPay(){ev('pay-open');const rest=matches().length-1;$('#sheet').innerHTML=`<h3>Открыть ещё ${rest} и адреса</h3><div class="sum"><span>Все варианты под ваш запрос</span><b>${PR()}</b></div>${IL?'':`<div class="guar" style="margin:0 0 12px;font-size:13px">${IC.sh}<div>Цена: <b style="display:inline">$${CFG.priceUSD}</b>. ${PN()}Это нормально: списание придёт в вашей валюте.</div></div>`}
+<button class="pay ap" onclick="doPay('applepay')">Apple Pay</button><button class="pay gp" onclick="doPay('googlepay')">Google Pay</button><button class="pay cd" onclick="doPay('card')">Картой</button>
+<div class="fine">${CFG.live?'Откроется защищённая страница оплаты PayPlus.':'Имитация. В бою здесь откроется защищённая страница оплаты PayPlus. Apple Pay на iPhone, Google Pay на Android.'}</div>`;$('#sbg').classList.add('on')}
+$('#sbg').onclick=e=>{if(e.target.id==='sbg')$('#sbg').classList.remove('on')};
+function doPay(m){ev('pay-'+m);if(CFG.live){localStorage.fofWait='1';location.href=CFG.payUrl;return}$('#sheet').innerHTML='<div class="spin"></div><div style="text-align:center;font-weight:600">Оплата…</div><div class="fine" style="margin-bottom:30px">имитация</div>';setTimeout(()=>{$('#sbg').classList.remove('on');paid=true;sessionStorage.fofPaid='1';go('#done')},1300)}
+function done(){cur='done';if(!paid){go('#res');return}setStep(2);const m=matches();
+dock(`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('viewing-tg')">Написать нам: договориться о просмотре</a><div class="nt">Откроется чат в Telegram. Мы свяжемся с хозяином и поедем с вами</div>`);
+app.innerHTML=`<div class="screen"><div style="text-align:center;margin-top:18px"><div style="width:64px;height:64px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 10px;color:var(--acc)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div></div>
+<h1 style="text-align:center;margin-top:0">Открыто: ${m.length}</h1>
+<div class="story" style="margin:14px 0;border:2px solid var(--acc)"><b style="font-size:16px">Где ваши находки</b><p class="sub" style="font-size:14.5px;margin:6px 0 10px">Они хранятся по вашей личной ссылке. Откройте её с любого телефона, когда нужно. Сохраните сейчас:</p>
+<div id="plink" style="background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12.5px;word-break:break-all;color:var(--acc2)"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost" style="padding:12px;font-size:14px" onclick="copyLink()" id="cpb">Скопировать</button><a class="btn ghost" style="padding:12px;font-size:14px" id="shtg" target="_blank" rel="noopener" onclick="ev('save-telegram')">В Telegram</a><a class="btn ghost" style="padding:12px;font-size:14px" id="shml" onclick="ev('save-mail')">На почту</a></div>
+<div class="fine" style="margin-top:8px">Сохраните её: по ссылке находки откроются с любого телефона.</div></div>
+<div class="cards2">${m.map(full).join('')}</div>
+<div class="story"><b style="font-size:16px">Выбрали? Мы поедем с вами</b><p class="sub" style="font-size:14.5px;margin:6px 0 0">Свяжемся с хозяином, договоримся о просмотре, проверим договор и платежи, останемся до ключей. Весь проект от $300.</p></div>
+<div class="story"><b style="font-size:16px">Всё получилось?</b><p class="sub" style="font-size:14.5px;margin:6px 0 0">Через день спросим, как прошло. Ваш честный отзыв (хоть плохой) появится у нас как есть.</p></div></div>`;ev('view-done');initLink()}
+function plinkUrl(){let t=sessionStorage.fofTok;if(!t){t=Math.random().toString(36).slice(2,10);sessionStorage.fofTok=t}return location.origin+location.pathname+'#done-'+t}
+function initLink(){const u=plinkUrl();document.getElementById('plink').textContent=u;document.getElementById('shtg').href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent('Моя находка FindOrFree');document.getElementById('shml').href='mailto:?subject='+encodeURIComponent('Моя находка FindOrFree')+'&body='+encodeURIComponent(u)}
+function copyLink(){const u=plinkUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}).finally(()=>{document.getElementById('cpb').textContent='Скопировано';ev('save-copy')})}
+const R={'':home,res:res,done:done};
+function route(){const sp=new URLSearchParams(location.search);if(sp.get('paid')==='1'&&localStorage.fofWait){localStorage.removeItem('fofWait');paid=true;sessionStorage.fofPaid='1';ev('paid-return');history.replaceState(null,'',location.pathname+'#done');}else if(sp.get('paid')==='0'){history.replaceState(null,'',location.pathname+'#res')}const h=location.hash.slice(1);if(h.startsWith('done-')){paid=true;sessionStorage.fofTok=h.split('-')[1];sessionStorage.fofPaid='1';done();scrollTo(0,0);return}$('#sbg').classList.remove('on');(R[location.hash.slice(1)]||home)();scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>c.style.background='var(--soft)');
+route();
 </script></body></html>

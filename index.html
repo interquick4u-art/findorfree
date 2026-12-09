@@ -1225,7 +1225,7 @@ lang=detect(); render(); selTier("standard");
 </script>
 <script id="paid-js">
 /* Возврат со страницы оплаты PayPlus: ?paid=1 — успех, ?paid=0 — не прошло */
-(()=>{const q=new URLSearchParams(location.search).get("paid");if(q!=="1"&&q!=="0")return;
+(()=>{const q=new URLSearchParams(location.search).get("paid");if(q!=="1"&&q!=="0")return;try{if(localStorage.fofWait){location.replace("/shop/?paid="+q);return}}catch(e){}
 const T={en:["✅ Payment received. Thank you! We have started on your request and will reply by email.","Payment didn't go through. No money was taken. Try again with the link from our email, or write to support@findorfree.com."],
 ru:["✅ Оплата получена, спасибо! Мы уже начали ваш поиск и ответим на почту.","Оплата не прошла, деньги не списаны. Попробуйте ещё раз по ссылке из письма или напишите на support@findorfree.com."],
 he:["✅ התשלום התקבל, תודה! התחלנו לעבוד על הבקשה ונענה במייל.","התשלום לא עבר, לא חויבתם. נסו שוב מהקישור במייל או כתבו ל-support@findorfree.com."]};
