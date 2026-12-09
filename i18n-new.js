@@ -4,6 +4,7 @@ window.NEWTXT3 = {
 en:{
  n_t1n:"Apartments",n_t2n:"Repairmen",n_t3n:"Doctors & lawyers",n_t4n:"Suppliers",n_t5n:"Quick answer",
  n_cta:"What should we find?",
+ n_shop:"See a free find →",
  n_h1:"We find what <em class='ser'>you are looking for</em>.",
  n_hlead:"An apartment, a repairman, a doctor, a rare part, the right person. <br class='dnm'>You say what you need — we search and bring you the result.",
  n_hnote:"The first search is on us",
@@ -50,6 +51,7 @@ en:{
 ru:{
  n_t1n:"Квартиры",n_t2n:"Мастера",n_t3n:"Врачи и юристы",n_t4n:"Поставщики",n_t5n:"Быстрый ответ",
  n_cta:"Что вам найти?",
+ n_shop:"Посмотреть находку →",
  n_h1:"Находим то, что вы <em class='ser'>ищете</em>.",
  n_hlead:"Квартира, мастер, врач, редкая деталь, нужный человек. <br class='dnm'>Вы говорите, что нужно — мы ищем и приносим результат.",
  n_hnote:"Первый поиск — за наш счёт",
@@ -96,6 +98,7 @@ ru:{
 he:{
  n_t1n:"דירות",n_t2n:"בעלי מקצוע",n_t3n:"רופאים ועורכי דין",n_t4n:"ספקים",n_t5n:"תשובה מהירה",
  n_cta:"מה לחפש בשבילכם?",
+ n_shop:"לראות ממצא בחינם →",
  n_h1:"מוצאים בדיוק את <em class='ser'>מה שאתם מחפשים</em>.",
  n_hlead:"דירה, בעל מקצוע, רופא, חלק נדיר, האדם הנכון. <br class='dnm'>אתם אומרים מה צריך — אנחנו מחפשים ומביאים תוצאה.",
  n_hnote:"החיפוש הראשון על חשבוננו",
@@ -142,6 +145,7 @@ he:{
 es:{
  n_t1n:"Pisos",n_t2n:"Profesionales",n_t3n:"Médicos y abogados",n_t4n:"Proveedores",n_t5n:"Respuesta rápida",
  n_cta:"¿Qué le buscamos?",
+ n_shop:"Ver un hallazgo gratis →",
  n_h1:"Encontramos lo que <em class='ser'>usted busca</em>.",
  n_hlead:"Un piso, un fontanero, un médico, una pieza rara, la persona adecuada. <br class='dnm'>Usted dice qué necesita: nosotros buscamos y le traemos el resultado.",
  n_hnote:"La primera búsqueda corre por nuestra cuenta",
@@ -188,6 +192,7 @@ es:{
 de:{
  n_t1n:"Wohnungen",n_t2n:"Handwerker",n_t3n:"Ärzte & Anwälte",n_t4n:"Lieferanten",n_t5n:"Schnelle Antwort",
  n_cta:"Was sollen wir finden?",
+ n_shop:"Gratis-Fund ansehen →",
  n_h1:"Wir finden, was <em class='ser'>Sie suchen</em>.",
  n_hlead:"Eine Wohnung, ein Handwerker, ein Arzt, ein seltenes Teil, der richtige Mensch. <br class='dnm'>Sie sagen, was Sie brauchen — wir suchen und bringen das Ergebnis.",
  n_hnote:"Die erste Suche übernehmen wir",
@@ -234,6 +239,7 @@ de:{
 fr:{
  n_t1n:"Logements",n_t2n:"Artisans",n_t3n:"Médecins & avocats",n_t4n:"Fournisseurs",n_t5n:"Réponse rapide",
  n_cta:"Que devons-nous trouver ?",
+ n_shop:"Voir une trouvaille gratuite →",
  n_h1:"Nous trouvons ce que <em class='ser'>vous cherchez</em>.",
  n_hlead:"Un logement, un artisan, un médecin, une pièce rare, la bonne personne. <br class='dnm'>Vous dites ce qu’il vous faut : nous cherchons et apportons le résultat.",
  n_hnote:"La première recherche est à nos frais",
@@ -280,6 +286,7 @@ fr:{
 it:{
  n_t1n:"Case",n_t2n:"Artigiani",n_t3n:"Medici e avvocati",n_t4n:"Fornitori",n_t5n:"Risposta rapida",
  n_cta:"Cosa dobbiamo trovare?",
+ n_shop:"Vedi un risultato gratis →",
  n_h1:"Troviamo ciò che <em class='ser'>stai cercando</em>.",
  n_hlead:"Una casa, un idraulico, un medico, un pezzo raro, la persona giusta. <br class='dnm'>Tu dici cosa serve: noi cerchiamo e portiamo il risultato.",
  n_hnote:"La prima ricerca la paghiamo noi",
@@ -326,6 +333,7 @@ it:{
 pt:{
  n_t1n:"Apartamentos",n_t2n:"Profissionais",n_t3n:"Médicos e advogados",n_t4n:"Fornecedores",n_t5n:"Resposta rápida",
  n_cta:"O que devemos encontrar?",
+ n_shop:"Ver um achado grátis →",
  n_h1:"Encontramos o que <em class='ser'>você procura</em>.",
  n_hlead:"Um apartamento, um profissional, um médico, uma peça rara, a pessoa certa. <br class='dnm'>Você diz o que precisa — nós procuramos e trazemos o resultado.",
  n_hnote:"A primeira pesquisa é por nossa conta",
@@ -372,6 +380,7 @@ pt:{
 uk:{
  n_t1n:"Квартири",n_t2n:"Майстри",n_t3n:"Лікарі та юристи",n_t4n:"Постачальники",n_t5n:"Швидка відповідь",
  n_cta:"Що вам знайти?",
+ n_shop:"Подивитися знахідку →",
  n_h1:"Знаходимо те, що ви <em class='ser'>шукаєте</em>.",
  n_hlead:"Квартира, майстер, лікар, рідкісна деталь, потрібна людина. <br class='dnm'>Ви кажете, що потрібно — ми шукаємо і приносимо результат.",
  n_hnote:"Перший пошук — за наш рахунок",
@@ -418,6 +427,7 @@ uk:{
 tr:{
  n_t1n:"Daireler",n_t2n:"Ustalar",n_t3n:"Doktor ve avukat",n_t4n:"Tedarikçiler",n_t5n:"Hızlı yanıt",
  n_cta:"Size ne bulalım?",
+ n_shop:"Ücretsiz bulguyu gör →",
  n_h1:"Aradığınız şeyi <em class='ser'>biz buluyoruz</em>.",
  n_hlead:"Bir daire, bir usta, bir doktor, nadir bir parça, doğru kişi. <br class='dnm'>Siz ne gerektiğini söyleyin — biz arayıp sonucu getiriyoruz.",
  n_hnote:"İlk arama bizden",
@@ -464,6 +474,7 @@ tr:{
 ar:{
  n_t1n:"شقق",n_t2n:"حرفيون",n_t3n:"أطباء ومحامون",n_t4n:"موردون",n_t5n:"إجابة سريعة",
  n_cta:"ماذا نبحث لك عنه؟",
+ n_shop:"شاهد نتيجة مجانية →",
  n_h1:"نجد ما <em class='ser'>تبحث عنه</em>.",
  n_hlead:"شقة، حرفي، طبيب، قطعة نادرة، الشخص المناسب. <br class='dnm'>قل لنا ما تحتاجه — نبحث ونأتي بالنتيجة.",
  n_hnote:"البحث الأول على حسابنا",
@@ -510,6 +521,7 @@ ar:{
 zh:{
  n_t1n:"房源",n_t2n:"师傅",n_t3n:"医生与律师",n_t4n:"供应商",n_t5n:"快速答复",
  n_cta:"需要我们找什么？",
+ n_shop:"查看免费发现 →",
  n_h1:"我们帮您找到<em class='ser'>您要的东西</em>。",
  n_hlead:"房子、维修师傅、医生、稀缺零件、需要找的人。<br class='dnm'>您说需要什么，我们去找，并把结果交给您。",
  n_hnote:"第一次搜索由我们承担",
@@ -556,6 +568,7 @@ zh:{
 ja:{
  n_t1n:"住まい",n_t2n:"職人",n_t3n:"医師・弁護士",n_t4n:"仕入先",n_t5n:"すぐ回答",
  n_cta:"何をお探ししますか？",
+ n_shop:"無料の発見を見る →",
  n_h1:"あなたが<em class='ser'>探しているもの</em>を見つけます。",
  n_hlead:"住まい、職人、医師、希少な部品、会いたい相手。<br class='dnm'>必要なものをお聞きして、私たちが探し、結果をお届けします。",
  n_hnote:"最初の検索は当方の負担です",
