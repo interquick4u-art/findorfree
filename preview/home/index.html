@@ -1,0 +1,245 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="description" content="Сначала вы видите находку. Платите, только если она ваша. Не нашли, не платите."><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<title>FindOrFree: найдём то, что не нашли вы. Первая находка бесплатно</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1117;--ink2:#5a6270;--acc:#0f6b4f;--acc2:#0a553e;--soft:#edf5f1;--line:rgba(13,17,23,.09);--warm:#fbf8f3}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--warm);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.45}
+.demo{position:sticky;top:0;z-index:90;background:#0d1117;color:#fff;font-size:12px;padding:8px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.demo b{color:#7ee0b5}.demo button{background:#1f2933;color:#fff;border:0;border-radius:99px;padding:6px 11px;font:600 11.5px Inter;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,64px) 170px}
+.brand{display:flex;justify-content:space-between;align-items:center;padding:16px 0 0}
+.brand a{font-weight:700;font-size:19px;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.nf{background:var(--acc);color:#fff;font-weight:700;font-size:11px;padding:7px 12px;border-radius:99px;letter-spacing:.04em;box-shadow:0 8px 18px -10px var(--acc)}
+.steps{display:flex;gap:6px;margin:12px 0 0}.steps i{flex:1;height:4px;border-radius:9px;background:#e3e1db;transition:.4s}.steps i.on{background:var(--acc)}
+.stl{font-size:11.5px;color:var(--ink2);margin:6px 0 0;font-weight:500}
+h1{font:400 clamp(36px,min(5.2vw,9vh),78px)/1.0 "Instrument Serif",serif;letter-spacing:-.015em;margin:20px 0 12px}
+h1 em{color:var(--acc)}
+h2{font:400 30px/1.05 "Instrument Serif",serif;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:clamp(15.5px,1.5vw,20px)}
+.screen{animation:in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.btn{display:block;width:100%;border:0;background:var(--acc);color:#fff;font:600 16.5px Inter;border-radius:16px;padding:17px;text-align:center;text-decoration:none;box-shadow:0 16px 28px -16px var(--acc);cursor:pointer}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.nt{font-size:12.5px;color:var(--ink2);text-align:center;margin-top:6px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(251,248,243,0),var(--warm) 30%)}
+.dock>div{max-width:680px;margin:0 auto}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.trust span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:12.5px;font-weight:600;display:flex;gap:6px;align-items:center}
+.trust svg{width:15px;height:15px;color:var(--acc)}
+.story{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;margin:18px 0;box-shadow:0 20px 40px -32px rgba(13,17,23,.5)}
+.story .who{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.av{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#0f6b4f,#3ea77f);color:#fff;font:400 24px "Instrument Serif",serif;display:grid;place-items:center}
+.story .who b{font-size:15px;display:block}.story .who span{font-size:12.5px;color:var(--ink2)}
+.story p{font-size:16px;margin:0 0 10px}
+.story p.q{font:400 24px/1.15 "Instrument Serif",serif;color:var(--acc2)}
+.lg{display:flex;gap:4px;direction:ltr}.lg button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:4px 7px;font:600 11px Inter;cursor:pointer;color:var(--ink2)}.lg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}.draft{display:inline-block;background:#fff3cd;color:#7a5a00;font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;margin-bottom:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.tile{border:0;text-align:left;font:inherit;border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:5px;cursor:pointer;min-height:148px;transition:transform .25s}
+.tile:active{transform:scale(.96)}
+.tile .ic{width:46px;height:46px;margin-bottom:auto}
+.tile b{color:var(--ink);font-size:16.5px;line-height:1.15}.tile span{font-size:13px;font-weight:600}
+.tile{position:relative}.tile.live::after{content:"есть живая находка";position:absolute;top:14px;right:14px;font-size:10.5px;font-weight:700;background:#fff;color:var(--acc);border-radius:99px;padding:4px 9px}
+.back{display:inline-block;margin:16px 0 2px;color:var(--ink2);font-size:13.5px;font-weight:600;cursor:pointer;background:none;border:0;font-family:inherit}
+.flag{display:inline-block;background:var(--soft);color:var(--acc2);font-weight:700;font-size:11.5px;padding:6px 11px;border-radius:99px}
+.pv{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:22px;padding:12px;margin:12px 0;background:#fff;box-shadow:0 14px 28px -22px rgba(13,17,23,.5);position:relative}
+.pv.sel{border:2px solid var(--acc)}
+.pv img{width:96px;height:96px;border-radius:16px;object-fit:cover;flex:none;background:#e9e6df}
+.pt{flex:1;min-width:0}.pn{font-weight:600;font-size:15px;line-height:1.2}.pm{font-size:12.5px;color:var(--ink2);margin:3px 0 6px}
+.blur{filter:blur(4.5px);user-select:none;font-size:12px;color:var(--ink2);margin:0 0 6px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}.chips i{font-style:normal;background:#f3f1ed;border-radius:99px;padding:3px 8px;font-size:11.5px;font-weight:500}
+.pp{font-weight:700;font-size:14.5px;text-align:right;white-space:nowrap}
+.box{background:#fff;border:1px solid var(--line);border-radius:20px;padding:6px 16px;margin:12px 0;font-size:14.5px}
+.box .r{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.box .r:last-child{border:0}.box .r span:first-child{color:var(--ink2)}
+.lock{filter:blur(5px);user-select:none}
+.ok{color:var(--acc);font-weight:700}
+.guar{display:flex;gap:12px;background:var(--soft);border-radius:18px;padding:14px;margin:14px 0;font-size:14px}
+.guar svg{width:26px;height:26px;color:var(--acc);flex:none}
+.guar b{display:block}
+.sheet-bg{position:fixed;inset:0;background:rgba(13,17,23,.5);z-index:100;display:none;align-items:flex-end}
+.sheet-bg.on{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:#fff;width:100%;max-width:520px;margin:0 auto;border-radius:28px 28px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(60%)}}
+.sheet h3{font:400 28px "Instrument Serif",serif;margin-bottom:2px}
+.sum{display:flex;justify-content:space-between;font-size:14.5px;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+.pay{display:block;width:100%;border:0;border-radius:14px;padding:15px;font:600 16px Inter;margin-bottom:10px;cursor:pointer}
+.pay.ap{background:#000;color:#fff}.pay.gp{background:#fff;color:#000;border:1px solid #cfd3d8}.pay.cd{background:var(--acc);color:#fff}
+.fine{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:4px}
+.spin{width:44px;height:44px;border:4px solid #e3e1db;border-top-color:var(--acc);border-radius:50%;animation:sp 0.8s linear infinite;margin:50px auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.note{background:#fff8e1;border:1px dashed #e0b800;color:#6b5200;border-radius:14px;padding:11px 13px;font-size:12.5px;margin:12px 0;display:none}
+body.notes .note{display:block}
+.gallery{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:12px -18px 0;padding:0 18px 6px}
+.gallery::-webkit-scrollbar{display:none}
+.gcard{flex:none;width:210px;scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.gcard img{width:100%;height:130px;object-fit:cover;display:block;background:#e9e6df}
+.gcard div{padding:10px 12px;font-size:13px}.gcard b{display:block;font-size:14px}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:16px;padding:14px;font:16px Inter;margin:12px 0;background:#fff;resize:vertical}
+.chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 13px;font-size:13px;font-weight:500;margin:0 6px 8px 0;cursor:pointer}
+.qh{font-weight:600;font-size:14px;margin:20px 0 8px}.qgrid>div{background:transparent}.qchip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:12px 16px;font:600 15px Inter;margin:0 8px 8px 0;cursor:pointer}.qchip.on{background:var(--acc);color:#fff;border-color:var(--acc)}.shut{display:flex;gap:12px;align-items:center;background:var(--warm);border-radius:16px;padding:10px;margin:8px 0}.shut b{display:block;font-size:14.5px}.shut span{font-size:12.5px;color:var(--ink2)}.shut svg{width:20px;height:20px;margin-left:auto;color:var(--ink2)}.shimg{width:56px;height:56px;border-radius:12px;background-size:cover;background-position:center;filter:blur(7px) brightness(.95);flex:none}.hero2{display:grid;gap:clamp(18px,4vw,64px);align-items:center}
+.cards{display:grid;gap:20px}
+.fcard{background:#fff;border:2px solid var(--acc);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(13,17,23,.6)}
+.fcard img{width:100%;height:clamp(210px,40vw,300px);object-fit:cover;display:block;background:#e9e6df}
+.fcard .fb{padding:clamp(16px,2.4vw,28px)}
+.fcard .fn{font-weight:600;font-size:clamp(18px,2vw,26px);line-height:1.2}
+.resgrid{display:grid;gap:22px}
+.qwrap{max-width:980px;margin:0 auto}
+.qchip{font-size:clamp(15px,1.5vw,19px)!important;padding:clamp(12px,1.4vw,18px) clamp(16px,2vw,28px)!important}
+.gcard img{height:clamp(130px,16vw,210px)}
+.wide{max-width:1100px;margin:0 auto}
+@media(min-width:900px){
+ .hero2{grid-template-columns:1.1fr .9fr}
+ .grid{grid-template-columns:repeat(3,1fr);gap:22px}.tile{min-height:clamp(150px,24vh,220px);padding:24px}.tile .ic{width:clamp(44px,8vh,64px);height:clamp(44px,8vh,64px)}.tile b{font-size:24px}.tile span{font-size:16px}
+ .gallery{display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0 0;padding:0;overflow:visible}.gcard{width:auto}
+ .resgrid{grid-template-columns:1fr}
+ .fcard.big{display:grid;grid-template-columns:1.1fr 1fr}.fcard.big img{height:100%;min-height:300px;max-height:420px}.fcard.big .fb{display:flex;flex-direction:column;justify-content:center}
+ .shutgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+ .cards{grid-template-columns:repeat(auto-fill,minmax(460px,1fr))}
+ .sheet-bg{align-items:center}.sheet{border-radius:28px;max-width:500px;animation:fade .3s}
+ .story{padding:30px}.story p{font-size:18px}.story p.q{font-size:34px}
+ .btn{font-size:18px;padding:19px}
+ .back{font-size:15px}
+ .steps{margin-top:22px}
+}
+.foot{font-size:12px;color:var(--ink2);text-align:center;margin-top:30px}.foot a{color:var(--ink2)}
+.snap{display:block;width:100%;border-radius:18px;border:1px solid var(--line);box-shadow:0 30px 60px -40px rgba(13,17,23,.55);cursor:zoom-in;background:#f2f0f1}
+.sbadge{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}.sbadge i{font-style:normal;background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.lockcard{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fff;height:clamp(110px,15vh,150px)}
+.lockcard .lb{position:absolute;inset:-12px;background-size:cover;background-position:top;filter:blur(13px) saturate(.9)}
+.lockcard .lt{position:absolute;inset:0;display:flex;gap:8px;align-items:center;justify-content:center;font-weight:700;font-size:14px;background:rgba(251,248,243,.45)}
+.lockcard .lt svg{width:18px;height:18px}
+.resgrid2{display:grid;gap:22px}
+.lbx{position:fixed;inset:0;background:rgba(13,17,23,.86);z-index:200;display:none;overflow:auto;padding:20px;cursor:zoom-out}.lbx.on{display:block}.lbx img{display:block;max-width:1200px;width:100%;margin:0 auto;border-radius:14px}
+.fcard .a{font-weight:700;font-size:17px}
+.cards2{display:grid;gap:26px}.fcard img.snap{height:auto!important;object-fit:initial}
+@media(min-width:900px){.resgrid2{grid-template-columns:1.55fr 1fr;align-items:start}.cards2{grid-template-columns:repeat(2,1fr)}}
+.pmeth{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:7px}
+.pmeth i{font-style:normal;display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:8px;height:30px;padding:0 10px;font:700 12px Inter;color:#1a1f36;white-space:nowrap}
+.pmeth svg{display:block;width:40px;height:auto}.pmeth svg[aria-label=mastercard]{width:30px}.pmeth img{display:block;height:20px;width:auto}.pmeth .vi{color:#1a1f71;font-style:italic;font-weight:800;letter-spacing:.02em}
+.pmeth .mcd{display:inline-block;width:22px;height:14px;position:relative}.pmeth .mcd:before,.pmeth .mcd:after{content:"";position:absolute;top:0;width:14px;height:14px;border-radius:50%}.pmeth .mcd:before{left:0;background:#eb001b}.pmeth .mcd:after{right:0;background:#f79e1b;mix-blend-mode:multiply}
+.pmsec{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:6px}
+.pmeth.sm i{height:26px;padding:0 8px}.pmeth.sm svg{width:34px}.pmeth.sm svg[aria-label=mastercard]{width:26px}.pmeth.sm img{height:16px}
+body.onhome .steps,body.onhome .stl{display:none}
+body.onhome .wrap{padding-bottom:40px}
+body.onhome h1{font-size:clamp(34px,min(4.4vw,8vh),60px);margin:6px 0 10px}
+body.onhome .hero2{align-items:center;gap:clamp(20px,3vw,48px)}
+.herocta{display:flex;flex-direction:column;gap:8px;max-width:420px;margin-top:18px}
+.herocta .btn{font-size:19px;padding:20px}
+.herocta .nt{text-align:left;margin:0}
+body.onhome .story{margin:6px 0;padding:22px}
+body.onhome .story p{font-size:15.5px;margin:0 0 8px}
+body.onhome .story p.q{font-size:28px;margin-bottom:10px}
+body.onhome .story .more p:not(.q){display:none}
+body.onhome .story.open .more p{display:block}
+.rm{background:none;border:0;color:var(--acc);font:600 13px Inter;cursor:pointer;padding:0;margin-top:2px}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}
+.mini{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}
+.mini img{display:block;width:100%;height:clamp(70px,12vh,110px);object-fit:cover;object-position:top}
+.mini div{padding:8px 11px;font-size:13px}.mini b{display:block}
+.strip svg{width:20px;height:20px;vertical-align:-4px;color:var(--acc)}
+.strip{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--soft);border-radius:16px;padding:12px 16px;margin-top:14px;font-size:13.5px}
+.strip>div:first-child{flex:1;min-width:280px}
+.strip .pmeth{margin:0}.strip .pmsec{display:none}
+@media(max-width:700px){.minis{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div class="wrap">
+ <div class="brand"><a href="#" id="logo">FindOrFree</a><span class="nf">NO FIND · NO PAY</span></div>
+ <div class="steps" id="steps"><i></i><i></i></div><div class="stl" id="stl"></div>
+ <div id="app"></div>
+ <div class="foot">© FindOrFree · <a href="../legal.html">Условия и возврат</a></div>
+</div>
+<div class="dock" id="dock" style="display:none"><div id="dockin"></div></div>
+<div class="lbx" id="lbx" onclick="this.classList.remove('on')"><img id="lbi" alt=""></div>
+<div class="sheet-bg" id="sbg"><div class="sheet" id="sheet"></div></div>
+<script data-goatcounter="https://findorfree.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* ===== настройки ===== */
+const CFG={priceILS:69,priceUSD:19,tg:'https://t.me/findorfree_inbox_bot',payUrl:'https://payments.payplus.co.il/l/24613629-600e-4225-855e-0503ad52e0d2',live:/(^|\.)findorfree\.com$/.test(location.hostname)};
+const IC={
+key:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22 24 9l16 13"/><path d="M12 20v18h24V20"/><circle cx="24" cy="29" r="3.5"/><path d="M24 32.5V37"/></svg>',
+wr:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M30 8a9 9 0 0 0-8 12L8 34a4 4 0 0 0 6 6l14-14a9 9 0 0 0 12-8l-6 5-5-1-1-5z"/></svg>',
+dr:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="32" height="32" rx="9"/><path d="M24 16v16M16 24h16"/></svg>',
+pt:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 7 40 15v18L24 41 8 33V15z"/><path d="M8 15l16 8 16-8M24 23v18"/></svg>',
+sw:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="24" rx="4"/><path d="M16 40h16M24 34v6M15 22l5 5 9-9"/></svg>',
+gl:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M8 24h32M24 8c6 5 6 27 0 32M24 8c-6 5-6 27 0 32"/></svg>',
+sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg>',
+lk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
+/* настоящие объявления (bezrealitky), фото по прямой ссылке */
+const POOL=[
+{id:'1097393',slug:'nabidka-pronajem-bytu-vondrousova-praha',disp:'3+1',m2:74,rent:28000,fee:6000,dep:28000,loc:'Řepy',addr:'Vondroušova, Praha-Řepy',extra:'частично с мебелью, лифт, подвал 2,5 м², лоджия 6 м²'},
+{id:'1092980',slug:'nabidka-pronajem-bytu-sokolovska-praha',disp:'3+kk',m2:71,rent:34400,fee:4300,dep:68800,loc:'Карлин',addr:'Sokolovská, Praha-Karlín',extra:'терраса 4 м², после реконструкции'},
+{id:'1097315',slug:'nabidka-pronajem-bytu-sazovicka-praha',disp:'3+kk',m2:83,rent:33000,fee:8000,dep:60000,loc:'Зличин',addr:'Sazovická, Praha-Zličín',extra:'с мебелью, лифт, балкон 7 м²'},
+{id:'949890',slug:'nabidka-pronajem-bytu-cernomorska-hlavni-mesto-praha',disp:'3+1',m2:105,rent:36000,fee:6000,dep:40000,loc:'Вршовице',addr:'Černomořská, Praha-Vršovice',extra:'мебель, лифт, парковка, балкон 5 м²'}
+].map(o=>({...o,snap:'img/find-'+o.id+'.jpg',url:'https://www.bezrealitky.cz/nemovitosti-byty-domy/'+o.id+'-'+o.slug}));
+const CHECKED='8 декабря';
+const K=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' Kč';
+function matches(){return POOL.slice()}
+const $=s=>document.querySelector(s),app=$('#app');const IL=/^(he|iw)/i.test(navigator.language||'')||(Intl.DateTimeFormat().resolvedOptions().timeZone||'')==='Asia/Jerusalem';const PR=()=>IL?'₪'+CFG.priceILS:'$'+CFG.priceUSD;const PN=()=>IL?'':'На странице оплаты сумма будет в шекелях (₪'+CFG.priceILS+'), ваш банк сам пересчитает по курсу. ';
+let paid=sessionStorage.fofPaid==='1',cur='home',topic='apt';
+/* ===== события (в бою — GoatCounter; здесь только консоль) ===== */
+function ev(n){try{if(window.goatcounter&&goatcounter.count)goatcounter.count({path:n,title:n,event:true})}catch(e){}console.log('[event]',n)}
+const depth={};addEventListener('scroll',()=>{const p=Math.round((scrollY+innerHeight)/document.documentElement.scrollHeight*100);[25,50,75,100].forEach(d=>{if(p>=d&&!depth[cur+d]){depth[cur+d]=1;ev('scroll-'+cur+'-'+d)}})},{passive:true});
+const STL=['','1 из 2 · ваша находка','2 из 2 · всё открыто'];
+function setStep(n){document.querySelectorAll('#steps i').forEach((e,i)=>e.classList.toggle('on',i<n));$('#stl').textContent=STL[n]||''}
+function dock(html){const d=$('#dock');if(!html){d.style.display='none';return}d.style.display='block';$('#dockin').innerHTML=html}
+function go(h){location.hash=h}
+/* ===== экраны ===== */
+const STORY={
+ru:{t:'Почему появился FindOrFree',q:'«Однажды мне был нужен мастер. Простая вещь.»',p:['Я искал долго: звонил, спрашивал, листал объявления, и нигде его не было.','А нашёл случайно: знакомый дал телефон. Один звонок, и всё решилось.','Тогда я понял, что почти всё нужное в жизни люди находят случайно или не находят совсем. Я решил, что случайностей больше не будет.'],f:'Так появился FindOrFree: поиск как профессия. Вы говорите, что вам нужно, а мы ищем до конца. Не нашли, не платите.',who:'Юрий, основатель'},
+en:{t:'Why FindOrFree exists',q:'“One day I needed a craftsman. A simple thing.”',p:['I searched for a long time: I called, I asked around, I scrolled through listings, and he was nowhere to be found.','I found him by chance: an acquaintance gave me a phone number. One call, and it was solved.','That is when I understood that people find almost everything they need in life by chance, or not at all. I decided there would be no more chance.'],f:'That is how FindOrFree began: search as a profession. You tell us what you need, and we keep searching until we find it. No find, no pay.',who:'Yuri, founder'},
+he:{t:'למה FindOrFree קיים',q:'„יום אחד הייתי צריך בעל מקצוע. דבר פשוט.”',p:['חיפשתי הרבה זמן: התקשרתי, שאלתי, דפדפתי במודעות, ואף אחד לא נמצא.','ומצאתי במקרה: מכר נתן לי מספר טלפון. שיחה אחת, והעניין נסגר.','אז הבנתי שכמעט כל מה שאנשים צריכים בחיים הם מוצאים במקרה, או לא מוצאים בכלל. החלטתי שלא יהיו עוד מקרים.'],f:'כך נולד FindOrFree: חיפוש כמקצוע. אתם אומרים מה אתם צריכים, ואנחנו מחפשים עד הסוף. לא מצאנו, לא משלמים.',who:'יורי, המייסד'}};
+let slang=(navigator.language||'ru').slice(0,2);slang=({he:'he',iw:'he',en:'en'})[slang]||'ru';
+function renderStory(l){if(l)slang=l;const e=STORY[slang],el=document.getElementById('story');if(!el)return;el.dir=slang==='he'?'rtl':'ltr';
+el.innerHTML=`<div class="who"><div class="av">${slang==='ru'?'Ю':slang==='he'?'י':'Y'}</div><div style="flex:1"><b>${e.who}</b><span>${e.t}</span></div><div class="lg">${['ru','en','he'].map(x=>`<button onclick="renderStory('${x}');ev('story-lang-${x}')" class="${x===slang?'on':''}">${x.toUpperCase()}</button>`).join('')}</div></div><p class="q">${e.q}</p><div class="more">${e.p.map(x=>`<p>${x}</p>`).join('')}</div><p style="font-weight:600;color:var(--acc2)">${e.f}</p><button class="rm" onclick="this.parentElement.classList.toggle('open');this.textContent=this.parentElement.classList.contains('open')?'Свернуть':'Читать полностью'">Читать полностью</button>`}
+
+function home(){cur='home';document.body.classList.add('onhome');setStep(0);dock('');
+app.innerHTML=`<div class="screen">
+<div class="hero2"><div>
+<span class="flag">Сегодня готовы квартиры в Праге</span>
+<h1>Мы находим то, что <em>не нашли вы</em>.</h1>
+<p class="sub">Покажем настоящую находку сразу, за пару секунд. Без вопросов и без почты.</p>
+<div class="herocta"><button class="btn" onclick="go('#res')">Показать мою находку</button><div class="nt">Первая находка бесплатно. Не нашли ничего: не платите.</div></div>
+</div><div class="story" id="story"></div></div>
+<div class="minis">${POOL.map(o=>`<div class="mini" onclick="go('#res')"><img src="${o.snap}" alt=""><div><b>${o.disp}, ${o.loc}</b>${K(o.rent)}</div></div>`).join('')}</div>
+<div class="strip"><div>${IC.sh} <b>Гарантия.</b> Не подошло ни одно из остальных: вернём деньги.</div>${PM('sm')}</div>
+</div>`;renderStory();ev('view-home')}
+const PM=(c)=>`<div class="pmeth ${c||''}"><i><svg viewBox="0 0 24 24" fill="#1A1F71" aria-label="visa"><path d="M9.112 8.262L5.97 15.758H3.92L2.374 9.775c-.094-.368-.175-.503-.461-.658C1.447 8.864.677 8.627 0 8.479l.046-.217h3.3a.904.904 0 01.894.764l.817 4.338 2.018-5.102zm8.033 5.049c.008-1.979-2.736-2.088-2.717-2.972.006-.269.262-.555.822-.628a3.66 3.66 0 011.913.336l.34-1.59a5.207 5.207 0 00-1.814-.333c-1.917 0-3.266 1.02-3.278 2.479-.012 1.079.963 1.68 1.698 2.04.756.367 1.01.603 1.006.931-.005.504-.602.725-1.16.734-.975.015-1.54-.263-1.992-.473l-.351 1.642c.453.208 1.289.39 2.156.398 2.037 0 3.37-1.006 3.377-2.564m5.061 2.447H24l-1.565-7.496h-1.656a.883.883 0 00-.826.55l-2.909 6.946h2.036l.405-1.12h2.488zm-2.163-2.656l1.02-2.815.588 2.815zm-8.16-4.84l-1.603 7.496H8.34l1.605-7.496z"/></svg></i><i><svg viewBox="0 0 24 24" fill="#1a1f36" aria-label="mastercard"><path d="M11.343 18.031c.058.049.12.098.181.146-1.177.783-2.59 1.238-4.107 1.238C3.32 19.416 0 16.096 0 12c0-4.095 3.32-7.416 7.416-7.416 1.518 0 2.931.456 4.105 1.238-.06.051-.12.098-.165.15C9.6 7.489 8.595 9.688 8.595 12c0 2.311 1.001 4.51 2.748 6.031zm5.241-13.447c-1.52 0-2.931.456-4.105 1.238.06.051.12.098.165.15C14.4 7.489 15.405 9.688 15.405 12c0 2.31-1.001 4.507-2.748 6.031-.058.049-.12.098-.181.146 1.177.783 2.588 1.238 4.107 1.238C20.68 19.416 24 16.096 24 12c0-4.094-3.32-7.416-7.416-7.416zM12 6.174c-.096.075-.189.15-.28.231C10.156 7.764 9.169 9.765 9.169 12c0 2.236.987 4.236 2.551 5.595.09.08.185.158.28.232.096-.074.189-.152.28-.232 1.563-1.359 2.551-3.359 2.551-5.595 0-2.235-.987-4.236-2.551-5.595-.09-.08-.184-.156-.28-.231z"/></svg></i><i><img src="https://payments.payplus.co.il/statics/cards/isracard.png" alt="Isracard" height="20" onerror="this.replaceWith(document.createTextNode('Isracard'))"></i><i><svg viewBox="0 0 24 24" fill="#000" aria-label="applepay"><path d="M2.15 4.318a42.16 42.16 0 0 0-.454.003c-.15.005-.303.013-.452.04a1.44 1.44 0 0 0-1.06.772c-.07.138-.114.278-.14.43-.028.148-.037.3-.04.45A10.2 10.2 0 0 0 0 6.222v11.557c0 .07.002.138.003.207.004.15.013.303.04.452.027.15.072.291.142.429a1.436 1.436 0 0 0 .63.63c.138.07.278.115.43.142.148.027.3.036.45.04l.208.003h20.194l.207-.003c.15-.004.303-.013.452-.04.15-.027.291-.071.428-.141a1.432 1.432 0 0 0 .631-.631c.07-.138.115-.278.141-.43.027-.148.036-.3.04-.45.002-.07.003-.138.003-.208l.001-.246V6.221c0-.07-.002-.138-.004-.207a2.995 2.995 0 0 0-.04-.452 1.446 1.446 0 0 0-1.2-1.201 3.022 3.022 0 0 0-.452-.04 10.448 10.448 0 0 0-.453-.003zm0 .512h19.942c.066 0 .131.002.197.003.115.004.25.01.375.032.109.02.2.05.287.094a.927.927 0 0 1 .407.407.997.997 0 0 1 .094.288c.022.123.028.258.031.374.002.065.003.13.003.197v11.552c0 .065 0 .13-.003.196-.003.115-.009.25-.032.375a.927.927 0 0 1-.5.693 1.002 1.002 0 0 1-.286.094 2.598 2.598 0 0 1-.373.032l-.2.003H1.906c-.066 0-.133-.002-.196-.003a2.61 2.61 0 0 1-.375-.032c-.109-.02-.2-.05-.288-.094a.918.918 0 0 1-.406-.407 1.006 1.006 0 0 1-.094-.288 2.531 2.531 0 0 1-.032-.373 9.588 9.588 0 0 1-.002-.197V6.224c0-.065 0-.131.002-.197.004-.114.01-.248.032-.375.02-.108.05-.199.094-.287a.925.925 0 0 1 .407-.406 1.03 1.03 0 0 1 .287-.094c.125-.022.26-.029.375-.032.065-.002.131-.002.196-.003zm4.71 3.7c-.3.016-.668.199-.88.456-.191.22-.36.58-.316.918.338.03.675-.169.888-.418.205-.258.345-.603.308-.955zm2.207.42v5.493h.852v-1.877h1.18c1.078 0 1.835-.739 1.835-1.812 0-1.07-.742-1.805-1.808-1.805zm.852.719h.982c.739 0 1.161.396 1.161 1.089 0 .692-.422 1.092-1.164 1.092h-.979zm-3.154.3c-.45.01-.83.28-1.05.28-.235 0-.593-.264-.981-.257a1.446 1.446 0 0 0-1.23.747c-.527.908-.139 2.255.374 2.995.249.366.549.769.944.754.373-.014.52-.242.973-.242.454 0 .586.242.98.235.41-.007.667-.366.915-.733.286-.417.403-.82.41-.841-.007-.008-.79-.308-.797-1.209-.008-.754.615-1.113.644-1.135-.352-.52-.9-.578-1.09-.593a1.123 1.123 0 0 0-.092-.002zm8.204.397c-.99 0-1.606.533-1.652 1.256h.777c.072-.358.369-.586.845-.586.502 0 .803.266.803.711v.309l-1.097.064c-.951.054-1.488.484-1.488 1.184 0 .72.548 1.207 1.332 1.207.526 0 1.032-.281 1.264-.727h.019v.659h.788v-2.76c0-.803-.62-1.317-1.591-1.317zm1.94.072l1.446 4.009c0 .003-.073.24-.073.247-.125.41-.33.571-.711.571-.069 0-.206 0-.267-.015v.666c.06.011.267.019.335.019.83 0 1.226-.312 1.568-1.283l1.5-4.214h-.868l-1.012 3.259h-.015l-1.013-3.26zm-1.167 2.189v.316c0 .521-.45.917-1.024.917-.442 0-.731-.228-.731-.579 0-.342.278-.56.769-.593z"/></svg></i><i><svg viewBox="0 0 24 24" fill="#3c4043" aria-label="googlepay"><path d="M3.963 7.235A3.963 3.963 0 00.422 9.419a3.963 3.963 0 000 3.559 3.963 3.963 0 003.541 2.184c1.07 0 1.97-.352 2.627-.957.748-.69 1.18-1.71 1.18-2.916a4.722 4.722 0 00-.07-.806H3.964v1.526h2.14a1.835 1.835 0 01-.79 1.205c-.356.241-.814.379-1.35.379-1.034 0-1.911-.697-2.225-1.636a2.375 2.375 0 010-1.517c.314-.94 1.191-1.636 2.225-1.636a2.152 2.152 0 011.52.594l1.132-1.13a3.808 3.808 0 00-2.652-1.033zm6.501.55v6.9h.886V11.89h1.465c.603 0 1.11-.196 1.522-.588a1.911 1.911 0 00.635-1.464 1.92 1.92 0 00-.635-1.456 2.125 2.125 0 00-1.522-.598zm2.427.85a1.156 1.156 0 01.823.365 1.176 1.176 0 010 1.686 1.171 1.171 0 01-.877.357H11.35V8.635h1.487a1.156 1.156 0 01.054 0zm4.124 1.175c-.842 0-1.477.308-1.907.925l.781.491c.288-.417.68-.626 1.175-.626a1.255 1.255 0 01.856.323 1.009 1.009 0 01.366.785v.202c-.34-.193-.774-.289-1.3-.289-.617 0-1.11.145-1.479.434-.37.288-.554.677-.554 1.165a1.476 1.476 0 00.525 1.156c.35.308.785.463 1.305.463.61 0 1.098-.27 1.465-.81h.038v.655h.848v-2.909c0-.61-.19-1.09-.568-1.44-.38-.35-.896-.525-1.551-.525zm2.263.154l1.946 4.422-1.098 2.38h.915L24 9.963h-.965l-1.368 3.391h-.02l-1.406-3.39zm-2.146 2.368c.494 0 .88.11 1.156.33 0 .372-.147.696-.44.973a1.413 1.413 0 01-.997.414 1.081 1.081 0 01-.69-.232.708.708 0 01-.293-.578c0-.257.12-.47.363-.647.24-.173.54-.26.9-.26Z"/></svg></i></div><div class="pmsec">Оплата через PayPlus по защищённому соединению. Данные карты мы не видим.</div>`;
+function lbx(src){document.getElementById('lbi').src=src;document.getElementById('lbx').classList.add('on')}
+function res(){cur='res';document.body.classList.remove('onhome');setStep(1);const m=matches(),f=m[0],rest=m.length-1;
+dock(`<button class="btn" onclick="openPay()">Открыть ещё ${rest} и адреса · ${PR()}</button><div class="nt">Откроются сразу, на этой странице. Не подошло — вернём ${PR()}</div>${PM('sm')}`);
+app.innerHTML=`<div class="screen"><button class="back" onclick="go('#')">← Назад</button><div><span class="flag">Нашли для вас ${m.length}. Показываем самую подходящую</span></div>
+<h1 style="margin-top:14px">Вот ваша находка</h1><div class="resgrid2"><div>
+<img class="snap" src="${f.snap}" alt="Скриншот настоящего объявления" onclick="lbx(this.src)">
+<div class="sbadge"><i>Настоящее объявление</i><i>Снято ${CHECKED}</i><i>Источник и адрес откроются после оплаты</i></div>
+<div class="fine" style="text-align:left;margin-top:8px">Нажмите на картинку, чтобы увеличить.</div></div>
+<div><div class="story" style="margin-top:0"><b style="font-size:17px">Ещё ${rest} под ваш запрос найдено</b><p class="sub" style="font-size:14.5px;margin:6px 0 12px">Показываем после оплаты. Выбирать между ними будете уже вы.</p><div style="display:grid;gap:10px">${m.slice(1).map((o,i)=>`<div class="lockcard"><div class="lb" style="background-image:url(${o.snap})"></div><div class="lt">${IC.lk}Вариант ${i+2}</div></div>`).join('')}</div></div>
+<div class="guar">${IC.sh}<div><b>Не подошло — вернём ${PR()}</b>Открыли остальные варианты и ни один не подошёл: возвращаем деньги.</div></div>
+<div class="note"><b>Что здесь:</b> бесплатная находка показана целиком, как на сайте объявлений. Скрыты только название сайта, адрес и контакты. Остальные размыты и открываются после оплаты вместе с адресами и ссылками.</div></div></div></div>`;ev('view-res')}
+function full(o){return `<div class="fcard"><img class="snap" style="border:0;border-radius:0;box-shadow:none" src="${o.snap}" alt="" onclick="lbx(this.src)"><div class="fb"><div class="a">${o.addr}</div><div class="chips" style="margin-top:8px"><i>${K(o.rent)} в месяц</i><i>+ платежи ${K(o.fee)}</i><i>залог ${K(o.dep)}</i></div><div class="pm" style="margin-top:8px;font-size:14px">${o.disp}, ${o.m2} м², ${o.loc}. ${o.extra}</div><a class="btn" style="margin-top:14px" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing')">Открыть объявление на сайте</a><div class="fine" style="margin-top:8px">Данные объявления на ${CHECKED}</div></div></div>`}
+function openPay(){ev('pay-open');const rest=matches().length-1;$('#sheet').innerHTML=`<h3>Открыть ещё ${rest} и адреса</h3><div class="sum"><span>Все варианты под ваш запрос</span><b>${PR()}</b></div>${IL?'':`<div class="guar" style="margin:0 0 12px;font-size:13px">${IC.sh}<div>Цена: <b style="display:inline">$${CFG.priceUSD}</b>. ${PN()}Это нормально: списание придёт в вашей валюте.</div></div>`}
+<button class="pay ap" onclick="doPay('applepay')">Apple Pay</button><button class="pay gp" onclick="doPay('googlepay')">Google Pay</button><button class="pay cd" onclick="doPay('card')">Картой</button>
+${PM()}<div class="fine">${CFG.live?'Откроется защищённая страница оплаты PayPlus.':'Имитация. В бою здесь откроется защищённая страница оплаты PayPlus. Apple Pay на iPhone, Google Pay на Android.'}</div>`;$('#sbg').classList.add('on')}
+$('#sbg').onclick=e=>{if(e.target.id==='sbg')$('#sbg').classList.remove('on')};
+function doPay(m){ev('pay-'+m);if(CFG.live){localStorage.fofWait='1';location.href=CFG.payUrl;return}$('#sheet').innerHTML='<div class="spin"></div><div style="text-align:center;font-weight:600">Оплата…</div><div class="fine" style="margin-bottom:30px">имитация</div>';setTimeout(()=>{$('#sbg').classList.remove('on');paid=true;sessionStorage.fofPaid='1';go('#done')},1300)}
+function done(){cur='done';document.body.classList.remove('onhome');if(!paid){go('#res');return}setStep(2);const m=matches();
+dock(`<a class="btn" href="${CFG.tg}" target="_blank" rel="noopener" onclick="ev('viewing-tg')">Написать нам: договориться о просмотре</a><div class="nt">Откроется чат в Telegram. Мы свяжемся с хозяином и поедем с вами</div>`);
+app.innerHTML=`<div class="screen"><div style="text-align:center;margin-top:18px"><div style="width:64px;height:64px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 10px;color:var(--acc)"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div></div>
+<h1 style="text-align:center;margin-top:0">Открыто: ${m.length}</h1>
+<div class="story" style="margin:14px 0;border:2px solid var(--acc)"><b style="font-size:16px">Где ваши находки</b><p class="sub" style="font-size:14.5px;margin:6px 0 10px">Они хранятся по вашей личной ссылке. Откройте её с любого телефона, когда нужно. Сохраните сейчас:</p>
+<div id="plink" style="background:var(--soft);border-radius:12px;padding:10px 12px;font-size:12.5px;word-break:break-all;color:var(--acc2)"></div>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn ghost" style="padding:12px;font-size:14px" onclick="copyLink()" id="cpb">Скопировать</button><a class="btn ghost" style="padding:12px;font-size:14px" id="shtg" target="_blank" rel="noopener" onclick="ev('save-telegram')">В Telegram</a><a class="btn ghost" style="padding:12px;font-size:14px" id="shml" onclick="ev('save-mail')">На почту</a></div>
+<div class="fine" style="margin-top:8px">Сохраните её: по ссылке находки откроются с любого телефона.</div></div>
+<div class="cards2">${m.map(full).join('')}</div>
+<div class="story"><b style="font-size:16px">Выбрали? Мы поедем с вами</b><p class="sub" style="font-size:14.5px;margin:6px 0 0">Свяжемся с хозяином, договоримся о просмотре, проверим договор и платежи, останемся до ключей. Весь проект от $300.</p></div>
+<div class="story"><b style="font-size:16px">Всё получилось?</b><p class="sub" style="font-size:14.5px;margin:6px 0 0">Через день спросим, как прошло. Ваш честный отзыв (хоть плохой) появится у нас как есть.</p></div></div>`;ev('view-done');initLink()}
+function plinkUrl(){let t=sessionStorage.fofTok;if(!t){t=Math.random().toString(36).slice(2,10);sessionStorage.fofTok=t}return location.origin+location.pathname+'#done-'+t}
+function initLink(){const u=plinkUrl();document.getElementById('plink').textContent=u;document.getElementById('shtg').href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent('Моя находка FindOrFree');document.getElementById('shml').href='mailto:?subject='+encodeURIComponent('Моя находка FindOrFree')+'&body='+encodeURIComponent(u)}
+function copyLink(){const u=plinkUrl();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}).finally(()=>{document.getElementById('cpb').textContent='Скопировано';ev('save-copy')})}
+const R={'':home,res:res,done:done};
+function route(){const sp=new URLSearchParams(location.search);if(sp.get('paid')==='1'&&localStorage.fofWait){localStorage.removeItem('fofWait');paid=true;sessionStorage.fofPaid='1';ev('paid-return');history.replaceState(null,'',location.pathname+'#done');}else if(sp.get('paid')==='0'){history.replaceState(null,'',location.pathname+'#res')}const h=location.hash.slice(1);if(h.startsWith('done-')){paid=true;sessionStorage.fofTok=h.split('-')[1];sessionStorage.fofPaid='1';done();scrollTo(0,0);return}$('#sbg').classList.remove('on');(R[location.hash.slice(1)]||home)();scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>c.style.background='var(--soft)');
+route();
+</script></body></html>
