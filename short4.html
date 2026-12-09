@@ -492,6 +492,8 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
       <textarea id="req" name="request" required></textarea>
       <label class="step" for="email"><i>2</i><span data-i18n="f_email">Your email (answer goes here)</span></label>
       <input id="email" name="email" type="email" required>
+      <label class="nlopt"><input id="nl" type="checkbox"> <span>Send me new finds and offers, and get a discount on my next search</span></label>
+      <input id="tgh" name="telegram" type="text" placeholder="Telegram @name for a copy (optional)" class="tgopt">
       <label class="opt" data-i18n="f_tier">Level — optional. Not sure? Leave it, we will suggest one</label>
       <div class="tiers">
         <div class="tier" data-tier="simple"><b>$19</b><span data-i18n="t1h">Level 1 · Quick find</span></div>
@@ -1038,7 +1040,7 @@ document.getElementById("form").addEventListener("submit",async e=>{
   const price=tier==="project"?t("t4amt"):money(tier);
   const payload={
     _subject:`[FindOrFree] ${tier.toUpperCase()} ${price} — new request`,
-    tier, price, request:req.value.trim(), email:email.value.trim(),
+    tier, price, request:req.value.trim(), email:email.value.trim(), newsletter:(document.getElementById("nl")||{}).checked?"YES: subscribed to offers":"no", telegram:((document.getElementById("tgh")||{}).value||"").trim(),
     name:document.getElementById("name").value.trim(),
     deadline:document.getElementById("deadline").value, language:lang, page:location.href,
     agreed_terms:"YES — Terms + Refund policy accepted; asked to start right after payment; "+new Date().toISOString()
@@ -1108,6 +1110,8 @@ try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}})(
 <script data-goatcounter="https://findorfree.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="/tg-button.js" defer></script>
 <style id="short-css">
+.nlopt{display:flex;gap:10px;align-items:flex-start;margin:10px 0 0;font-size:14px;color:#445;cursor:pointer}.nlopt input{width:auto;margin-top:3px}.tgopt{margin-top:10px;font-size:15px!important}
+
 /* compact */
 .trust{margin:48px 0 0!important;padding:22px 0!important}
 .trust .tq{display:none}
