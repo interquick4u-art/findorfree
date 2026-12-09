@@ -574,7 +574,7 @@ function open(k){cur=TOP[k];if(!cur)return;document.getElementById("tph").textCo
 document.getElementById("tpq").innerHTML=cur.q.map(function(x,i){return '<label>'+x[0]+'</label><input data-i="'+i+'" placeholder="'+x[1]+'"'+(x[2]?' list="dl_'+x[2]+'"':'')+'>'}).join("");
 document.getElementById("tpp").innerHTML=cur.p;document.getElementById("tpb").textContent=cur.b;tp.hidden=false;document.body.style.overflow="hidden";setTimeout(function(){tp.querySelector("input").focus()},50)}
 function close(){tp.hidden=true;document.body.style.overflow=""}
-document.querySelector(".gal").addEventListener("click",function(e){var c=e.target.closest(".gcard");if(!c)return;e.stopImmediatePropagation();open(c.querySelector("figcaption").textContent.trim())},true);
+document.querySelector(".gal").addEventListener("click",function(e){var c=e.target.closest(".gcard");if(!c)return;e.stopImmediatePropagation();open(["Apartment","Repairman","Doctor","Rare part","Software"][[].indexOf.call(c.parentNode.children,c)])},true);
 document.getElementById("tpx").onclick=close;tp.addEventListener("click",function(e){if(e.target===tp)close()});document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 document.getElementById("tpf").addEventListener("submit",function(e){e.preventDefault();if(cur.go){location.href=cur.go;return}
 var v=[].map.call(tp.querySelectorAll("input"),function(i,n){return cur.q[n][0]+" "+i.value}).join("; ");var r=document.getElementById("req");if(r)r.value=document.getElementById("tph").textContent+": "+v;close();document.getElementById("request").scrollIntoView({behavior:"smooth"});setTimeout(function(){var m=document.getElementById("email");m&&m.focus()},600)});
