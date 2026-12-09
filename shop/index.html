@@ -115,6 +115,12 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 .fcard .a{font-weight:700;font-size:17px}
 .cards2{display:grid;gap:26px}.fcard img.snap{height:auto!important;object-fit:initial}
 @media(min-width:900px){.resgrid2{grid-template-columns:1.55fr 1fr;align-items:start}.cards2{grid-template-columns:repeat(2,1fr)}}
+.pmeth{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin-top:7px}
+.pmeth i{font-style:normal;display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid var(--line);border-radius:8px;height:26px;padding:0 9px;font:700 12px Inter;color:#1a1f36;white-space:nowrap}
+.pmeth .vi{color:#1a1f71;font-style:italic;font-weight:800;letter-spacing:.02em}
+.pmeth .mcd{display:inline-block;width:22px;height:14px;position:relative}.pmeth .mcd:before,.pmeth .mcd:after{content:"";position:absolute;top:0;width:14px;height:14px;border-radius:50%}.pmeth .mcd:before{left:0;background:#eb001b}.pmeth .mcd:after{right:0;background:#f79e1b;mix-blend-mode:multiply}
+.pmsec{font-size:11.5px;color:var(--ink2);text-align:center;margin-top:6px}
+.pmeth.sm i{height:23px;font-size:11px;padding:0 7px}
 </style></head><body>
 <div class="wrap">
  <div class="brand"><a href="#" id="logo">FindOrFree</a><span class="nf">NO FIND · NO PAY</span></div>
@@ -178,9 +184,10 @@ app.innerHTML=`<div class="screen">
 <div class="gallery">${POOL.map(o=>`<div class="gcard" onclick="go('#res')" style="cursor:pointer"><img src="${o.snap}" alt="" style="object-position:top"><div><b>${o.disp}, ${o.loc}</b>${K(o.rent)}</div></div>`).join('')}</div>
 <div class="guar" style="margin-top:22px">${IC.sh}<div><b>Наша гарантия</b>Первая находка бесплатна: вы видите всё объявление, кроме источника и адреса. Вы платите только за остальные варианты и за открытие адресов. Не нашли ничего: вы ничего не платите. Открыли остальные и ни один не подошёл: вернём деньги.</div></div>
 </div>`;renderStory();ev('view-home')}
+const PM=(c)=>`<div class="pmeth ${c||''}"><i class="vi">VISA</i><i><span class="mcd"></span>Mastercard</i><i>Isracard</i><i>Apple Pay</i><i>Google Pay</i></div><div class="pmsec">Оплата через PayPlus по защищённому соединению. Данные карты мы не видим.</div>`;
 function lbx(src){document.getElementById('lbi').src=src;document.getElementById('lbx').classList.add('on')}
 function res(){cur='res';setStep(1);const m=matches(),f=m[0],rest=m.length-1;
-dock(`<button class="btn" onclick="openPay()">Открыть ещё ${rest} и адреса · ${PR()}</button><div class="nt">Откроются сразу, на этой странице. Не подошло — вернём ${PR()}</div>`);
+dock(`<button class="btn" onclick="openPay()">Открыть ещё ${rest} и адреса · ${PR()}</button><div class="nt">Откроются сразу, на этой странице. Не подошло — вернём ${PR()}</div>${PM('sm')}`);
 app.innerHTML=`<div class="screen"><button class="back" onclick="go('#')">← Назад</button><div><span class="flag">Нашли для вас ${m.length}. Показываем самую подходящую</span></div>
 <h1 style="margin-top:14px">Вот ваша находка</h1><div class="resgrid2"><div>
 <img class="snap" src="${f.snap}" alt="Скриншот настоящего объявления" onclick="lbx(this.src)">
@@ -192,7 +199,7 @@ app.innerHTML=`<div class="screen"><button class="back" onclick="go('#')">← Н
 function full(o){return `<div class="fcard"><img class="snap" style="border:0;border-radius:0;box-shadow:none" src="${o.snap}" alt="" onclick="lbx(this.src)"><div class="fb"><div class="a">${o.addr}</div><div class="chips" style="margin-top:8px"><i>${K(o.rent)} в месяц</i><i>+ платежи ${K(o.fee)}</i><i>залог ${K(o.dep)}</i></div><div class="pm" style="margin-top:8px;font-size:14px">${o.disp}, ${o.m2} м², ${o.loc}. ${o.extra}</div><a class="btn" style="margin-top:14px" href="${o.url}" target="_blank" rel="noopener" onclick="ev('open-listing')">Открыть объявление на сайте</a><div class="fine" style="margin-top:8px">Данные объявления на ${CHECKED}</div></div></div>`}
 function openPay(){ev('pay-open');const rest=matches().length-1;$('#sheet').innerHTML=`<h3>Открыть ещё ${rest} и адреса</h3><div class="sum"><span>Все варианты под ваш запрос</span><b>${PR()}</b></div>${IL?'':`<div class="guar" style="margin:0 0 12px;font-size:13px">${IC.sh}<div>Цена: <b style="display:inline">$${CFG.priceUSD}</b>. ${PN()}Это нормально: списание придёт в вашей валюте.</div></div>`}
 <button class="pay ap" onclick="doPay('applepay')">Apple Pay</button><button class="pay gp" onclick="doPay('googlepay')">Google Pay</button><button class="pay cd" onclick="doPay('card')">Картой</button>
-<div class="fine">${CFG.live?'Откроется защищённая страница оплаты PayPlus.':'Имитация. В бою здесь откроется защищённая страница оплаты PayPlus. Apple Pay на iPhone, Google Pay на Android.'}</div>`;$('#sbg').classList.add('on')}
+${PM()}<div class="fine">${CFG.live?'Откроется защищённая страница оплаты PayPlus.':'Имитация. В бою здесь откроется защищённая страница оплаты PayPlus. Apple Pay на iPhone, Google Pay на Android.'}</div>`;$('#sbg').classList.add('on')}
 $('#sbg').onclick=e=>{if(e.target.id==='sbg')$('#sbg').classList.remove('on')};
 function doPay(m){ev('pay-'+m);if(CFG.live){localStorage.fofWait='1';location.href=CFG.payUrl;return}$('#sheet').innerHTML='<div class="spin"></div><div style="text-align:center;font-weight:600">Оплата…</div><div class="fine" style="margin-bottom:30px">имитация</div>';setTimeout(()=>{$('#sbg').classList.remove('on');paid=true;sessionStorage.fofPaid='1';go('#done')},1300)}
 function done(){cur='done';if(!paid){go('#res');return}setStep(2);const m=matches();
