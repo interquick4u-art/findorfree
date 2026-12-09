@@ -197,6 +197,23 @@ body.onhome .sub{font-size:clamp(17px,1.5vw,21px);max-width:30em}
 .vis .main{max-height:clamp(300px,52vh,470px)}
 .vis .main img{height:auto!important;object-fit:initial!important}
 .vis .lk{right:12px!important;top:14px!important}
+
+/* один шрифт */
+h1,h2,h3,.proof h3,.fq q,.story p.q,.sheet h3,.stbox p.q,.gbig h2{font-family:Inter,system-ui,sans-serif!important;font-style:normal!important}
+h1{font-weight:700;letter-spacing:-.035em}
+h1 em,.hero2 h1 em{font-style:normal!important;color:var(--acc)}
+body.onhome h1{line-height:1.02}
+.proof h3{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.fq q{font-size:17px;font-weight:500;line-height:1.35;color:var(--ink)}
+.pricesent{font-size:16.5px;color:var(--ink);margin-top:20px;font-weight:500}
+.sumc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:12px;font-size:15.5px;line-height:1.45}
+.sumc b{display:block;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc);margin-bottom:4px}
+.vis .main{max-height:none!important}
+.vis .main img{height:clamp(240px,40vh,380px)!important;object-fit:cover!important;object-position:center}
+.vis .cap{padding:16px 20px 18px;background:#fff}
+.vis .cap .t{font-weight:700;font-size:19px}.vis .cap .p{font-size:16px;margin-top:4px}.vis .cap .f{font-size:14.5px;color:var(--ink2);margin-top:6px}
+.vis .cap .a{margin-top:8px;font-size:13.5px;color:var(--ink2);background:linear-gradient(90deg,#eef0f1,#f6f6f6);display:inline-block;border-radius:8px;padding:3px 10px}
+.vis .bd{left:14px!important;top:14px!important;bottom:auto!important}
 </style></head><body>
 <div class="wrap">
  <div class="brand"><a href="#" id="logo">FindOrFree</a><span class="nf">NO FIND · NO PAY</span></div>
@@ -222,10 +239,10 @@ sh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" 
 lk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'};
 /* настоящие объявления (bezrealitky), фото по прямой ссылке */
 const POOL=[
-{id:'1097393',slug:'nabidka-pronajem-bytu-vondrousova-praha',disp:'3+1',m2:74,rent:28000,fee:6000,dep:28000,loc:'Řepy',addr:'Vondroušova, Praha-Řepy',extra:'частично с мебелью, лифт, подвал 2,5 м², лоджия 6 м²'},
+{id:'949890',slug:'nabidka-pronajem-bytu-cernomorska-hlavni-mesto-praha',disp:'3+1',m2:105,rent:36000,fee:6000,dep:40000,loc:'Вршовице',addr:'Černomořská, Praha-Vršovice',extra:'мебель, лифт, парковка, балкон 5 м²'},
 {id:'1092980',slug:'nabidka-pronajem-bytu-sokolovska-praha',disp:'3+kk',m2:71,rent:34400,fee:4300,dep:68800,loc:'Карлин',addr:'Sokolovská, Praha-Karlín',extra:'терраса 4 м², после реконструкции'},
 {id:'1097315',slug:'nabidka-pronajem-bytu-sazovicka-praha',disp:'3+kk',m2:83,rent:33000,fee:8000,dep:60000,loc:'Зличин',addr:'Sazovická, Praha-Zličín',extra:'с мебелью, лифт, балкон 7 м²'},
-{id:'949890',slug:'nabidka-pronajem-bytu-cernomorska-hlavni-mesto-praha',disp:'3+1',m2:105,rent:36000,fee:6000,dep:40000,loc:'Вршовице',addr:'Černomořská, Praha-Vršovice',extra:'мебель, лифт, парковка, балкон 5 м²'}
+{id:'1097393',slug:'nabidka-pronajem-bytu-vondrousova-praha',disp:'3+1',m2:74,rent:28000,fee:6000,dep:28000,loc:'Ржепы',addr:'Vondroušova, Praha-Řepy',extra:'частично с мебелью, лифт, подвал 2,5 м², лоджия 6 м²'}
 ].map(o=>({...o,snap:'img/find-'+o.id+'.jpg',url:'https://www.bezrealitky.cz/nemovitosti-byty-domy/'+o.id+'-'+o.slug}));
 const CHECKED='8 декабря';
 const K=n=>n.toLocaleString('ru-RU').replace(/\u00a0/g,' ')+' Kč';
@@ -244,7 +261,7 @@ const STORY={
 ru:{t:'Почему появился FindOrFree',q:'«Однажды мне был нужен мастер. Простая вещь.»',p:['Я искал долго: звонил, спрашивал, листал объявления, и нигде его не было.','А нашёл случайно: знакомый дал телефон. Один звонок, и всё решилось.','Тогда я понял, что почти всё нужное в жизни люди находят случайно или не находят совсем. Я решил, что случайностей больше не будет.'],f:'Так появился FindOrFree: поиск как профессия. Вы говорите, что вам нужно, а мы ищем до конца. Не нашли, не платите.',who:'Юрий, основатель'},
 en:{t:'Why FindOrFree exists',q:'“One day I needed a craftsman. A simple thing.”',p:['I searched for a long time: I called, I asked around, I scrolled through listings, and he was nowhere to be found.','I found him by chance: an acquaintance gave me a phone number. One call, and it was solved.','That is when I understood that people find almost everything they need in life by chance, or not at all. I decided there would be no more chance.'],f:'That is how FindOrFree began: search as a profession. You tell us what you need, and we keep searching until we find it. No find, no pay.',who:'Yuri, founder'},
 he:{t:'למה FindOrFree קיים',q:'„יום אחד הייתי צריך בעל מקצוע. דבר פשוט.”',p:['חיפשתי הרבה זמן: התקשרתי, שאלתי, דפדפתי במודעות, ואף אחד לא נמצא.','ומצאתי במקרה: מכר נתן לי מספר טלפון. שיחה אחת, והעניין נסגר.','אז הבנתי שכמעט כל מה שאנשים צריכים בחיים הם מוצאים במקרה, או לא מוצאים בכלל. החלטתי שלא יהיו עוד מקרים.'],f:'כך נולד FindOrFree: חיפוש כמקצוע. אתם אומרים מה אתם צריכים, ואנחנו מחפשים עד הסוף. לא מצאנו, לא משלמים.',who:'יורי, המייסד'}};
-let slang=(navigator.language||'ru').slice(0,2);slang=({he:'he',iw:'he',en:'en'})[slang]||'ru';
+let slang='ru';
 function renderStory(l){if(l)slang=l;const e=STORY[slang],el=document.getElementById('story');if(!el)return;el.dir=slang==='he'?'rtl':'ltr';
 el.innerHTML=`<div class="who"><div class="av">${slang==='ru'?'Ю':slang==='he'?'י':'Y'}</div><div style="flex:1"><b>${e.who}</b><span>${e.t}</span></div><div class="lg">${['ru','en','he'].map(x=>`<button onclick="renderStory('${x}');ev('story-lang-${x}')" class="${x===slang?'on':''}">${x.toUpperCase()}</button>`).join('')}</div></div><p class="q">${e.q}</p><div class="more">${e.p.map(x=>`<p>${x}</p>`).join('')}</div><p style="font-weight:600;color:var(--acc2)">${e.f}</p><button class="rm" onclick="this.parentElement.classList.toggle('open');this.textContent=this.parentElement.classList.contains('open')?'Свернуть':'Читать полностью'">Читать полностью</button>`}
 
@@ -255,11 +272,11 @@ app.innerHTML=`<div class="screen">
 <h1>Что вам <em>найти</em>?</h1>
 <p class="sub">Скажите, что нужно. Мы найдём и покажем настоящий вариант, а не ссылку на поиск.</p>
 ${intake()}
-<div class="pricerow"><span><b>Первая находка</b> бесплатно</span><span><b>Остальные варианты</b> ${PR()}</span><span><b>Не нашли</b> не платите</span></div>
+<p class="pricesent"><span style="white-space:nowrap">Первая находка бесплатно.</span> <span style="white-space:nowrap">Остальные варианты — ${PR()}.</span> <span style="white-space:nowrap">Не нашли ничего — не платите.</span></p>
 </div>
-<div class="vis" onclick="topicGo('apt')"><div class="main"><img src="${f.snap}" alt="Пример находки"></div><div class="bd">Пример: что мы нашли для клиента ${CHECKED}</div><div class="lk">Так выглядит находка</div></div></div>
+<div class="vis" onclick="topicGo('apt')"><div class="main"><img src="img/ph-949890.jpg" alt="Пример находки: квартира в Праге"><div class="cap"><div class="t">Квартира 3+1, 105 м², Вршовице, Прага</div><div class="p"><b>36 000 Kč</b> в месяц · платежи 6 000 Kč · залог 40 000 Kč</div><div class="f">С мебелью · лифт · парковка · балкон 5 м²</div><div class="a">Улица и источник откроются после оплаты</div></div></div><div class="bd">Пример: что мы нашли для клиента ${CHECKED}</div></div></div>
 <div class="proof">
-<div><h3>Как это работает</h3><ol><li><b>1</b>Пишете, что нужно найти</li><li><b>2</b>Видите настоящую находку, бесплатно</li><li><b>3</b>Платите ${PR()}, только если нужны остальные варианты и адреса. Не подошли — вернём деньги</li></ol></div>
+<div><h3>Как это работает</h3><ol><li><b>1</b>Пишете, что нужно найти</li><li><b>2</b>Видите настоящую находку, бесплатно</li><li><b>3</b>Платите ${PR()}, только если нужны остальные варианты и адреса</li></ol></div>
 <div><h3>Гарантия</h3><p>Первая находка бесплатна: видно всё объявление, кроме источника и адреса, они закрыты лёгкой ретушью до оплаты. Вы платите только за остальные варианты и открытие адресов. Не нашли ничего — не платите. Открыли остальные и ни один не подошёл — вернём деньги.</p></div>
 <div><h3>Почему мы</h3><div class="fq"><div class="av">${slang==='he'?'י':slang==='en'?'Y':'Ю'}</div><div><q>${STORY[slang].q}</q><button onclick="openStory()">Моя история →</button></div></div></div>
 </div>
@@ -296,9 +313,10 @@ function res(){cur='res';document.body.classList.remove('onhome');setStep(1);con
 dock(`<button class="btn" onclick="openPay()">Открыть ещё ${rest} и адреса · ${PR()}</button><div class="nt">Откроются сразу, на этой странице. Не подошло — вернём ${PR()}</div>${PM('sm')}`);
 app.innerHTML=`<div class="screen"><button class="back" onclick="go('#')">← Назад</button><div><span class="flag">Нашли для вас ${m.length}. Показываем самую подходящую</span></div>
 <h1 style="margin-top:14px">Вот ваша находка</h1><div class="resgrid2"><div>
-<img class="snap" src="${f.snap}" alt="Скриншот настоящего объявления" onclick="lbx(this.src)">
+<div class="sumc"><b>Что это</b>Квартира ${f.disp}, ${f.m2} м², ${f.loc}, Прага. <b style="display:inline">${K(f.rent)}</b> в месяц, платежи ${K(f.fee)}, залог ${K(f.dep)}. ${f.extra[0].toUpperCase()+f.extra.slice(1)}.</div>
+<img class="snap" src="${f.snap}" alt="Объявление на сайте, как оно есть" onclick="lbx(this.src)">
 <div class="sbadge"><i>Настоящее объявление</i><i>Снято ${CHECKED}</i><i>Источник и адрес откроются после оплаты</i></div>
-<div class="fine" style="text-align:left;margin-top:8px">Нажмите на картинку, чтобы увеличить.</div></div>
+<div class="fine" style="text-align:left;margin-top:8px">Так объявление выглядит на сайте объявлений, на чешском языке. Перевод выше. Нажмите на картинку, чтобы увеличить.</div></div>
 <div><div class="story" style="margin-top:0"><b style="font-size:17px">Ещё ${rest} под ваш запрос найдено</b><p class="sub" style="font-size:14.5px;margin:6px 0 12px">Показываем после оплаты. Выбирать между ними будете уже вы.</p><div style="display:grid;gap:10px">${m.slice(1).map((o,i)=>`<div class="lockcard"><div class="lb" style="background-image:url(${o.snap})"></div><div class="lt">${IC.lk}Вариант ${i+2}</div></div>`).join('')}</div></div>
 <div class="guar">${IC.sh}<div><b>Не подошло — вернём ${PR()}</b>Открыли остальные варианты и ни один не подошёл: возвращаем деньги.</div></div>
 <div class="note"><b>Что здесь:</b> бесплатная находка показана целиком, как на сайте объявлений. Легкой ретушью закрыты только название сайта, улица и контакты. Остальные размыты и открываются после оплаты вместе с адресами и ссылками.</div></div></div></div>`;ev('view-res')}
