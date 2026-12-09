@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FindOrFree — No find, no pay. We find anything, in any language</title>
+<meta name="description" content="FindOrFree: a paid human-verified search service. No find, no pay. Tell us what to find — a product, a supplier, a contact, a fact — in any language. Answer within hours. Money back if we fail.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="canonical" href="https://findorfree.com/">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FindOrFree">
+<meta property="og:title" content="FindOrFree — No find, no pay">
+<meta property="og:description" content="We find anything, anywhere in the world, in any language: a trusted pro, a home, a car, a supplier, a fact. Fixed price from $19. Not found — full refund.">
+<meta property="og:url" content="https://findorfree.com/">
+<meta property="og:image" content="https://findorfree.com/og-2026-12.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FindOrFree — No find, no pay">
+<meta name="twitter:description" content="We find anything, anywhere, in any language. From $19. Not found — full refund.">
+<meta name="twitter:image" content="https://findorfree.com/og-2026-12.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Instrument+Serif:ital@0;1&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Instrument+Serif:ital@0;1&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
+<style>
+:root{
+  --ink:#0d1117;--ink2:#49515f;--ink3:#8b94a4;
+  --bg:#fbfaf8;--card:#fff;--line:rgba(13,17,23,.085);
+  --acc:#0f6b4f;--acc2:#0a553e;--accsoft:#edf5f1;--sand:#f3efe8;
+  --warn:#b45309;
+  --r:20px;--rl:28px;
+  --sh1:0 1px 2px rgba(13,17,23,.05);
+  --sh2:0 24px 60px -30px rgba(13,17,23,.35),0 2px 6px rgba(13,17,23,.04);
+  --e:cubic-bezier(.16,1,.3,1);--mx:1240px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+section[id]{scroll-margin-top:86px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  font-size:17px;line-height:1.55;letter-spacing:-.011em;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
+html[dir=rtl] body{font-family:Heebo,Inter,system-ui,sans-serif;letter-spacing:normal}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--mx);margin:0 auto;padding:0 28px}
+@media(max-width:700px){.wrap{padding:0 20px}}
+.ser{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.015em}
+html[dir=rtl] .ser{font-family:Heebo,serif;font-style:normal;font-weight:500}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.032em;line-height:1.05}
+.h1{font-size:clamp(40px,6.6vw,84px);line-height:.99;letter-spacing:-.038em}
+.h2{font-size:clamp(28px,4vw,50px);line-height:1.04;letter-spacing:-.034em}
+.lead{font-size:clamp(17px,1.5vw,21px);line-height:1.5;color:var(--ink2);letter-spacing:-.014em}
+.eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--ink3)}
+.num{font-family:"Instrument Serif",serif;font-size:13px;letter-spacing:.14em;color:var(--ink3)}
+.sub{font-size:17px;color:var(--ink2);letter-spacing:-.012em;margin:14px 0 0;max-width:60ch}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .85s var(--e),transform .85s var(--e);transition-delay:var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.zoomwrap{overflow:hidden;position:relative;border-radius:var(--rl);background:var(--sand)}
+.zoomwrap img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);
+  transition:transform 2.4s var(--e),opacity 1.1s ease;opacity:.001;filter:contrast(1.035) saturate(1.06)}
+.zoomwrap.in img{transform:scale(1);opacity:1}
+@media(prefers-reduced-motion:reduce){.rv{transition:none!important;opacity:1!important;transform:none!important}
+  .zoomwrap img{transform:none!important;opacity:1!important}}
+
+/* buttons (new design: .nb) */
+.nb{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;
+  background:var(--ink);color:#fff;font-size:16px;font-weight:600;letter-spacing:-.012em;border:0;cursor:pointer;
+  font-family:inherit;box-shadow:0 1px 2px rgba(13,17,23,.18),0 10px 24px -14px rgba(13,17,23,.5);
+  transition:transform .35s var(--e),box-shadow .35s var(--e),background .25s}
+.nb:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(13,17,23,.2),0 18px 34px -16px rgba(13,17,23,.55)}
+.nb:active{transform:translateY(0) scale(.99)}
+.nb .arr{transition:transform .35s var(--e)}
+.nb:hover .arr{transform:translateX(4px)}
+html[dir=rtl] .nb .arr{transform:scaleX(-1)}
+  background:linear-gradient(135deg,#0f6b4f,#0a553e);color:#fff;
+  box-shadow:0 14px 30px -14px rgba(15,107,79,.65),inset 0 0 0 1px rgba(255,255,255,.12);
+  font-weight:650;font-size:clamp(16px,1.5vw,18px);letter-spacing:.055em;text-transform:uppercase;line-height:1.1;white-space:nowrap}
+html[dir=rtl] .rcopen{margin:0 10px 0 0}
+html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
+.nb.acc{background:var(--acc)}
+.nb.acc:hover{background:var(--acc2)}
+.nb.sm{padding:10px 18px;font-size:14.5px}
+
+/* badge */
+.nfnp{display:inline-flex;align-items:center;padding:13px 26px;border-radius:999px;
+  background:linear-gradient(135deg,#0f6b4f,#0a553e);color:#fff;
+  box-shadow:0 14px 30px -14px rgba(15,107,79,.65),inset 0 0 0 1px rgba(255,255,255,.12);
+  font-weight:650;font-size:clamp(16px,1.5vw,18px);letter-spacing:.055em;text-transform:uppercase;line-height:1.1;white-space:nowrap}
+.nfnp .dot{width:9px;height:9px;border-radius:50%;background:#7be0b4;position:relative;flex:0 0 auto}
+.nfnp .dot:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--acc);opacity:.45;animation:pulse 2.6s var(--e) infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.5}70%{transform:scale(1.5);opacity:0}100%{opacity:0}}
+
+/* header */
+.hd{position:fixed;top:0;left:0;right:0;z-index:80;transition:background .45s var(--e),box-shadow .45s var(--e)}
+.hd.sc{background:rgba(251,250,248,.82);backdrop-filter:blur(20px) saturate(1.7);box-shadow:0 1px 0 rgba(13,17,23,.07)}
+.hdin{position:relative;display:flex;align-items:center;gap:20px;height:78px}
+.lg{position:absolute;left:50%;transform:translateX(-50%);font-weight:700;letter-spacing:-.034em;font-size:clamp(23px,2.1vw,30px);line-height:1;white-space:nowrap;z-index:2}
+.lg i{font-style:normal;color:var(--acc)}
+.hdn{display:flex;gap:22px;font-size:14.5px;color:var(--ink2)}
+.hdn a{transition:color .25s}.hdn a:hover{color:var(--ink)}
+.hdr{display:flex;align-items:center;gap:14px;margin-inline-start:auto}
+
+@media(max-width:1040px){.hdn{display:none}}
+
+/* language picker */
+.lang{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.lang button{background:transparent;border:1px solid var(--line);color:var(--ink2);border-radius:999px;
+  padding:6px 11px;font-size:13px;font-family:inherit;cursor:pointer;transition:background .2s,color .2s}
+.lang button:hover{color:var(--ink)}
+.lang button.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+.lang select{background:transparent;border:1px solid var(--line);color:var(--ink2);border-radius:999px;
+  padding:6px 8px;font-size:13px;font-family:inherit;cursor:pointer;width:56px}
+.lang select.on{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600;width:auto;max-width:130px}
+.lang select option{background:#fff;color:var(--ink)}
+@media(max-width:760px){.lang button{display:none}.lang select{width:auto;min-width:64px}}
+
+
+.hdin{flex-wrap:nowrap}
+.lg{white-space:nowrap}
+.nb{white-space:nowrap}
+.hdn a{white-space:nowrap}
+@media(max-width:1760px){.hdn{display:none}}
+.lang button{display:none}.lang{flex-wrap:nowrap}
+.lang select{width:auto!important;max-width:none!important;padding:10px 14px;font-size:15px;font-weight:600;color:var(--ink);border-color:rgba(13,17,23,.18);background:#fff}
+.lang select.on{background:#fff;color:var(--ink);border-color:rgba(13,17,23,.18)}
+@media(max-width:860px){.lang select{padding:9px 10px;font-size:14.5px}}
+@media(max-width:700px){.lg{font-size:21px}.lang select{font-size:13.5px;padding:8px 9px;max-width:106px!important;text-overflow:ellipsis}}
+@media(max-width:385px){.lg{font-size:19px}.lang select{font-size:12.5px;padding:7px 7px;max-width:92px!important}.wrap{padding:0 16px}}
+@media(max-width:340px){.lg{font-size:17px}.lang select{max-width:74px!important;font-size:12px}}
+@media(max-width:860px){.hdin{height:66px;gap:12px}.lg{font-size:23px}.lang select.on{max-width:92px}.nb.sm{padding:9px 14px;font-size:13.5px}}
+@media(max-width:620px){.hdr .nb.sm{display:none}}
+
+/* hero */
+
+.how-vid{padding:72px 20px 8px}
+.how-vid .hv-in{max-width:960px;margin:0 auto;text-align:center}
+.how-vid h2{margin:14px 0 26px}
+.hv-box{position:relative;border-radius:var(--rl);overflow:hidden;background:#0d1117;box-shadow:var(--sh2)}
+.hv-box video{display:block;width:100%;height:auto;max-height:78vh;background:#0d1117}
+.hv-snd{position:absolute;right:14px;top:14px;border:0;border-radius:999px;padding:10px 16px;font:600 14px/1 Inter,system-ui,sans-serif;background:rgba(251,250,248,.94);color:var(--ink);cursor:pointer;box-shadow:var(--sh1)}
+@media(max-width:700px){.how-vid{padding:48px 14px 0}}
+
+.ex-vid{padding:56px 20px 8px}
+.ex-vid .ev-in{max-width:760px;margin:0 auto;text-align:center}
+.ex-vid h2{margin:14px 0 26px}
+.ev-row{display:flex;gap:18px;justify-content:center}
+.ev-row video{width:calc(50% - 9px);max-width:340px;height:auto;aspect-ratio:9/16;border-radius:var(--rl);background:#fbfaf8;box-shadow:var(--sh2)}
+@media(max-width:700px){.ex-vid{padding:40px 14px 0}.ev-row{gap:10px}.ev-row video{width:calc(50% - 5px)}}
+.heroA{padding:118px 0 0}
+.hA-top{text-align:center;max-width:900px}
+.heroA .h1{margin:26px 0 0}
+.heroA .lead{margin:22px auto 0;max-width:620px}
+.hA-cta{margin:36px 0 0;display:flex;flex-direction:column;align-items:center;gap:14px}
+.hA-note{font-size:14px;color:var(--ink3);letter-spacing:-.01em}
+.gal{margin:72px auto 0;display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:0 28px;align-items:end;max-width:1480px}
+.gcard{aspect-ratio:3/4;box-shadow:var(--sh2);margin:0}
+.gcard.gtall{aspect-ratio:3/4.6}
+.gcard figcaption{position:absolute;inset-inline:14px;bottom:14px;padding:11px 14px;border-radius:14px;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),0 8px 22px -14px rgba(13,17,23,.5);
+  font-size:14.5px;font-weight:650;letter-spacing:-.018em}
+@media(max-width:900px){
+  .heroA{padding:86px 0 0}
+  .gal{margin-top:46px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:4px 20px 22px;scrollbar-width:none}
+  .gal::-webkit-scrollbar{display:none}
+  .gcard{flex:0 0 68vw;aspect-ratio:3/4;scroll-snap-align:center}.gcard.gtall{aspect-ratio:3/4}
+  .dnm{display:none}
+}
+
+/* ribbon */
+.ribbon{padding:130px 0 0}
+.rhead{max-width:860px}
+.rhead .h2{margin:16px 0 0}
+.row{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(28px,4.4vw,72px);align-items:center;
+  max-width:1480px;margin:clamp(72px,8vw,128px) auto 0;padding:0 28px}
+.row.rev .rimg{order:2}
+.rimg{aspect-ratio:4/3.3;box-shadow:var(--sh2)}
+.rtxt{max-width:520px}
+.rtxt .h2{margin:14px 0 0;font-size:clamp(28px,3.6vw,46px)}
+.blist{list-style:none;margin:26px 0 0;padding:0;display:flex;flex-direction:column;gap:12px}
+.blist li{position:relative;padding-inline-start:28px;font-size:16.5px;color:var(--ink2);letter-spacing:-.012em}
+.blist li:before{content:"";position:absolute;inset-inline-start:0;top:7px;width:17px;height:17px;border-radius:50%;background:var(--accsoft)}
+.blist li:after{content:"";position:absolute;inset-inline-start:4.8px;top:12.3px;width:6px;height:3.4px;
+  border-left:1.7px solid var(--acc);border-bottom:1.7px solid var(--acc);transform:rotate(-45deg)}
+.rimgwrap{position:relative}
+.row.rev .rimgwrap{order:2}
+.rescard{position:absolute;inset-inline-end:-22px;bottom:-30px;width:min(352px,84%);
+  background:var(--card);border-radius:var(--r);padding:18px 20px 16px;
+  box-shadow:inset 0 0 0 1px var(--line),0 22px 54px -26px rgba(13,17,23,.55);z-index:3}
+.rclab{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--acc);background:var(--accsoft);border-radius:999px;padding:4px 10px;margin-bottom:0;vertical-align:middle}
+.rcname{margin-top:11px;font-size:16px;font-weight:650;letter-spacing:-.018em;line-height:1.32}
+.rcrate{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:13.5px;color:var(--ink2);flex-wrap:wrap}
+.rcrate .st{color:#e0a01a;letter-spacing:1px;font-size:13px}
+.rcfacts{margin-top:8px;font-size:13.5px;color:var(--ink2);line-height:1.55}
+.rcopen{display:inline-block;margin:0 0 0 10px;vertical-align:middle;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3)}
+.rclock{margin-top:8px;background:var(--sand);border-radius:14px;padding:11px 13px 12px;position:relative}
+.rclk{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--acc);
+  padding-inline-start:18px;position:relative}
+.rclk:before{content:"";position:absolute;inset-inline-start:0;top:1px;width:11px;height:8px;border-radius:2px;
+  background:var(--acc);box-shadow:0 -4px 0 -1.5px transparent}
+.rclk:after{content:"";position:absolute;inset-inline-start:2.4px;top:-3.4px;width:6px;height:6px;border-radius:50%;
+  border:1.6px solid var(--acc);border-bottom-color:transparent}
+.rclt{margin-top:6px;font-size:13px;color:var(--ink2);line-height:1.5}
+.rclt2{margin-top:4px;font-size:13px;color:var(--ink3);line-height:1.5}
+.rcnote{margin:18px auto 0;max-width:720px;font-size:14px;color:var(--ink3);line-height:1.6}
+@media(max-width:900px){.rescard{position:static;width:auto;margin-top:16px}}
+.pcard{margin:32px 0 0;background:var(--card);border-radius:var(--r);padding:24px;
+  box-shadow:inset 0 0 0 1px var(--line),0 16px 44px -28px rgba(13,17,23,.4);
+  transition:transform .4s var(--e),box-shadow .4s var(--e)}
+.pcard:hover{transform:translateY(-3px);box-shadow:inset 0 0 0 1px var(--line),0 26px 56px -30px rgba(13,17,23,.5)}
+.prow{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.plab{font-size:13px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3)}
+.pval{font-family:"Instrument Serif",serif;font-size:40px;line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.pben{margin:14px 0 0;font-size:15.5px;color:var(--ink2);letter-spacing:-.012em}
+.flist{list-style:none;margin:16px 0 22px;padding:0;display:flex;flex-direction:column;gap:7px}
+.flist li{position:relative;padding-inline-start:22px;font-size:14.5px;color:var(--ink);letter-spacing:-.01em}
+.flist li:before{content:"";position:absolute;inset-inline-start:1px;top:6.5px;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+@media(max-width:900px){
+  .ribbon{padding:88px 0 0}
+  .row{grid-template-columns:1fr;gap:26px;padding:0 20px}
+  .row.rev .rimgwrap,.rimgwrap{order:0}
+  .rtxt{order:1}
+  .rimg{aspect-ratio:4/3}
+  .pcard{padding:20px}.pval{font-size:34px}
+}
+
+/* trust band */
+.trust{margin:clamp(96px,10vw,160px) 0 0;background:var(--sand);padding:clamp(72px,8vw,120px) 0}
+.tq{max-width:900px;margin:0;font-size:clamp(24px,3.3vw,42px);line-height:1.24;letter-spacing:-.02em}
+.tgrid{margin:clamp(42px,5vw,66px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.tgrid>div{border-top:1px solid rgba(13,17,23,.14);padding-top:18px;display:flex;flex-direction:column;gap:6px}
+.tgrid b{font-size:16.5px;font-weight:650;letter-spacing:-.018em}
+.tgrid span{font-size:15px;color:var(--ink2);letter-spacing:-.012em}
+@media(max-width:800px){.tgrid{grid-template-columns:1fr;gap:20px}}
+
+/* generic section + cards (how / about / categories) */
+.sec{padding:clamp(80px,8vw,130px) 0 0}
+.sec>.wrap>.h2,.sec>.wrap>h2{max-width:22ch}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:42px 0 0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:42px 0 0}
+@media(max-width:900px){.grid3,.grid4{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:var(--r);padding:26px;box-shadow:inset 0 0 0 1px var(--line),var(--sh1)}
+.card h3{font-size:20px;letter-spacing:-.024em;margin:0 0 8px}
+.card p{margin:0;font-size:15.5px;color:var(--ink2);letter-spacing:-.012em}
+.card .n{width:34px;height:34px;border-radius:50%;background:var(--accsoft);color:var(--acc);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;margin:0 0 16px}
+.card .n svg{width:19px;height:19px}
+.card.about{display:block;max-width:820px}
+.card.about h3{font-size:24px}
+.card.about p{margin-top:10px;font-size:16.5px}
+
+/* found list */
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:42px 0 0}
+@media(max-width:900px){.fgrid{grid-template-columns:1fr}}
+.fcta{margin:34px 0 0}
+
+
+/* real finds */
+.find{background:var(--card);border-radius:var(--r);padding:20px;box-shadow:inset 0 0 0 1px var(--line),var(--sh1);
+  display:flex;flex-direction:column;gap:6px}
+.find .fn{font-size:16.5px;font-weight:650;letter-spacing:-.018em;line-height:1.3}
+.find .fp{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:2px}
+.find .fp b{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px;line-height:1}
+.find .eur{font-size:14px;color:var(--ink3)}
+.find .was{font-size:13px;color:var(--warn)}
+.find .fw{font-size:14.5px;color:var(--ink2)}
+.find .fm{font-size:13px;color:var(--ink3);line-height:1.5;margin-top:auto;padding-top:8px}
+.fcta .cta{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;background:var(--acc);
+  color:#fff;font-size:15.5px;font-weight:600;box-shadow:0 10px 24px -14px rgba(13,17,23,.5)}
+.fcta .cta:hover{background:var(--acc2)}
+
+/* faq */
+.faq{padding:clamp(80px,8vw,130px) 0 0}
+.faq details{background:var(--card);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);
+  margin:12px 0 0;padding:18px 22px;max-width:860px}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;letter-spacing:-.018em;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:before{content:"+";float:inline-start;margin-inline-end:12px;color:var(--acc);font-weight:600}
+.faq details[open] summary:before{content:"–"}
+.faq p{margin:12px 0 2px;color:var(--ink2);font-size:16px;letter-spacing:-.012em}
+
+/* examples */
+.ex{display:flex;flex-wrap:wrap;gap:10px;margin:36px 0 0}
+.ex span{background:var(--card);border-radius:999px;padding:9px 16px;font-size:14.5px;color:var(--ink2);
+  box-shadow:inset 0 0 0 1px var(--line)}
+.honest{display:flex;gap:10px;align-items:flex-start;margin:28px 0 0;font-size:15px;color:var(--ink2);max-width:70ch}
+.honest svg{width:19px;height:19px;flex:0 0 auto;margin-top:3px;color:var(--acc)}
+
+/* form */
+.fin{padding:clamp(84px,9vw,130px) 0 0}
+.fin .wrap{max-width:720px}
+.fin .h2{text-align:center}
+.fin .sub{margin:16px auto 0;text-align:center}
+#form{margin:34px auto 0;background:var(--card);border-radius:var(--rl);padding:clamp(20px,3vw,32px);
+  box-shadow:inset 0 0 0 1px var(--line),var(--sh2)}
+#form label{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.012em;margin:20px 0 8px}
+#form label:first-child{margin-top:0}
+#form label.step{display:flex;align-items:center;gap:10px}
+#form label.step i,#form .stepn{width:22px;height:22px;border-radius:50%;background:var(--accsoft);color:var(--acc);
+  display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12.5px;font-weight:700;flex:0 0 auto}
+#form label.opt{color:var(--ink2);font-weight:500}
+#form textarea,#form input[type=text],#form input[type=email],#form select{width:100%;font:inherit;font-size:16px;
+  color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:0;
+  transition:border-color .2s,box-shadow .2s}
+#form textarea{min-height:104px;resize:vertical}
+#form textarea:focus,#form input:focus,#form select:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(15,107,79,.12)}
+.tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:620px){.tiers{grid-template-columns:repeat(2,1fr)}}
+.tier{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;
+  display:flex;flex-direction:column;gap:3px;transition:border-color .2s,background .2s}
+.tier b{font-family:"Instrument Serif",serif;font-size:24px;line-height:1}
+.tier span{font-size:12.5px;color:var(--ink2);letter-spacing:-.008em}
+.tier.sel{border-color:var(--acc);background:var(--accsoft)}
+.more{margin:20px 0 0}
+.more summary{cursor:pointer;font-size:14.5px;font-weight:600;color:var(--acc);list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.agree{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important;font-size:14px!important;color:var(--ink2);margin:22px 0 0!important}
+.agree input{width:18px;height:18px;flex:0 0 auto;margin-top:2px;accent-color:var(--acc)}
+.agree a{color:var(--acc);text-decoration:underline}
+#form .btn{display:inline-flex;align-items:center;gap:10px;margin:22px 0 0;padding:15px 26px;border-radius:999px;
+  background:var(--acc);color:#fff;font-size:16px;font-weight:600;font-family:inherit;border:0;cursor:pointer;width:100%;
+  justify-content:center;box-shadow:0 10px 24px -14px rgba(13,17,23,.5);transition:background .25s,transform .35s var(--e)}
+#form .btn:hover{background:var(--acc2);transform:translateY(-2px)}
+#form .btn:disabled{opacity:.6;cursor:default;transform:none}
+.note{margin:14px 0 0;font-size:13.5px;color:var(--ink3);letter-spacing:-.008em}
+.note a{color:var(--acc);text-decoration:underline}
+.done{display:none;text-align:center}
+.done-ic{width:56px;height:56px;border-radius:50%;background:var(--accsoft);display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.done-ic svg{width:30px;height:30px;stroke:var(--acc)}
+.done h3{font-size:24px;letter-spacing:-.026em}
+.alt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 0}
+.alt a,.alt button{background:var(--accsoft);color:var(--acc);border:0;border-radius:999px;padding:11px 18px;
+  font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+#summary{white-space:pre-wrap;text-align:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;
+  padding:14px;font-size:13px;color:var(--ink2);overflow:auto;max-height:260px;margin:14px 0 0}
+
+/* reviews */
+.rv-empty{margin:32px 0 0;background:var(--card);border-radius:var(--r);padding:22px;max-width:720px;
+  box-shadow:inset 0 0 0 1px var(--line);color:var(--ink2);font-size:15.5px}
+#rvform{margin:26px 0 0;max-width:620px;background:var(--card);border-radius:var(--rl);padding:26px;
+  box-shadow:inset 0 0 0 1px var(--line),var(--sh1)}
+#rvform label{display:block;font-size:14.5px;font-weight:600;margin:18px 0 8px}
+#rvform label:first-child{margin-top:0}
+#rvform textarea,#rvform input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line);border-radius:14px;padding:13px 15px;outline:0}
+#rvform .btn{display:block;margin:20px 0 0;padding:14px 26px;border-radius:999px;background:var(--ink);color:#fff;
+  font:inherit;font-size:16px;font-weight:600;border:0;cursor:pointer;width:100%}
+.stars{display:flex;gap:6px;justify-content:center}
+.stars button{background:transparent;border:0;font-size:30px;line-height:1;color:#d9d6d0;cursor:pointer;padding:2px}
+.stars button.on{color:#f0a73c}
+
+/* final cta */
+.final{padding:clamp(80px,8vw,130px) 0 0;text-align:center}
+.final .h2{max-width:none}
+.final p{margin:16px auto 0;max-width:52ch;color:var(--ink2);font-size:17px}
+.final .nb{margin:30px 0 0}
+.tgl{display:block;margin:16px 0 0;font-size:14.5px;color:var(--acc);text-decoration:underline}
+
+/* social strip */
+.soc{margin:0}
+.soc .wrap{display:flex;align-items:center;gap:14px;justify-content:center;padding-top:26px}
+.soc a{color:var(--ink3);transition:color .25s}
+.soc a:hover{color:var(--ink)}
+.soc svg{width:19px;height:19px;fill:currentColor}
+.soc .h{font-size:13.5px;color:var(--ink3)}
+
+/* footer */
+.ft{margin:clamp(80px,8vw,130px) 0 0;border-top:1px solid var(--line);padding:56px 0 0;background:var(--card)}
+.ft-in{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:32px}
+@media(max-width:900px){.ft-in{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ft-in{grid-template-columns:1fr}}
+.ft-logo{font-weight:700;font-size:19px;letter-spacing:-.03em}
+.ft-logo span{color:var(--acc)}
+.ft-brand p{font-size:14.5px;color:var(--ink2);margin:10px 0 12px;max-width:34ch}
+.ft-mail{font-size:14.5px;color:var(--acc);text-decoration:underline}
+.ft-soc{display:flex;gap:12px;margin:14px 0 0}
+.ft-soc svg{width:18px;height:18px;fill:var(--ink3)}
+.ft-soc a:hover svg{fill:var(--ink)}
+.ft-col{display:flex;flex-direction:column;gap:8px;font-size:14.5px;color:var(--ink2)}
+.ft-col b{color:var(--ink);font-size:14px;font-weight:650;margin-bottom:4px}
+.ft-col a:hover{color:var(--ink)}
+.ft-bot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;margin-top:40px;padding-top:18px;
+  border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+.ft-bot a{text-decoration:underline}
+.ft-langs{margin-top:14px;padding-bottom:30px;font-size:13px;color:var(--ink3)}
+.ft-langs summary{cursor:pointer;list-style:none}
+.ft-langs a{text-decoration:underline}
+
+/* sticky mobile cta */
+.mcta{position:fixed;left:50%;transform:translateX(-50%) translateY(140%);bottom:16px;z-index:70;
+  display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;background:var(--acc);color:#fff;
+  font-size:15.5px;font-weight:600;box-shadow:0 18px 40px -18px rgba(13,17,23,.6);transition:transform .5s var(--e)}
+.mcta.show{transform:translateX(-50%) translateY(0)}
+@media(min-width:900px){.mcta{display:none}}
+
+/* language offer bar */
+.swbar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:90;display:none;align-items:center;
+  gap:10px;flex-wrap:wrap;justify-content:center;max-width:calc(100% - 32px);background:var(--card);
+  border-radius:16px;padding:12px 14px;box-shadow:inset 0 0 0 1px var(--line),0 18px 44px -20px rgba(13,17,23,.4);
+  color:var(--ink);font-size:14px}
+.swbar.show{display:flex}
+.swbar small{color:var(--ink3);display:block;font-size:12px}
+.swbar button{border-radius:999px;padding:8px 15px;font-size:14px;font-family:inherit;cursor:pointer;
+  border:1px solid var(--line);background:transparent;color:var(--ink)}
+.swbar button.yes{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "FindOrFree", "url": "https://findorfree.com/", "logo": "https://findorfree.com/favicon.png", "email": "support@findorfree.com", "@id": "https://findorfree.com/#org", "founder": {"@type": "Person", "name": "Yuri"}}, {"@type": "WebSite", "@id": "https://findorfree.com/#site", "url": "https://findorfree.com/", "name": "FindOrFree", "publisher": {"@id": "https://findorfree.com/#org"}, "inLanguage": ["en", "ru", "he", "es", "de"]}, {"@type": "Service", "name": "FindOrFree search service", "serviceType": "Search and research on request", "provider": {"@id": "https://findorfree.com/#org"}, "areaServed": "Worldwide", "description": "We find products, suppliers, homes, trusted pros and information in any country and language. Not found — full refund.", "offers": [{"@type": "Offer", "name": "Level 1 · Quick find", "price": "19", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Level 2 · Search with checks", "price": "39", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Level 3 · Deep search", "price": "89", "priceCurrency": "USD"}]}]}</script>
+</head>
+<body>
+<header class="hd" id="hd">
+  <div class="wrap hdin">
+    <a class="lg" href="#">Find<i>Or</i>Free</a>
+    <nav class="hdn"></nav>
+    <div class="hdr">
+      <div class="lang" id="lang"><select class="on" aria-label="Language"><option value="en">English</option><option value="ru">Русский</option><option value="he">עברית</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option><option value="uk">Українська</option><option value="tr">Türkçe</option><option value="ar">العربية</option><option value="zh">中文</option><option value="ja">日本語</option></select></div>
+    </div>
+  </div>
+</header>
+
+<section class="heroA">
+  <div class="wrap hA-top">
+    <div class="rv" style="--d:40ms"><span class="nfnp">No&nbsp;Find · No&nbsp;Pay</span></div>
+    <h1 class="h1 rv" style="--d:120ms" data-i18n="n_h1">We find what <em class="ser">you are looking for</em>.</h1>
+    <p class="lead rv" style="--d:220ms" data-i18n="n_hlead">An apartment, a repairman, a doctor, a rare part, the right person. <br class="dnm">You say what you need — we search and bring you the result.</p>
+    <div class="hA-cta rv" style="--d:300ms">
+      <a class="nb acc" href="#request" data-goatcounter-click="to-form-hero" data-i18n="n_cta">What should we find?</a>
+      <span class="hA-note" data-i18n="n_hnote">The first search is on us</span>
+    </div>
+    <p class="hprice rv" id="hprice" style="--d:340ms"></p>
+    <p class="hex rv" style="--d:360ms"><a href="/shop/" data-goatcounter-click="to-shop-hero" id="hex"></a></p>
+  </div>
+  <div class="gal">
+    <figure class="gcard zoomwrap rv" style="--d:380ms"><img src="img/apartment.webp" alt="" width="800" height="1067" loading="eager"><figcaption data-i18n="n_g1">Apartment</figcaption></figure>
+    <figure class="gcard gtall zoomwrap rv" style="--d:460ms"><img src="img/master.webp" alt="" width="800" height="1067" loading="lazy"><figcaption data-i18n="n_g2">Repairman</figcaption></figure>
+    <figure class="gcard zoomwrap rv" style="--d:540ms"><img src="img/doctor.webp" alt="" width="800" height="1067" loading="lazy"><figcaption data-i18n="n_g3">Doctor</figcaption></figure>
+    <figure class="gcard gtall zoomwrap rv" style="--d:620ms"><img src="img/supplier.webp" alt="" width="800" height="1067" loading="lazy"><figcaption data-i18n="n_g4">Rare part</figcaption></figure>
+    <figure class="gcard zoomwrap rv" style="--d:700ms"><img src="img/products.webp" alt="" width="800" height="1067" loading="lazy"><figcaption data-i18n="n_g5">Software</figcaption></figure>
+  </div>
+</section>
+
+
+<section class="trust">
+  <div class="wrap">
+    <p class="tq ser rv" data-i18n="n_tq">“You came to us without knowing us. So the first search is on us. Trust starts with us.”</p>
+    <div class="tgrid rv" style="--d:120ms">
+      <div><b data-i18n="n_w1">Find first</b><span data-i18n="n_w1s">We show you the result, and only then the invoice.</span></div>
+      <div><b data-i18n="n_w2">No prepayment</b><span data-i18n="n_w2s">You pay after the option turns out to suit you.</span></div>
+      <div><b data-i18n="n_w3">Not found — you don’t pay</b><span data-i18n="n_w3s">If there is no result, you pay nothing at all.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="request">
+<div class="wrap">
+   <h2 class="h2" data-i18n="f_h">Tell us what to find</h2><p class="sub" data-i18n="f_sub">Fill in the form. Within an hour we confirm by email, then send your first find free. You pay only if you want the rest.</p>
+  <form id="form" novalidate>
+    <div id="formbody">
+      <label class="step" for="req"><i>1</i><span data-i18n="f_req">What should we find? Be as specific as you can.</span></label>
+      <textarea id="req" name="request" required></textarea>
+      <label class="step" for="email"><i>2</i><span data-i18n="f_email">Your email (answer goes here)</span></label>
+      <input id="email" name="email" type="email" required>
+      <label class="opt" data-i18n="f_tier">Level — optional. Not sure? Leave it, we will suggest one</label>
+      <div class="tiers">
+        <div class="tier" data-tier="simple"><b>$19</b><span data-i18n="t1h">Level 1 · Quick find</span></div>
+        <div class="tier sel" data-tier="standard"><b>$39</b><span data-i18n="t2h">Level 2 · Search with checks</span></div>
+        <div class="tier" data-tier="deep"><b>$89</b><span data-i18n="t3h">Level 3 · Deep search</span></div>
+        <div class="tier" data-tier="project"><b data-i18n="t4short">$300+</b><span data-i18n="t4h">Project</span></div>
+      </div>
+      <details class="more"><summary data-i18n="f_more">+ Name and deadline (optional)</summary>
+      <label for="name" data-i18n="f_name">Your name (optional)</label>
+      <input id="name" name="name" type="text">
+      <label for="deadline" data-i18n="f_when">When do you need it?</label>
+      <select id="deadline" name="deadline">
+        <option value="24h" data-i18n="w1">Within 24 hours</option>
+        <option value="3d" data-i18n="w2">Within 3 days</option>
+        <option value="1w" data-i18n="w3">Within a week</option>
+      </select>
+      </details>
+      <label class="agree" for="agree"><i class="stepn">3</i><input id="agree" name="agree" type="checkbox" value="yes: accepted Terms + Refund policy, asked to start right after payment" required><span data-i18n="f_agree">I have read and agree to the <a href="legal.html#terms-en" target="_blank" rel="noopener">Terms</a> and the <a href="legal.html#refund-en" target="_blank" rel="noopener">Refund policy</a>. I ask you to start right after payment, and I understand the answer is information prepared for my request.</span></label>
+      <button class="btn" type="submit"><i class="stepn">4</i> <span data-i18n="f_btn">Get my first find free</span></button>
+      <p class="note priv" data-i18n="f_priv">We use your email and request only to do this search and reply to you. No marketing. <a href="legal.html#privacy-en" target="_blank" rel="noopener">Privacy policy</a></p>
+      <p class="note" data-i18n="f_note">No card needed now. You pay only after you've seen the first find. Nothing found = $0.</p>
+    </div>
+    <div class="done" id="done">
+      <div class="done-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#4ad295" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></div>
+      <h3 data-i18n="d_h">Request received!</h3>
+      <p class="sub" style="margin:0 auto 10px" id="d_text"></p>
+      <div class="alt" id="alt"></div>
+      <pre id="summary"></pre>
+    </div>
+  </form>
+</div>
+</section>
+<div class="soc socB"><div class="wrap"><a href="https://www.facebook.com/profile.php?id=61596478920132" target="_blank" rel="noopener" data-goatcounter-click="out-facebook-top" aria-label="FindOrFree on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.tiktok.com/@findorfree" target="_blank" rel="noopener" aria-label="FindOrFree on TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.youtube.com/@FindOrFree" target="_blank" rel="noopener" aria-label="FindOrFree on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://t.me/findorfree" target="_blank" rel="noopener" aria-label="FindOrFree on Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://www.pinterest.com/findorfree" target="_blank" rel="noopener" aria-label="FindOrFree on Pinterest" title="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a><span class="h">@findorfree</span></div></div>
+<footer class="ft">
+ <div class="wrap ft-in">
+  <div class="ft-brand">
+   <div class="ft-logo">Find<span>Or</span>Free</div>
+   <p data-i18n="ft_about">An international search service. We find homes, suppliers and hard-to-find things in any country, in the local language.</p>
+   <a class="ft-mail" href="mailto:support@findorfree.com" id="contact">support@findorfree.com</a>
+   <div class="ft-soc"><a href="https://www.facebook.com/profile.php?id=61596478920132" target="_blank" rel="noopener" data-goatcounter-click="out-facebook-footer" aria-label="FindOrFree on Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a href="https://www.tiktok.com/@findorfree" target="_blank" rel="noopener" aria-label="FindOrFree on TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a><a href="https://www.youtube.com/@FindOrFree" target="_blank" rel="noopener" aria-label="FindOrFree on YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a><a href="https://t.me/findorfree" target="_blank" rel="noopener" aria-label="FindOrFree on Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a><a href="https://www.pinterest.com/findorfree" target="_blank" rel="noopener" aria-label="FindOrFree on Pinterest" title="Pinterest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg></a></div>
+  </div>
+  <nav class="ft-col"><b data-i18n="ft_find">What we find</b><a href="find-rental-apartment-abroad.html" data-i18n="ft_apt">Apartment abroad</a><a href="find-supplier-abroad.html" data-i18n="ft_sup">Supplier abroad</a><a href="find-rare-product.html" data-i18n="ft_rare">Rare product</a><a href="tips/" data-i18n="ft_tips">Moving tips</a></nav>
+  <nav class="ft-col"><b data-i18n="ft_cities">Apartments by city</b><a href="apartment-prague.html">Prague</a><a href="apartment-lisbon.html">Lisbon</a><a href="apartment-berlin.html">Berlin</a><a href="apartment-madrid.html">Madrid</a><a href="apartment-dubai.html">Dubai</a><a href="apartment-limassol.html">Limassol</a><a href="apartment-tel-aviv.html">Tel Aviv</a></nav>
+  <nav class="ft-col"><b data-i18n="ft_guar">Guarantees</b><a href="#request" data-i18n="ft_r100">Not found: you pay nothing</a><a href="legal.html#terms" data-i18n="lg_terms">Terms of Service</a><a href="legal.html#refund" data-i18n="lg_refund">Refund policy</a><a href="legal.html#privacy" data-i18n="lg_privacy">Privacy</a><a href="legal.html#cancel" data-i18n="lg_cancel">Cancel an order</a></nav>
+ </div>
+ <div class="wrap ft-bot">
+  <span>© <span id="year">2026</span> FindOrFree</span>
+  <span data-i18n="ft_pay">Secure card payment · Visa · Mastercard</span>
+  <a href="legal.html#contact-en" id="sellerlink" data-i18n="ft_seller">Business details</a>
+ </div>
+ <details class="wrap ft-langs"><summary>🌐 <span data-i18n="ft_langs">Other languages</span></summary><a href="ru/kvartira-za-granitsey.html" lang="ru">Квартира за границей</a> · <a href="uk/kvartyra-za-kordonom.html" lang="uk">Квартира за кордоном</a> · <a href="es/piso-en-el-extranjero.html" lang="es">Piso en el extranjero</a> · <a href="pt/apartamento-no-estrangeiro.html" lang="pt">Apartamento no estrangeiro</a> · <a href="de/wohnung-im-ausland.html" lang="de">Wohnung im Ausland</a> · <a href="fr/appartement-a-l-etranger.html" lang="fr">Appartement à l'étranger</a> · <a href="it/appartamento-all-estero.html" lang="it">Appartamento all'estero</a> · <a href="he/dira-behul.html" lang="he">דירה בחו"ל</a> · <a href="https://t.me/findorfree" target="_blank" rel="noopener" data-goatcounter-click="out-telegram">Telegram</a> · <a href="https://www.facebook.com/groups/1727758362068518" target="_blank" rel="noopener">Facebook RU</a> · <a href="https://www.facebook.com/groups/2185194859542007" target="_blank" rel="noopener">Facebook EN</a></details>
+</footer>
+<a class="mcta" href="#request" data-goatcounter-click="to-form-sticky" data-i18n="mcta">First find free — start →</a>
+<script id="mcta-js">(function(){var b=document.querySelector(".mcta"),c=document.querySelector(".hA-cta"),f=document.getElementById("request");if(!b||!c||!f)return;function u(){var r=c.getBoundingClientRect(),q=f.getBoundingClientRect();b.classList.toggle("show",r.bottom<0&&!(q.top<innerHeight&&q.bottom>0))}addEventListener("scroll",u,{passive:true});u()})();</script>
+<div class="swbar" id="swbar" role="dialog" aria-live="polite"><div><span id="sw_q"></span><small id="sw_t"></small></div>
+<script id="reveal-js">(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
+  function scan(){document.querySelectorAll('.rv:not(.in),.zoomwrap:not(.in)').forEach(function(n){io.observe(n)});}
+  scan(); window.fofScan=scan;
+  var hd=document.getElementById('hd');
+  function onsc(){hd.classList.toggle('sc',window.scrollY>40);}
+  onsc(); addEventListener('scroll',onsc,{passive:true});
+  setTimeout(function(){document.querySelectorAll('.rv:not(.in)').forEach(function(n){var r=n.getBoundingClientRect();if(r.top<innerHeight)n.classList.add('in');});},1200);
+})();</script>
+<script id="i18n-new" src="short-i18n.js"></script>
+<script>
+/* ===== НАСТРОЙКИ (меняются в одном месте) ===== */
+const CONFIG = {
+  email: "support@findorfree.com",
+  phone: "+972-52-672-1224",
+  address: {he:"רחוב חיים גרינפילד 19, באר שבע, ישראל",en:"19 Haim Greenfield St, Beer Sheva, Israel",ru:"ул. Хаим Гринфилд 19, Беэр-Шева, Израиль"},       // публичный адрес для клиентов (пересылка в InterQuick)
+  whatsapp: "",                           // например "9725XXXXXXX" — без плюса; пусто = кнопка WhatsApp скрыта
+  formEndpoint: "https://api.web3forms.com/submit", // бесплатная отправка заявок на почту (Web3Forms; FormSubmit перестал отвечать 06.11.2026)
+  web3formsKey: "0ad34af6-e6b2-4814-a5aa-7f0a5641ce1d",       // ключ доступа Web3Forms (приходит на interquick4u@gmail.com)
+  paypalMe: "",                           // например "https://paypal.me/findora" — пусто = оплата по ссылке в письме
+  gumroad: { simple:"", standard:"", deep:"" }, // ссылки Gumroad на тарифы, если нужны
+  prices: { simple:19, standard:39, deep:89, project:"quote" },
+  pricesILS: { simple:69, standard:139, deep:319, project:1090 } // иврит: цены в шекелях (закон о защите потребителя, 17ד), решение Юрия 15.11.2026
+};
+
+const I18N = {
+en:{pr_cmp:"<b>For comparison.</b> A relocation service in Spain asks about <b>€1,450</b> for a full rental search. With us a full Project is <b>from $300 — 5 times cheaper</b>, and the first find is free. <a href=\"/tips/rental-search-help-cost.html\">Compare all options →</a>",lg_cancel:"Cancel an order",f_priv:"We use your email and request only to do this search and reply to you. No marketing. <a href=\"legal.html#privacy-en\" target=\"_blank\" rel=\"noopener\">Privacy policy</a>",f_agree:"I have read and agree to the <a href=\"legal.html#terms-en\" target=\"_blank\" rel=\"noopener\">Terms</a> and the <a href=\"legal.html#refund-en\" target=\"_blank\" rel=\"noopener\">Refund policy</a>. I ask you to start right after payment, and I understand the answer is information prepared for my request.",mcta:"First find free — start →",qreal:"Is this real? Who will answer me?",areal:"Yuri, the founder, reads every request and checks every answer before it's sent. You see the first find before paying anything, and if we find nothing you pay nothing.",qf:"How fast will I get an answer?",af:"Level 1 usually within an hour, Level 2 in about 3 hours, Level 3 within 24 hours. We confirm your request by email within an hour.",s2pf:"We search and send you one found option in full: what it is, the price, where, the link. Free, no card needed.",ab_h:"Who's behind FindOrFree",ab_p:"FindOrFree was founded and is run by Yuri. We search with AI tools and our own precise prompts, the kind most people can't write themselves, in the local language of each country. Yuri oversees every result before it goes to you. No secrets: AI does the heavy lifting, and a real person answers for the result.",cat_h:"Find anything — anywhere in the world",cat_sub:"Americans in the US, Europeans in Europe, Australians in Australia, anyone anywhere: we search locally, in the local language, and answer in yours.",c1h:"Trusted pros",c1p:"Electrician in Texas, tiler in Melbourne, notary in Lisbon, Russian-speaking dentist in Berlin. Licence, reviews from several sites, price, language, contacts.",c2h:"Homes & rentals",c2p:"An apartment to rent or buy, short or long term. Real listings, checked agents and owners, a fair price for the area, scam warnings.",c3h:"Cars",c3p:"A used car with a checked history, the best rental deal, a mechanic who knows your model, the right spare part.",c4h:"Anything else",c4p:"Suppliers, products, discontinued parts, documents, facts. If it exists, we'll find it.",honest:"We don't take money from pros, agents or sellers — so our recommendation is honest.",t1e:"E.g. a company's phone and website, where to buy an item, an answer to a specific question.",t2e:"E.g. a Russian-speaking doctor, lawyer or repairman abroad you can trust.",t3e:"E.g. a rare item or part, a supplier, information Google and ChatGPT can't find.",t4e:"E.g. an apartment or residence, relocation, a business supplier, a big purchase.",gline:"Searched Google, asked ChatGPT — and still nothing? Give us a chance: we'll find it, or you pay nothing.",sw_q:"View this site in English?",sw_auto:"Switching in {s} s",sw_no:"Stay in English",lg_terms:"Terms of Service",lg_refund:"Refund policy",lg_privacy:"Privacy",t4h:"Project",t4amt:"from $300",t4short:"$300+",t4p:"Everything in Level 3, and we stay with you until the result.",t4a:"Correspondence, clarifications, several rounds",t4b:"Comparison table · price agreed before start",t4c:"Usually far less than an agent's commission",d_text_project:"We'll study your task and reply to {email} within 24 hours with a scope, timeline and fixed quote. You decide — no obligation.",
+ eyebrow:"<b>First find free.</b> Pay from <b>$19</b> only if you like what we found.",
+ trust:"✅ <b>Try it — you lose nothing.</b> No prepayment, no card. We show you the first find for free first. If it fits, then you decide. If we find nothing, you pay nothing.",
+ rv_h:"Rate your search",rv_sub:"Got your answer? Tell us how it went — it takes 20 seconds and helps the next person decide.",
+ rv_empty:"FindOrFree is new. The first client reviews will appear here — honestly, unedited, as they come.",
+ rv_rate:"Your rating",rv_text:"A few words (optional)",rv_name:"Name or initials (optional)",rv_btn:"Send review",rv_thanks:"Thank you!",
+ rv_sent:"Your review is in. We'll publish it here and, with your OK, on our Google profile.",
+ rv_fallback:"Automatic sending didn't go through from this page — send it with one tap:",
+ dir:"ltr",name:"English",
+ h1:"Can't find it? <em>We will.</em>",lead:"Tell us what you need — a product, a supplier, a contact, a price, a fact — in any language. A real person verifies the answer and sends it to you within hours. If we fail, you pay nothing.",
+ cta:"Get your first find free →",b1:"Any language",b2:"Human-verified",b3:"Money-back guarantee",
+ demo_q:"Request · Spanish",demo_msg:"«Necesito un proveedor de azulejos porcelánicos en Turquía que envíe a Argentina, pedido mínimo bajo.»",demo_tag:"Answer · 2 h 14 min",demo_ans:"3 verified manufacturers in Kütahya and Bilecik, English-speaking export contacts, minimum order from 1 pallet, indicative FOB prices, shipping options to Buenos Aires.",demo_time:"Working on the next request…",
+ how_h:"How it works",how_sub:"Three steps. No account, no app, no waiting on hold.",
+ s1h:"Describe what to find",s1p:"Write it in your own words and language. Attach details, links, photos if you have them.",
+ s2h:"See the first find — free",s2p:"$19, $39 or $89 depending on complexity. You know the price before we start. No hourly surprises.",
+ s3h:"Like it? Get all the options",s3p:"Pay a fixed $19, $39 or $89 and get every option we found, checked by hand, with our pick. Nothing found = you pay nothing.",
+ pr_h:"Search levels: you know what you pay for",pr_sub:"Describe your task and we'll tell you the level and price. You pay only after you've seen the first find. Not found? You pay nothing. Want to go deeper? Move up a level and pay only the difference.",pr_how:"<b>How we search.</b> We go through the whole open internet: websites, directories, forums and, when needed, videos on TikTok, YouTube and Instagram, including what is said in them and what people write in the comments. With our own methods and AI we do in hours what would take you days and thousands of pages. Open sources only: no hacking, no private data.",
+ t1h:"Level 1 · Quick find",t1p:"One specific thing, in open sources.",t1a:"We search in your language and in English",t1b:"Answer within ~1 hour",t1c:"We check the contact is real and current",
+ t2h:"Level 2 · Search with checks",t2p:"Everything in Level 1, plus:",t2a:"The country's local language, local sites and directories",t2b:"We check licence, reviews from several sites, price, language",t2c:"3–5 options compared, with our pick · ~3 hours",
+ t3h:"Level 3 · Deep search",t3p:"Everything in Level 2, plus:",t3a:"Several countries and languages at once",t3b:"Videos and comments on TikTok, YouTube, Instagram",t3c:"We write to companies directly · report within 24 h",
+ pop:"Most popular",tr1:"languages we work in",tr2:"typical turnaround",tr3:"you pay if we find nothing",tr4:"fixed price, no surprises",
+ ex_h:"What people ask us to find",ex_sub:"Anything that can be found online — we find faster, in more languages, and double-check it.",
+ ex:["A supplier of a specific part in Europe","The cheapest flight + hotel combo for exact dates","A Russian-speaking dentist in Berlin","Whether this company is real and trustworthy","A replacement for a discontinued product","Visa requirements for a specific passport & route","Original price of an item sold to you abroad","An apartment rental agent in a city you don't know","Where a photo was taken","A manual for an old appliance in your language"],
+ f_h:"Start your search",f_sub:"Fill in the form. Within an hour we confirm by email, then send your first find free. You pay only if you want the rest.",
+ f_tier:"Level — optional. Not sure? Leave it, we will suggest one",f_req:"What should we find? Be as specific as you can.",f_email:"Your email (answer goes here)",f_name:"Your name (optional)",f_when:"When do you need it?",
+ w1:"Within 24 hours",w2:"Within 3 days",w3:"Within a week",f_btn:"Get my first find free",f_note:"No card needed now. You pay only after you've seen the first find. Nothing found = $0.",
+ d_h:"Request received!",d_text:"We'll reply to {email} within an hour, then send your first find free. If you like it, you'll get a payment link for {price} to unlock all the options.",
+ d_fallback:"Our automatic sending didn't go through from this page. Send the request yourself with one tap — the text is ready below:",
+ d_wa:"Send via WhatsApp",d_mail:"Send by email",d_copy:"Copy text",d_copied:"Copied ✓",
+ faq_h:"Questions",
+ q1:"What exactly do you do that Google can't?",a1:"We search in languages you don't speak, on sites and marketplaces you've never heard of, call or email when needed, and verify what we find. You get one clear answer instead of 40 tabs.",
+ q2:"What if you can't find it? Refund rules",a2:"Nothing found — full refund. Answer delivered with sources — no refund, but if something is inaccurate we fix it for free. And before you pay, we check that the task is realistic; if not, we say so and you pay nothing.",
+ q3:"How do I pay?",a3:"By card (Visa, Mastercard and more) through a secure payment link we send together with your first find. No account needed.",
+ q4:"What won't you do?",a4:"We don't look for private individuals' personal data, anything illegal, or medical/legal decisions that require a licensed professional. Everything else — ask.",
+ fd_h:"Found this week",fd_sub:"Real listings we found in other countries and languages. These are our own searches for our videos, not client orders. Some may already be sold.",fd_new:"New:",fd_in:"Searched in",fd_cta:"Want us to find yours? First find free →",contact:"Contact:",f_more:"+ Name and deadline (optional)",ft_about:"An international search service. We find homes, suppliers and hard-to-find things in any country, in the local language.",ft_find:"What we find",ft_apt:"Apartment abroad",ft_sup:"Supplier abroad",ft_rare:"Rare product",ft_tips:"Moving tips",ft_cities:"Apartments by city",ft_guar:"Guarantees",ft_r100:"Not found: you pay nothing",ft_pay:"Secure card payment · Visa · Mastercard",ft_seller:"Business details",ft_langs:"Other languages"},
+ru:{pr_cmp:"<b>Для сравнения.</b> Служба переезда в Испании берёт около <b>€1 450</b> за полный поиск квартиры. У нас полный Проект — <b>от $300, в 5 раз дешевле</b>, а первая находка бесплатно. <a href=\"/tips/rental-search-help-cost.html\">Сравнить все способы →</a>",lg_cancel:"Отмена заказа",f_priv:"Почту и текст заявки используем только для этого поиска и ответа вам. Без рекламы. <a href=\"legal.html#privacy-ru\" target=\"_blank\" rel=\"noopener\">Конфиденциальность</a>",f_agree:"Я прочитал(а) и принимаю <a href=\"legal.html#terms-ru\" target=\"_blank\" rel=\"noopener\">правила</a> и <a href=\"legal.html#refund-ru\" target=\"_blank\" rel=\"noopener\">условия возврата</a>. Прошу начать работу сразу после оплаты и понимаю, что ответ — это информация, собранная под мой запрос.",mcta:"Первая находка бесплатно — начать →",qreal:"Это не обман? Кто мне ответит?",areal:"Юрий, основатель, читает каждую заявку и проверяет каждый ответ перед отправкой. Первую находку вы видите до любой оплаты, а если ничего не найдём — ничего не платите.",qf:"Как быстро будет ответ?",af:"Уровень 1 — обычно в течение часа, уровень 2 — примерно за 3 часа, уровень 3 — в течение 24 часов. Заявку подтверждаем по почте в течение часа.",s2pf:"Мы ищем и присылаем один найденный вариант целиком: что это, цена, где, ссылка. Бесплатно, карта не нужна.",ab_h:"Кто стоит за FindOrFree",ab_p:"FindOrFree основал и ведёт Юрий. Мы ищем с помощью ИИ и собственных точных промптов, которые обычный человек сам не составит, на местном языке каждой страны. Юрий следит за каждым результатом, прежде чем он попадёт к вам. Без секретов: тяжёлую работу делает ИИ, а за результат отвечает живой человек.",cat_h:"Найдём что угодно — в любой точке мира",cat_sub:"Американцам в США, европейцам в Европе, австралийцам в Австралии — кому угодно и где угодно: ищем на месте, на местном языке, а отвечаем на вашем.",c1h:"Надёжные мастера",c1p:"Электрик в Техасе, плиточник в Мельбурне, нотариус в Лиссабоне, русскоязычный стоматолог в Берлине. Лицензия, отзывы с разных сайтов, цена, язык, контакты.",c2h:"Жильё и аренда",c2p:"Квартира в аренду или на покупку, на короткий или долгий срок. Реальные объявления, проверенные агенты и хозяева, честная цена для района, предупреждение о мошенниках.",c3h:"Машины",c3p:"Подержанная машина с проверенной историей, лучшая аренда, механик под вашу модель, нужная запчасть.",c4h:"Всё остальное",c4p:"Поставщики, товары, снятые с производства детали, документы, факты. Если это существует — найдём.",honest:"Мы не берём денег с мастеров, агентов и продавцов — поэтому советуем честно.",t1e:"Например: телефон и сайт компании, где купить вещь, ответ на конкретный вопрос.",t2e:"Например: русскоговорящий врач, юрист или мастер за границей, которому можно доверять.",t3e:"Например: редкая вещь или запчасть, поставщик, сведения, которых не находят Google и ChatGPT.",t4e:"Например: квартира или резиденция, переезд, поставщик для бизнеса, крупная покупка.",gline:"Искали в Google, спрашивали ChatGPT — и всё равно не нашли? Дайте шанс нам: найдём — или не платите ничего.",sw_q:"Показать сайт на русском?",sw_auto:"Переключим через {s} с",sw_no:"Остаться на английском",lg_terms:"Условия пользования",lg_refund:"Отмена и возврат",lg_privacy:"Конфиденциальность",t4h:"Проект",t4amt:"от $300",t4short:"$300+",t4p:"Всё из уровня 3, и мы ведём вас до результата.",t4a:"Переписка, уточнения, несколько кругов",t4b:"Сравнительная таблица · цена согласуется до старта",t4c:"Обычно намного меньше комиссии агента",d_text_project:"Изучим задачу и ответим на {email} в течение 24 часов: объём, сроки и фиксированная цена. Решение за вами — без обязательств.",
+ eyebrow:"<b>Первая находка бесплатно.</b> Платите от <b>$19</b>, только если находка вам подходит.",
+ trust:"✅ <b>Попробуйте — вы ничего не теряете.</b> Без предоплаты и без карты. Сначала бесплатно покажем первую находку. Подошла — тогда решаете. Не нашли — вы не платите.",
+ rv_h:"Оцените поиск",rv_sub:"Получили ответ? Расскажите, как прошло — 20 секунд, и следующему человеку будет проще решиться.",
+ rv_empty:"FindOrFree только стартовал. Первые отзывы клиентов появятся здесь — честно, без правок, по мере поступления.",
+ rv_rate:"Ваша оценка",rv_text:"Пару слов (необязательно)",rv_name:"Имя или инициалы (необязательно)",rv_btn:"Отправить отзыв",rv_thanks:"Спасибо!",
+ rv_sent:"Отзыв получен. Опубликуем его здесь и, с вашего согласия, в нашем профиле Google.",
+ rv_fallback:"Автоматическая отправка с этой страницы не прошла — отправьте одним нажатием:",
+ dir:"ltr",name:"Русский",
+ h1:"Не можете найти? <em>Найдём мы.</em>",lead:"Напишите, что нужно — товар, поставщика, контакт, цену, факт — на любом языке. Живой человек проверит ответ и пришлёт его за несколько часов. Не нашли — вы ничего не платите.",
+ cta:"Получить первую находку бесплатно →",b1:"Любой язык",b2:"Проверяет человек",b3:"Гарантия возврата",
+ demo_q:"Запрос · испанский",demo_msg:"«Нужен поставщик керамогранита в Турции с доставкой в Аргентину и небольшим минимальным заказом.»",demo_tag:"Ответ · 2 ч 14 мин",demo_ans:"3 проверенных производителя в Кютахье и Биледжике, англоговорящие экспорт-менеджеры, минимальный заказ от 1 паллеты, ориентировочные цены FOB, варианты доставки в Буэнос-Айрес.",demo_time:"Работаем над следующим запросом…",
+ how_h:"Как это работает",how_sub:"Три шага. Без регистрации, без приложений, без ожидания на линии.",
+ s1h:"Опишите, что найти",s1p:"Своими словами, на своём языке. Приложите детали, ссылки, фото, если есть.",
+ s2h:"Смотрите первую находку бесплатно",s2p:"$19, $39 или $89 в зависимости от сложности. Цену вы знаете до начала работы. Никаких почасовых сюрпризов.",
+ s3h:"Подходит? Откройте все варианты",s3p:"Оплатите фиксированные $19, $39 или $89 и получите все найденные варианты, проверенные вручную, с нашим советом. Ничего не нашли — вы ничего не платите.",
+ pr_h:"Уровни поиска: вы знаете, за что платите",pr_sub:"Опишите задачу, и мы скажем уровень и цену. Платите только после того, как увидите первую находку. Не нашли — ничего не платите. Хотите глубже — переходите на уровень выше и доплачиваете только разницу.",pr_how:"<b>Как мы ищем.</b> Мы проверяем весь открытый интернет: сайты, каталоги, форумы, а если нужно, и видео в TikTok, YouTube и Instagram, включая то, что в них говорят и что пишут в комментариях. Своими методами и с помощью ИИ мы за часы делаем то, на что у вас ушли бы дни и тысячи страниц. Только открытые источники: никаких взломов и закрытых данных.",
+ t1h:"Уровень 1 · Быстрый поиск",t1p:"Одна конкретная вещь в открытых источниках.",t1a:"Ищем на вашем языке и на английском",t1b:"Ответ примерно за 1 час",t1c:"Проверяем, что контакт настоящий и актуальный",
+ t2h:"Уровень 2 · Поиск с проверкой",t2p:"Всё из уровня 1, плюс:",t2a:"Местный язык страны, местные сайты и каталоги",t2b:"Проверяем лицензию, отзывы с разных сайтов, цену, язык",t2c:"3–5 вариантов со сравнением и нашим выбором · ~3 часа",
+ t3h:"Уровень 3 · Глубокий поиск",t3p:"Всё из уровня 2, плюс:",t3a:"Сразу несколько стран и языков",t3b:"Видео и комментарии в TikTok, YouTube, Instagram",t3c:"Пишем компаниям напрямую · отчёт за 24 ч",
+ pop:"Популярный",tr1:"языков в работе",tr2:"обычный срок",tr3:"платите, если ничего не нашли",tr4:"фикс-цена без сюрпризов",
+ ex_h:"Что нас просят найти",ex_sub:"Всё, что можно найти онлайн — мы находим быстрее, на большем числе языков и перепроверяем.",
+ ex:["Поставщика конкретной детали в Европе","Самое дешёвое сочетание перелёт + отель на точные даты","Русскоговорящего стоматолога в Берлине","Реальна ли эта компания и можно ли ей доверять","Замену снятому с производства товару","Визовые требования для конкретного паспорта и маршрута","Реальную цену вещи, которую вам продали за границей","Агента по аренде в незнакомом городе","Где сделана фотография","Инструкцию к старой технике на вашем языке"],
+ f_h:"Заказать поиск",f_sub:"Заполните форму. В течение часа подтвердим по почте, а затем пришлём первую находку бесплатно. Платите, только если хотите остальные варианты.",
+ f_tier:"Уровень — можно не выбирать. Не знаете? Пропустите, мы подскажем",f_req:"Что нужно найти? Как можно конкретнее.",f_email:"Ваша почта (сюда придёт ответ)",f_name:"Ваше имя (необязательно)",f_when:"Когда нужно?",
+ w1:"В течение 24 часов",w2:"В течение 3 дней",w3:"В течение недели",f_btn:"Получить первую находку бесплатно",f_note:"Карта сейчас не нужна. Платите только после того, как увидите первую находку. Ничего не нашли — $0.",
+ d_h:"Запрос получен!",d_text:"Ответим на {email} в течение часа, а потом пришлём первую находку бесплатно. Если подойдёт — пришлём ссылку на оплату {price}, и вы получите все варианты.",
+ d_fallback:"Автоматическая отправка с этой страницы не прошла. Отправьте запрос сами одним нажатием — текст уже готов:",
+ d_wa:"Отправить в WhatsApp",d_mail:"Отправить по почте",d_copy:"Скопировать текст",d_copied:"Скопировано ✓",
+ faq_h:"Вопросы",
+ q1:"Что вы делаете такого, чего не может Google?",a1:"Мы ищем на языках, которых вы не знаете, на сайтах и площадках, о которых вы не слышали, при необходимости звоним и пишем, и проверяем найденное. Вы получаете один понятный ответ вместо 40 вкладок.",
+ q2:"А если не найдёте? Правила возврата",a2:"Не нашли ничего — деньги возвращаем полностью. Прислали ответ с источниками — возврата нет, но если что-то неточно, бесплатно дорабатываем. И до оплаты мы проверяем, реальна ли задача; если нет — говорим сразу, и вы ничего не платите.",
+ q3:"Как оплатить?",a3:"Картой (Visa, Mastercard и др.) по защищённой ссылке, которую мы пришлём вместе с первой находкой. Регистрация не нужна.",
+ q4:"Что вы не делаете?",a4:"Не ищем личные данные частных лиц, ничего незаконного и не принимаем медицинских/юридических решений, требующих лицензированного специалиста. Всё остальное — спрашивайте.",
+ fd_h:"Найдено на этой неделе",fd_sub:"Настоящие объявления, которые мы нашли в других странах и на других языках. Это наши собственные поиски для роликов, не заказы клиентов. Что-то могли уже продать.",fd_new:"Новое:",fd_in:"Искали на",fd_cta:"Хотите, найдём ваше? Первая находка бесплатно →",contact:"Связь:",f_more:"+ Имя и срок (необязательно)",ft_about:"Международный сервис поиска. Находим жильё, поставщиков и редкие вещи в любой стране, на местном языке.",ft_find:"Что ищем",ft_apt:"Квартира за границей",ft_sup:"Поставщик за рубежом",ft_rare:"Редкий товар",ft_tips:"Советы для переезда",ft_cities:"Квартиры по городам",ft_guar:"Гарантии",ft_r100:"Не нашли — не платите",ft_pay:"Безопасная оплата картой · Visa · Mastercard",ft_seller:"Реквизиты",ft_langs:"Другие языки"},
+he:{pr_cmp:"<b>להשוואה.</b> שירות רילוקיישן בספרד גובה כ-<b>€1,450</b> על חיפוש דירה מלא. אצלנו פרויקט מלא <b>מ-₪1,090 — פי 5 זול יותר</b>, והממצא הראשון בחינם. <a href=\"/tips/rental-search-help-cost.html\">השוואת כל הדרכים ←</a>",lg_cancel:"ביטול עסקה",f_priv:"נשתמש בדוא\"ל ובבקשה רק לביצוע החיפוש ולמענה אליכם. בלי פרסומות. <a href=\"legal.html#privacy\" target=\"_blank\" rel=\"noopener\">מדיניות פרטיות</a>",f_agree:"קראתי ואני מסכים/ה ל<a href=\"legal.html#terms\" target=\"_blank\" rel=\"noopener\">תקנון</a> ול<a href=\"legal.html#refund\" target=\"_blank\" rel=\"noopener\">מדיניות הביטולים</a>. אני מבקש/ת להתחיל בעבודה מיד לאחר התשלום, וידוע לי שהתשובה היא מידע שנאסף במיוחד עבור הבקשה שלי.",mcta:"ממצא ראשון בחינם — להתחיל ←",qreal:"זה אמיתי? מי יענה לי?",areal:"יורי, המייסד, קורא כל בקשה ובודק כל תשובה לפני שהיא נשלחת. את הממצא הראשון רואים לפני כל תשלום, ואם לא מצאנו כלום — לא משלמים כלום.",qf:"תוך כמה זמן אקבל תשובה?",af:"רמה 1 בדרך כלל תוך שעה, רמה 2 תוך כ־3 שעות, רמה 3 תוך 24 שעות. אנחנו מאשרים את הבקשה במייל תוך שעה.",s2pf:"אנחנו מחפשים ושולחים לכם אפשרות אחת שמצאנו, במלואה: מה זה, המחיר, איפה, קישור. בחינם, בלי כרטיס אשראי.",ab_h:"מי עומד מאחורי FindOrFree",ab_p:"את FindOrFree הקים ומנהל יורי. אנחנו מחפשים בעזרת כלי בינה מלאכותית והנחיות (פרומפטים) מדויקות משלנו, כאלה שרוב האנשים לא יודעים לכתוב, בשפה המקומית של כל מדינה. יורי מפקח על כל תוצאה לפני שהיא מגיעה אליכם. בלי סודות: הבינה המלאכותית עושה את העבודה הכבדה, ואדם אמיתי אחראי לתוצאה.",cat_h:"נמצא כל דבר — בכל מקום בעולם",cat_sub:"לאמריקאים בארה״ב, לאירופאים באירופה, לאוסטרלים באוסטרליה — לכל אחד ובכל מקום: מחפשים במקום, בשפה המקומית, ועונים בשפה שלכם.",c1h:"בעלי מקצוע אמינים",c1p:"חשמלאי בטקסס, רצף במלבורן, נוטריון בליסבון, רופא שיניים דובר רוסית בברלין. רישיון, ביקורות מכמה אתרים, מחיר, שפה, פרטי קשר.",c2h:"דירות והשכרה",c2p:"דירה להשכרה או לקנייה, לטווח קצר או ארוך. מודעות אמיתיות, סוכנים ובעלים שנבדקו, מחיר הוגן לאזור, אזהרה מהונאות.",c3h:"רכבים",c3p:"רכב יד שנייה עם היסטוריה שנבדקה, ההשכרה המשתלמת ביותר, מוסכניק שמכיר את הדגם שלכם, החלק הנכון.",c4h:"כל דבר אחר",c4p:"ספקים, מוצרים, חלקים שיצאו מייצור, מסמכים, עובדות. אם זה קיים — נמצא.",honest:"אנחנו לא לוקחים כסף מבעלי מקצוע, סוכנים או מוכרים — ולכן ההמלצה שלנו הוגנת.",t1e:"לדוגמה: טלפון ואתר של חברה, איפה לקנות מוצר, תשובה לשאלה מסוימת.",t2e:"לדוגמה: רופא, עורך דין או בעל מקצוע דובר רוסית בחו״ל, שאפשר לסמוך עליו.",t3e:"לדוגמה: פריט או חלק נדיר, ספק, מידע ש-Google ו-ChatGPT לא מוצאים.",t4e:"לדוגמה: דירה או בית דיור, מעבר דירה למדינה אחרת, ספק לעסק, רכישה גדולה.",gline:"חיפשתם בגוגל, שאלתם את ChatGPT — ועדיין כלום? תנו לנו הזדמנות: נמצא, או שלא תשלמו כלום.",sw_q:"להציג את האתר בעברית?",sw_auto:"נעבור בעוד {s} שניות",sw_no:"להישאר באנגלית",lg_terms:"תקנון",lg_refund:"מדיניות ביטולים",lg_privacy:"פרטיות",t4h:"פרויקט",t4amt:"מ-₪1,090",t4short:"₪1,090+",t4p:"כל מה שברמה 3, ואנחנו מלווים אתכם עד התוצאה.",t4a:"התכתבות, הבהרות, כמה סבבים",t4b:"טבלת השוואה · המחיר נקבע לפני ההתחלה",t4c:"בדרך כלל הרבה פחות מעמלת תיווך",d_text_project:"נלמד את המשימה ונענה ל-{email} תוך 24 שעות עם היקף, לוח זמנים ומחיר קבוע. ההחלטה שלכם — ללא התחייבות.",
+ eyebrow:"<b>הממצא הראשון בחינם.</b> משלמים מ-<b>₪69</b> רק אם מה שמצאנו מתאים לכם.",
+ trust:"✅ <b>נסו — אין לכם מה להפסיד.</b> בלי תשלום מראש ובלי כרטיס אשראי. קודם נראה לכם את הממצא הראשון בחינם. מתאים — אז אתם מחליטים. לא מצאנו — לא משלמים.",
+ rv_h:"דרגו את החיפוש",rv_sub:"קיבלתם תשובה? ספרו איך היה — 20 שניות, וזה עוזר לבא אחריכם להחליט.",
+ rv_empty:"FindOrFree חדש. הביקורות הראשונות של לקוחות יופיעו כאן — בכנות, בלי עריכה, לפי הסדר.",
+ rv_rate:"הדירוג שלכם",rv_text:"כמה מילים (לא חובה)",rv_name:"שם או ראשי תיבות (לא חובה)",rv_btn:"שליחת ביקורת",rv_thanks:"תודה!",
+ rv_sent:"הביקורת התקבלה. נפרסם אותה כאן, ובאישורכם גם בפרופיל גוגל שלנו.",
+ rv_fallback:"השליחה האוטומטית מהעמוד לא עברה — שלחו בלחיצה אחת:",
+ dir:"rtl",name:"עברית",
+ h1:"לא מוצאים? <em>אנחנו נמצא.</em>",lead:"ספרו לנו מה צריך — מוצר, ספק, איש קשר, מחיר, עובדה — בכל שפה. אדם אמיתי מאמת את התשובה ושולח אותה תוך שעות. לא מצאנו — לא משלמים.",
+ cta:"לקבל ממצא ראשון בחינם ←",b1:"בכל שפה",b2:"אימות אנושי",b3:"החזר כספי מובטח",
+ demo_q:"בקשה · ספרדית",demo_msg:"«צריך ספק אריחי פורצלן בטורקיה שמשלח לארגנטינה, עם מינימום הזמנה נמוך.»",demo_tag:"תשובה · 2 שע' 14 דק'",demo_ans:"3 יצרנים מאומתים בקוטהיה ובילג'יק, אנשי ייצוא דוברי אנגלית, מינימום הזמנה ממשטח אחד, מחירי FOB משוערים, אפשרויות שילוח לבואנוס איירס.",demo_time:"עובדים על הבקשה הבאה…",
+ how_h:"איך זה עובד",how_sub:"שלושה צעדים. בלי הרשמה, בלי אפליקציה, בלי להמתין על הקו.",
+ s1h:"תארו מה למצוא",s1p:"במילים שלכם, בשפה שלכם. הוסיפו פרטים, קישורים, תמונות אם יש.",
+ s2h:"רואים את הממצא הראשון בחינם",s2p:"₪69, ₪139 או ₪319 לפי המורכבות (כולל מע״מ). המחיר ידוע לפני שמתחילים. בלי הפתעות לפי שעה.",
+ s3h:"מתאים? פותחים את כל האפשרויות",s3p:"משלמים מחיר קבוע של ₪69, ₪139 או ₪319 (כולל מע״מ) ומקבלים את כל האפשרויות שמצאנו, בדוקות ידנית, עם ההמלצה שלנו. לא מצאנו? לא משלמים כלום.",
+ pr_h:"רמות חיפוש: אתם יודעים על מה אתם משלמים",pr_sub:"תארו את המשימה ונגיד לכם את הרמה והמחיר. משלמים רק אחרי שרואים את הממצא הראשון. לא מצאנו? לא משלמים. רוצים לחפש לעומק? עוברים רמה ומשלמים רק את ההפרש.",pr_how:"<b>איך אנחנו מחפשים.</b> אנחנו עוברים על כל האינטרנט הפתוח: אתרים, מדריכים, פורומים, ובמידת הצורך גם סרטונים בטיקטוק, יוטיוב ואינסטגרם, כולל מה שנאמר בהם ומה שכותבים בתגובות. בשיטות שלנו ובעזרת בינה מלאכותית אנחנו עושים בשעות את מה שהיה לוקח לכם ימים ואלפי עמודים. רק מקורות פתוחים: בלי פריצות ובלי מידע פרטי.",
+ t1h:"רמה 1 · חיפוש מהיר",t1p:"דבר אחד מסוים, במקורות פתוחים.",t1a:"מחפשים בשפה שלכם ובאנגלית",t1b:"תשובה תוך כשעה",t1c:"בודקים שאיש הקשר אמיתי ועדכני",
+ t2h:"רמה 2 · חיפוש עם בדיקה",t2p:"כל מה שברמה 1, ובנוסף:",t2a:"בשפה המקומית של המדינה, באתרים ובמדריכים מקומיים",t2b:"בודקים רישיון, ביקורות מכמה אתרים, מחיר, שפה",t2c:"3–5 אפשרויות בהשוואה, עם ההמלצה שלנו · כ-3 שעות",
+ t3h:"רמה 3 · חיפוש מעמיק",t3p:"כל מה שברמה 2, ובנוסף:",t3a:"כמה מדינות ושפות בבת אחת",t3b:"סרטונים ותגובות בטיקטוק, יוטיוב, אינסטגרם",t3c:"כותבים לחברות ישירות · דוח תוך 24 שעות",
+ pop:"הפופולרי",tr1:"שפות עבודה",tr2:"זמן טיפוסי",tr3:"תשלום אם לא נמצא כלום",tr4:"מחיר קבוע, בלי הפתעות",
+ ex_h:"מה מבקשים מאיתנו למצוא",ex_sub:"כל מה שאפשר למצוא אונליין — אנחנו מוצאים מהר יותר, ביותר שפות, ובודקים פעמיים.",
+ ex:["ספק של חלק ספציפי באירופה","השילוב הזול ביותר של טיסה + מלון לתאריכים מדויקים","רופא שיניים דובר רוסית בברלין","האם החברה הזו אמיתית ואמינה","תחליף למוצר שהופסק ייצורו","דרישות ויזה לדרכון ומסלול ספציפיים","המחיר המקורי של פריט שקניתם בחו\"ל","סוכן שכירות בעיר לא מוכרת","איפה צולמה תמונה","הוראות הפעלה למכשיר ישן בשפה שלכם"],
+ f_h:"להתחיל חיפוש",f_sub:"מלאו את הטופס. תוך שעה נאשר במייל, ואחר כך נשלח את הממצא הראשון בחינם. משלמים רק אם רוצים את שאר האפשרויות.",
+ f_tier:"רמה — לא חובה. לא בטוחים? דלגו, נציע לכם",f_req:"מה למצוא? כמה שיותר ספציפי.",f_email:"המייל שלכם (לכאן תגיע התשובה)",f_name:"שם (לא חובה)",f_when:"מתי צריך?",
+ w1:"תוך 24 שעות",w2:"תוך 3 ימים",w3:"תוך שבוע",f_btn:"לקבל ממצא ראשון בחינם",f_note:"לא צריך כרטיס אשראי עכשיו. משלמים רק אחרי שרואים את הממצא הראשון. לא מצאנו = ₪0.",
+ d_h:"הבקשה התקבלה!",d_text:"נענה ל-{email} תוך שעה, ואז נשלח את הממצא הראשון בחינם. אם מתאים — תקבלו קישור לתשלום {price} ואת כל האפשרויות.",
+ d_fallback:"השליחה האוטומטית מהעמוד הזה לא עברה. שלחו את הבקשה בעצמכם בלחיצה אחת — הטקסט מוכן למטה:",
+ d_wa:"לשלוח בוואטסאפ",d_mail:"לשלוח במייל",d_copy:"להעתיק טקסט",d_copied:"הועתק ✓",
+ faq_h:"שאלות",
+ q1:"מה אתם עושים שגוגל לא יכול?",a1:"אנחנו מחפשים בשפות שאתם לא דוברים, באתרים ובפלטפורמות שלא שמעתם עליהם, מתקשרים או כותבים כשצריך, ומאמתים את מה שמצאנו. אתם מקבלים תשובה אחת ברורה במקום 40 טאבים.",
+ q2:"ואם לא תמצאו? כללי החזר",a2:"לא נמצא כלום — החזר מלא. נשלחה תשובה עם מקורות — אין החזר, אבל אם משהו לא מדויק נתקן בחינם. ולפני התשלום אנחנו בודקים שהמשימה ריאלית; אם לא — אומרים מיד ולא משלמים.",
+ q3:"איך משלמים?",a3:"בכרטיס אשראי דרך קישור תשלום מאובטח שנשלח יחד עם הממצא הראשון. בלי הרשמה.",
+ q4:"מה אתם לא עושים?",a4:"לא מחפשים מידע אישי על אנשים פרטיים, שום דבר לא חוקי, ולא מקבלים החלטות רפואיות/משפטיות שדורשות מומחה מורשה. כל השאר — תשאלו.",
+ fd_h:"נמצא השבוע",fd_sub:"מודעות אמיתיות שמצאנו במדינות ובשפות אחרות. אלה חיפושים שלנו לסרטונים, לא הזמנות של לקוחות. ייתכן שחלק כבר נמכרו.",fd_new:"חדש:",fd_in:"שפות החיפוש",fd_cta:"רוצים שנמצא גם לכם? ממצא ראשון בחינם ←",contact:"קשר:",f_more:"+ שם ומועד (לא חובה)",ft_about:"שירות חיפוש בינלאומי. מוצאים דירות, ספקים ומוצרים נדירים בכל מדינה, בשפה המקומית.",ft_find:"מה אנחנו מוצאים",ft_apt:"דירה בחו״ל",ft_sup:"ספק בחו״ל",ft_rare:"מוצר נדיר",ft_tips:"טיפים למעבר",ft_cities:"דירות לפי עיר",ft_guar:"התחייבויות",ft_r100:"לא מצאנו — החזר מלא",ft_pay:"תשלום מאובטח בכרטיס · Visa · Mastercard",ft_seller:"פרטי העסק",ft_langs:"שפות נוספות"},
+es:{pr_cmp:"<b>Para comparar.</b> Un servicio de reubicación en España cobra unos <b>1.450 €</b> por una búsqueda completa de piso. Con nosotros un Proyecto completo cuesta <b>desde $300, 5 veces menos</b>, y el primer hallazgo es gratis. <a href=\"/tips/rental-search-help-cost.html\">Comparar todas las opciones →</a>",lg_cancel:"Cancelar un pedido",f_priv:"Usamos tu email y tu solicitud solo para esta búsqueda y para responderte. Sin publicidad. <a href=\"legal.html#privacy-en\" target=\"_blank\" rel=\"noopener\">Privacidad</a>",f_agree:"He leído y acepto los <a href=\"legal.html#terms-en\" target=\"_blank\" rel=\"noopener\">Términos</a> y la <a href=\"legal.html#refund-en\" target=\"_blank\" rel=\"noopener\">política de reembolso</a>. Pido que empiecen justo después del pago y entiendo que la respuesta es información preparada para mi solicitud.",mcta:"Primer hallazgo gratis — empezar →",qreal:"¿Es real? ¿Quién me va a responder?",areal:"Yuri, el fundador, lee cada solicitud y revisa cada respuesta antes de enviarla. Ves el primer hallazgo antes de pagar nada, y si no encontramos nada, no pagas nada.",qf:"¿En cuánto tiempo recibiré la respuesta?",af:"Nivel 1, normalmente en una hora; nivel 2, en unas 3 horas; nivel 3, en 24 horas. Confirmamos tu solicitud por email en menos de una hora.",s2pf:"Buscamos y te enviamos una opción encontrada completa: qué es, el precio, dónde, el enlace. Gratis, sin tarjeta.",ab_h:"Quién está detrás de FindOrFree",ab_p:"FindOrFree lo fundó y lo dirige Yuri. Buscamos con herramientas de IA y nuestros propios prompts precisos, de los que la mayoría de la gente no sabe escribir, en el idioma local de cada país. Yuri supervisa cada resultado antes de enviártelo. Sin secretos: la IA hace el trabajo pesado y una persona real responde por el resultado.",cat_h:"Encontramos lo que sea, en cualquier lugar del mundo",cat_sub:"Estadounidenses en EE. UU., europeos en Europa, australianos en Australia, cualquiera en cualquier lugar: buscamos en el lugar, en el idioma local, y respondemos en el tuyo.",c1h:"Profesionales de confianza",c1p:"Electricista en Texas, alicatador en Melbourne, notario en Lisboa, dentista que habla ruso en Berlín. Licencia, reseñas de varios sitios, precio, idioma, contacto.",c2h:"Vivienda y alquiler",c2p:"Un piso para alquilar o comprar, corto o largo plazo. Anuncios reales, agentes y dueños verificados, precio justo para la zona, avisos de estafa.",c3h:"Coches",c3p:"Un coche usado con historial verificado, el mejor alquiler, un mecánico que conoce tu modelo, el repuesto correcto.",c4h:"Todo lo demás",c4p:"Proveedores, productos, piezas descatalogadas, documentos, datos. Si existe, lo encontramos.",honest:"No cobramos a profesionales, agentes ni vendedores, así que nuestra recomendación es honesta.",t1e:"Ej.: teléfono y web de una empresa, dónde comprar un artículo, la respuesta a una pregunta concreta.",t2e:"Ej.: un médico, abogado o técnico de confianza en el extranjero que hable tu idioma.",t3e:"Ej.: un artículo o pieza rara, un proveedor, información que Google y ChatGPT no encuentran.",t4e:"Ej.: un piso o residencia, una mudanza, un proveedor para tu negocio, una compra grande.",gline:"¿Buscaste en Google, preguntaste a ChatGPT y aún nada? Danos una oportunidad: lo encontramos o no pagas nada.",sw_q:"¿Ver este sitio en español?",sw_auto:"Cambiamos en {s} s",sw_no:"Seguir en inglés",lg_terms:"Términos",lg_refund:"Reembolsos",lg_privacy:"Privacidad",t4h:"Proyecto",t4amt:"desde $300",t4short:"$300+",t4p:"Todo lo del nivel 3, y te acompañamos hasta el resultado.",t4a:"Correspondencia, aclaraciones, varias rondas",t4b:"Tabla comparativa · precio acordado antes de empezar",t4c:"Normalmente mucho menos que la comisión de un agente",d_text_project:"Estudiaremos tu tarea y responderemos a {email} en 24 horas con alcance, plazo y precio fijo. Tú decides, sin compromiso.",
+ eyebrow:"<b>Primer hallazgo gratis.</b> Pagas desde <b>$19</b> solo si te sirve lo que encontramos.",
+ trust:"✅ <b>Pruébalo, no pierdes nada.</b> Sin pago por adelantado y sin tarjeta. Primero te mostramos gratis el primer hallazgo. Si te sirve, entonces decides. Si no encontramos nada, no pagas nada.",
+ rv_h:"Valora tu búsqueda",rv_sub:"¿Ya tienes tu respuesta? Cuéntanos cómo fue — 20 segundos que ayudan al siguiente a decidirse.",
+ rv_empty:"FindOrFree es nuevo. Las primeras reseñas de clientes aparecerán aquí — sinceras, sin editar, según lleguen.",
+ rv_rate:"Tu valoración",rv_text:"Unas palabras (opcional)",rv_name:"Nombre o iniciales (opcional)",rv_btn:"Enviar reseña",rv_thanks:"¡Gracias!",
+ rv_sent:"Reseña recibida. La publicaremos aquí y, con tu permiso, en nuestro perfil de Google.",
+ rv_fallback:"El envío automático desde esta página no funcionó — envíala con un toque:",
+ dir:"ltr",name:"Español",
+ h1:"¿No lo encuentras? <em>Nosotros sí.</em>",lead:"Dinos qué necesitas — un producto, un proveedor, un contacto, un precio, un dato — en cualquier idioma. Una persona real verifica la respuesta y te la envía en horas. Si fallamos, no pagas nada.",
+ cta:"Tu primer hallazgo gratis →",b1:"Cualquier idioma",b2:"Verificado por humanos",b3:"Garantía de devolución",
+ demo_q:"Solicitud · español",demo_msg:"«Necesito un proveedor de azulejos porcelánicos en Turquía que envíe a Argentina, pedido mínimo bajo.»",demo_tag:"Respuesta · 2 h 14 min",demo_ans:"3 fabricantes verificados en Kütahya y Bilecik, contactos de exportación que hablan inglés, pedido mínimo desde 1 palé, precios FOB orientativos, opciones de envío a Buenos Aires.",demo_time:"Trabajando en la siguiente solicitud…",
+ how_h:"Cómo funciona",how_sub:"Tres pasos. Sin cuenta, sin app, sin esperas al teléfono.",
+ s1h:"Describe qué buscar",s1p:"Con tus palabras y en tu idioma. Añade detalles, enlaces o fotos si los tienes.",
+ s2h:"Mira el primer hallazgo gratis",s2p:"$19, $39 o $89 según la complejidad. Conoces el precio antes de empezar. Sin sorpresas por hora.",
+ s3h:"¿Te sirve? Recibe todas las opciones",s3p:"Paga un precio fijo de $19, $39 o $89 y recibe todas las opciones encontradas, revisadas a mano, con nuestra recomendación. ¿No encontramos nada? No pagas nada.",
+ pr_h:"Niveles de búsqueda: sabes por qué pagas",pr_sub:"Describe tu tarea y te diremos el nivel y el precio. Pagas solo después de ver el primer hallazgo. ¿No lo encontramos? No pagas nada. ¿Quieres ir más a fondo? Sube de nivel y paga solo la diferencia.",pr_how:"<b>Cómo buscamos.</b> Recorremos todo el internet abierto: webs, directorios, foros y, si hace falta, vídeos de TikTok, YouTube e Instagram, incluido lo que se dice en ellos y lo que la gente escribe en los comentarios. Con nuestros propios métodos e IA hacemos en horas lo que a ti te llevaría días y miles de páginas. Solo fuentes abiertas: sin hackeos ni datos privados.",
+ t1h:"Nivel 1 · Búsqueda rápida",t1p:"Una cosa concreta, en fuentes abiertas.",t1a:"Buscamos en tu idioma y en inglés",t1b:"Respuesta en ~1 hora",t1c:"Comprobamos que el contacto es real y actual",
+ t2h:"Nivel 2 · Búsqueda con verificación",t2p:"Todo lo del nivel 1, más:",t2a:"El idioma local del país, webs y directorios locales",t2b:"Verificamos licencia, reseñas de varios sitios, precio, idioma",t2c:"3–5 opciones comparadas, con nuestra elección · ~3 horas",
+ t3h:"Nivel 3 · Búsqueda profunda",t3p:"Todo lo del nivel 2, más:",t3a:"Varios países e idiomas a la vez",t3b:"Vídeos y comentarios en TikTok, YouTube, Instagram",t3c:"Escribimos directamente a empresas · informe en 24 h",
+ pop:"Más popular",tr1:"idiomas de trabajo",tr2:"plazo habitual",tr3:"pagas si no encontramos nada",tr4:"precio fijo, sin sorpresas",
+ ex_h:"Qué nos piden encontrar",ex_sub:"Todo lo que se puede encontrar en línea: lo hallamos más rápido, en más idiomas y lo verificamos.",
+ ex:["Un proveedor de una pieza concreta en Europa","El combo vuelo + hotel más barato para fechas exactas","Un dentista que hable ruso en Berlín","Si esta empresa es real y de confianza","Un sustituto de un producto descontinuado","Requisitos de visado para un pasaporte y ruta","El precio real de algo que te vendieron en el extranjero","Un agente de alquiler en una ciudad desconocida","Dónde se tomó una foto","El manual de un aparato antiguo en tu idioma"],
+ f_h:"Empieza tu búsqueda",f_sub:"Rellena el formulario. En una hora te confirmamos por email y luego te enviamos el primer hallazgo gratis. Pagas solo si quieres el resto.",
+ f_tier:"Nivel: opcional. ¿No estás seguro? Déjalo, te lo sugerimos",f_req:"¿Qué debemos encontrar? Sé lo más específico posible.",f_email:"Tu email (aquí llega la respuesta)",f_name:"Tu nombre (opcional)",f_when:"¿Para cuándo?",
+ w1:"En 24 horas",w2:"En 3 días",w3:"En una semana",f_btn:"Recibir mi primer hallazgo gratis",f_note:"No necesitas tarjeta ahora. Pagas solo después de ver el primer hallazgo. Sin resultado = $0.",
+ d_h:"¡Solicitud recibida!",d_text:"Responderemos a {email} en una hora y luego te enviaremos el primer hallazgo gratis. Si te sirve, recibirás un enlace de pago de {price} para ver todas las opciones.",
+ d_fallback:"El envío automático desde esta página no funcionó. Envía la solicitud tú mismo con un toque — el texto ya está listo:",
+ d_wa:"Enviar por WhatsApp",d_mail:"Enviar por email",d_copy:"Copiar texto",d_copied:"Copiado ✓",
+ faq_h:"Preguntas",
+ q1:"¿Qué hacen que Google no pueda?",a1:"Buscamos en idiomas que no hablas, en sitios y mercados que no conoces, llamamos o escribimos si hace falta y verificamos lo encontrado. Recibes una respuesta clara en vez de 40 pestañas.",
+ q2:"¿Y si no lo encuentran? Reglas de reembolso",a2:"Nada encontrado — reembolso completo. Respuesta entregada con fuentes — sin reembolso, pero si algo es inexacto lo corregimos gratis. Y antes de pagar comprobamos que la tarea sea realista; si no, te lo decimos y no pagas nada.",
+ q3:"¿Cómo pago?",a3:"Con tarjeta (Visa, Mastercard y más) mediante un enlace de pago seguro que enviamos junto con tu primer hallazgo. Sin cuenta.",
+ q4:"¿Qué no hacen?",a4:"No buscamos datos personales de particulares, nada ilegal, ni decisiones médicas/legales que requieran un profesional colegiado. Todo lo demás, pregunta.",
+ fd_h:"Encontrado esta semana",fd_sub:"Anuncios reales que encontramos en otros países e idiomas. Son búsquedas propias para nuestros vídeos, no encargos de clientes. Algunos quizá ya se vendieron.",fd_new:"Nuevo:",fd_in:"Buscado en",fd_cta:"¿Buscamos lo tuyo? Primer hallazgo gratis →",contact:"Contacto:",f_more:"+ Nombre y plazo (opcional)",ft_about:"Un servicio de búsqueda internacional. Encontramos vivienda, proveedores y cosas difíciles de encontrar en cualquier país, en el idioma local.",ft_find:"Qué buscamos",ft_apt:"Piso en el extranjero",ft_sup:"Proveedor en el extranjero",ft_rare:"Producto difícil",ft_tips:"Consejos para mudarse",ft_cities:"Pisos por ciudad",ft_guar:"Garantías",ft_r100:"Sin resultado: no pagas",ft_pay:"Pago seguro con tarjeta · Visa · Mastercard",ft_seller:"Datos del negocio",ft_langs:"Otros idiomas"},
+de:{pr_cmp:"<b>Zum Vergleich.</b> Ein Relocation-Service in Spanien verlangt rund <b>1.450 €</b> für eine komplette Wohnungssuche. Bei uns kostet ein komplettes Projekt <b>ab $300, 5-mal günstiger</b>, und der erste Fund ist gratis. <a href=\"/tips/rental-search-help-cost.html\">Alle Optionen vergleichen →</a>",lg_cancel:"Bestellung stornieren",f_priv:"Wir nutzen Ihre E-Mail und Anfrage nur für diese Suche und die Antwort. Keine Werbung. <a href=\"legal.html#privacy-en\" target=\"_blank\" rel=\"noopener\">Datenschutz</a>",f_agree:"Ich habe die <a href=\"legal.html#terms-en\" target=\"_blank\" rel=\"noopener\">Bedingungen</a> und die <a href=\"legal.html#refund-en\" target=\"_blank\" rel=\"noopener\">Erstattungsregeln</a> gelesen und stimme zu. Ich bitte, direkt nach der Zahlung zu beginnen, und verstehe, dass die Antwort für meine Anfrage erstellte Information ist.",mcta:"Erster Fund gratis — starten →",qreal:"Ist das echt? Wer antwortet mir?",areal:"Yuri, der Gründer, liest jede Anfrage und prüft jede Antwort, bevor sie rausgeht. Den ersten Fund sehen Sie, bevor Sie etwas zahlen, und wenn wir nichts finden, zahlen Sie nichts.",qf:"Wie schnell bekomme ich eine Antwort?",af:"Stufe 1 meist innerhalb einer Stunde, Stufe 2 in etwa 3 Stunden, Stufe 3 innerhalb von 24 Stunden. Wir bestätigen Ihre Anfrage per E-Mail innerhalb einer Stunde.",s2pf:"Wir suchen und schicken Ihnen eine gefundene Option vollständig: was es ist, Preis, wo, Link. Kostenlos, ohne Karte.",ab_h:"Wer hinter FindOrFree steht",ab_p:"FindOrFree wurde von Yuri gegründet und wird von ihm geführt. Wir suchen mit KI-Werkzeugen und eigenen präzisen Prompts, wie sie die meisten Menschen nicht selbst schreiben können, in der Landessprache jedes Landes. Yuri prüft jedes Ergebnis, bevor es zu Ihnen geht. Ohne Geheimnisse: Die KI erledigt die schwere Arbeit, und ein echter Mensch steht für das Ergebnis ein.",cat_h:"Wir finden alles — überall auf der Welt",cat_sub:"Amerikaner in den USA, Europäer in Europa, Australier in Australien, jeder überall: Wir suchen vor Ort, in der Landessprache, und antworten in Ihrer.",c1h:"Verlässliche Fachleute",c1p:"Elektriker in Texas, Fliesenleger in Melbourne, Notar in Lissabon, russischsprachiger Zahnarzt in Berlin. Zulassung, Bewertungen von mehreren Seiten, Preis, Sprache, Kontakt.",c2h:"Wohnen & Mieten",c2p:"Eine Wohnung zur Miete oder zum Kauf, kurz- oder langfristig. Echte Inserate, geprüfte Makler und Eigentümer, fairer Preis für die Gegend, Warnung vor Betrug.",c3h:"Autos",c3p:"Ein Gebrauchtwagen mit geprüfter Historie, der beste Mietwagen, eine Werkstatt für Ihr Modell, das richtige Ersatzteil.",c4h:"Alles andere",c4p:"Lieferanten, Produkte, ausgelaufene Teile, Dokumente, Fakten. Wenn es existiert, finden wir es.",honest:"Wir nehmen kein Geld von Fachleuten, Maklern oder Verkäufern — deshalb ist unsere Empfehlung ehrlich.",t1e:"Z. B. Telefon und Website einer Firma, wo man einen Artikel kauft, die Antwort auf eine konkrete Frage.",t2e:"Z. B. ein vertrauenswürdiger russischsprachiger Arzt, Anwalt oder Handwerker im Ausland.",t3e:"Z. B. ein seltener Artikel oder ein Ersatzteil, ein Lieferant, Informationen, die Google und ChatGPT nicht finden.",t4e:"Z. B. eine Wohnung oder Seniorenresidenz, ein Umzug, ein Lieferant fürs Geschäft, ein großer Kauf.",gline:"Bei Google gesucht, ChatGPT gefragt – und immer noch nichts? Geben Sie uns eine Chance: Wir finden es, oder Sie zahlen nichts.",sw_q:"Diese Seite auf Deutsch anzeigen?",sw_auto:"Wechsel in {s} Sek.",sw_no:"Auf Englisch bleiben",lg_terms:"AGB",lg_refund:"Erstattung",lg_privacy:"Datenschutz",t4h:"Projekt",t4amt:"ab $300",t4short:"$300+",t4p:"Alles aus Stufe 3, und wir begleiten Sie bis zum Ergebnis.",t4a:"Korrespondenz, Rückfragen, mehrere Runden",t4b:"Vergleichstabelle · Preis vor dem Start vereinbart",t4c:"Meist deutlich weniger als eine Maklerprovision",d_text_project:"Wir prüfen Ihre Aufgabe und antworten an {email} innerhalb von 24 Stunden mit Umfang, Zeitplan und Festpreis. Sie entscheiden — unverbindlich.",
+ eyebrow:"<b>Erster Fund gratis.</b> Sie zahlen ab <b>$19</b> nur, wenn Ihnen der Fund passt.",
+ trust:"✅ <b>Probieren Sie es aus — Sie verlieren nichts.</b> Keine Vorauszahlung, keine Karte. Zuerst zeigen wir Ihnen den ersten Fund kostenlos. Passt er, dann entscheiden Sie. Finden wir nichts, zahlen Sie nichts.",
+ rv_h:"Bewerten Sie Ihre Suche",rv_sub:"Antwort erhalten? Erzählen Sie, wie es lief — 20 Sekunden, die dem Nächsten die Entscheidung erleichtern.",
+ rv_empty:"FindOrFree ist neu. Die ersten Kundenbewertungen erscheinen hier — ehrlich, unbearbeitet, der Reihe nach.",
+ rv_rate:"Ihre Bewertung",rv_text:"Ein paar Worte (optional)",rv_name:"Name oder Initialen (optional)",rv_btn:"Bewertung senden",rv_thanks:"Danke!",
+ rv_sent:"Bewertung erhalten. Wir veröffentlichen sie hier und, mit Ihrem OK, in unserem Google-Profil.",
+ rv_fallback:"Der automatische Versand von dieser Seite hat nicht funktioniert — senden Sie mit einem Tipp:",
+ dir:"ltr",name:"Deutsch",
+ h1:"Nicht gefunden? <em>Wir finden es.</em>",lead:"Sagen Sie uns, was Sie brauchen — ein Produkt, einen Lieferanten, einen Kontakt, einen Preis, eine Information — in jeder Sprache. Ein Mensch prüft die Antwort und schickt sie innerhalb von Stunden. Finden wir nichts, zahlen Sie nichts.",
+ cta:"Ersten Fund gratis erhalten →",b1:"Jede Sprache",b2:"Von Menschen geprüft",b3:"Geld-zurück-Garantie",
+ demo_q:"Anfrage · Spanisch",demo_msg:"«Ich brauche einen Lieferanten für Feinsteinzeug in der Türkei, der nach Argentinien liefert, mit niedriger Mindestbestellmenge.»",demo_tag:"Antwort · 2 Std. 14 Min.",demo_ans:"3 geprüfte Hersteller in Kütahya und Bilecik, englischsprachige Exportkontakte, Mindestbestellung ab 1 Palette, FOB-Richtpreise, Versandoptionen nach Buenos Aires.",demo_time:"Nächste Anfrage in Arbeit…",
+ how_h:"So funktioniert es",how_sub:"Drei Schritte. Kein Konto, keine App, keine Warteschleife.",
+ s1h:"Beschreiben Sie, was zu finden ist",s1p:"In Ihren Worten, in Ihrer Sprache. Details, Links, Fotos — falls vorhanden.",
+ s2h:"Ersten Fund gratis ansehen",s2p:"$19, $39 oder $89 je nach Aufwand. Der Preis steht vor Beginn fest. Keine Stunden-Überraschungen.",
+ s3h:"Passt es? Alle Optionen erhalten",s3p:"Zahlen Sie einen Festpreis von $19, $39 oder $89 und erhalten Sie alle gefundenen Optionen, von Hand geprüft, mit unserer Empfehlung. Nichts gefunden? Sie zahlen nichts.",
+ pr_h:"Suchstufen: Sie wissen, wofür Sie zahlen",pr_sub:"Beschreiben Sie Ihre Aufgabe, und wir nennen Ihnen Stufe und Preis. Sie zahlen erst, nachdem Sie den ersten Fund gesehen haben. Nicht gefunden? Sie zahlen nichts. Tiefer suchen? Eine Stufe höher gehen und nur die Differenz zahlen.",pr_how:"<b>So suchen wir.</b> Wir durchsuchen das gesamte offene Internet: Websites, Verzeichnisse, Foren und bei Bedarf auch Videos auf TikTok, YouTube und Instagram, einschließlich dessen, was darin gesagt und in den Kommentaren geschrieben wird. Mit eigenen Methoden und KI erledigen wir in Stunden, wofür Sie Tage und Tausende Seiten bräuchten. Nur offene Quellen: kein Hacking, keine privaten Daten.",
+ t1h:"Stufe 1 · Schnellsuche",t1p:"Eine konkrete Sache, in offenen Quellen.",t1a:"Wir suchen in Ihrer Sprache und auf Englisch",t1b:"Antwort in ca. 1 Stunde",t1c:"Wir prüfen, ob der Kontakt echt und aktuell ist",
+ t2h:"Stufe 2 · Suche mit Prüfung",t2p:"Alles aus Stufe 1, plus:",t2a:"Die Landessprache, lokale Websites und Verzeichnisse",t2b:"Wir prüfen Lizenz, Bewertungen mehrerer Seiten, Preis, Sprache",t2c:"3–5 Optionen im Vergleich, mit unserer Empfehlung · ca. 3 Std.",
+ t3h:"Stufe 3 · Tiefensuche",t3p:"Alles aus Stufe 2, plus:",t3a:"Mehrere Länder und Sprachen gleichzeitig",t3b:"Videos und Kommentare auf TikTok, YouTube, Instagram",t3c:"Wir schreiben Firmen direkt an · Bericht in 24 Std.",
+ pop:"Beliebt",tr1:"Arbeitssprachen",tr2:"übliche Dauer",tr3:"zahlen Sie, wenn nichts gefunden wird",tr4:"Festpreis ohne Überraschungen",
+ ex_h:"Was wir finden sollen",ex_sub:"Alles, was online zu finden ist — wir finden es schneller, in mehr Sprachen und prüfen es doppelt.",
+ ex:["Einen Lieferanten für ein bestimmtes Teil in Europa","Die günstigste Flug+Hotel-Kombination für feste Daten","Einen russischsprachigen Zahnarzt in Berlin","Ob diese Firma echt und vertrauenswürdig ist","Ersatz für ein eingestelltes Produkt","Visabestimmungen für einen bestimmten Pass und Route","Den echten Preis einer im Ausland gekauften Sache","Einen Mietmakler in einer fremden Stadt","Wo ein Foto aufgenommen wurde","Eine Anleitung für ein altes Gerät in Ihrer Sprache"],
+ f_h:"Suche starten",f_sub:"Füllen Sie das Formular aus. Innerhalb einer Stunde bestätigen wir per E-Mail und schicken dann Ihren ersten Fund gratis. Sie zahlen nur, wenn Sie den Rest möchten.",
+ f_tier:"Stufe – optional. Unsicher? Einfach weiterlassen, wir schlagen eine vor",f_req:"Was sollen wir finden? So konkret wie möglich.",f_email:"Ihre E-Mail (hierhin kommt die Antwort)",f_name:"Ihr Name (optional)",f_when:"Bis wann?",
+ w1:"Innerhalb von 24 Stunden",w2:"Innerhalb von 3 Tagen",w3:"Innerhalb einer Woche",f_btn:"Ersten Fund gratis erhalten",f_note:"Jetzt keine Karte nötig. Sie zahlen erst, nachdem Sie den ersten Fund gesehen haben. Nichts gefunden = $0.",
+ d_h:"Anfrage erhalten!",d_text:"Wir antworten an {email} innerhalb einer Stunde und schicken dann Ihren ersten Fund gratis. Wenn er passt, erhalten Sie einen Zahlungslink über {price} für alle Optionen.",
+ d_fallback:"Der automatische Versand von dieser Seite hat nicht funktioniert. Senden Sie die Anfrage selbst mit einem Tipp — der Text ist fertig:",
+ d_wa:"Per WhatsApp senden",d_mail:"Per E-Mail senden",d_copy:"Text kopieren",d_copied:"Kopiert ✓",
+ faq_h:"Fragen",
+ q1:"Was können Sie, was Google nicht kann?",a1:"Wir suchen in Sprachen, die Sie nicht sprechen, auf Seiten und Marktplätzen, die Sie nicht kennen, rufen an oder schreiben, wenn nötig, und prüfen das Gefundene. Sie bekommen eine klare Antwort statt 40 Tabs.",
+ q2:"Und wenn Sie nichts finden? Erstattungsregeln",a2:"Nichts gefunden — vollständig zurück. Antwort mit Quellen geliefert — keine Erstattung, aber Ungenauigkeiten bessern wir kostenlos nach. Und vor der Zahlung prüfen wir, ob die Aufgabe realistisch ist; wenn nicht, sagen wir es sofort und Sie zahlen nichts.",
+ q3:"Wie bezahle ich?",a3:"Per Karte (Visa, Mastercard u. a.) über einen sicheren Zahlungslink, den wir zusammen mit Ihrem ersten Fund senden. Kein Konto nötig.",
+ q4:"Was machen Sie nicht?",a4:"Keine Suche nach persönlichen Daten von Privatpersonen, nichts Illegales, keine medizinischen/rechtlichen Entscheidungen, die einen zugelassenen Fachmann erfordern. Alles andere — fragen Sie.",
+ fd_h:"Diese Woche gefunden",fd_sub:"Echte Inserate, die wir in anderen Ländern und Sprachen gefunden haben. Das sind unsere eigenen Suchen für unsere Videos, keine Kundenaufträge. Manches ist vielleicht schon verkauft.",fd_new:"Neu:",fd_in:"Gesucht auf",fd_cta:"Sollen wir Ihres finden? Erster Fund gratis →",contact:"Kontakt:",f_more:"+ Name und Frist (optional)",ft_about:"Ein internationaler Suchdienst. Wir finden Wohnungen, Lieferanten und schwer auffindbare Dinge in jedem Land, in der Landessprache.",ft_find:"Was wir finden",ft_apt:"Wohnung im Ausland",ft_sup:"Lieferant im Ausland",ft_rare:"Seltenes Produkt",ft_tips:"Umzugstipps",ft_cities:"Wohnungen nach Stadt",ft_guar:"Garantien",ft_r100:"Nichts gefunden: Sie zahlen nichts",ft_pay:"Sichere Kartenzahlung · Visa · Mastercard",ft_seller:"Impressum",ft_langs:"Weitere Sprachen"}
+};
+
+/* Основные языки — кнопками наверху; остальные (файл i18n-extra.js) — в меню 🌐.
+   Язык выбирается автоматически по языку браузера посетителя; если такого нет — английский. */
+/* Иврит — кнопкой наверху только для посетителей из Израиля (часовой пояс или язык браузера); остальным — в меню 🌐. */
+const IS_IL=(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";if(z==="Asia/Jerusalem"||z==="Asia/Tel_Aviv")return true;}catch(e){}
+ try{return (navigator.languages||[navigator.language||""]).some(x=>/^(he|iw)/i.test(String(x)));}catch(e){return false;}})();
+const MAIN_LANGS=IS_IL?["en","ru","he","es","de"]:["en","ru","es","de"];
+const LANG_NAMES={en:"English",ru:"Русский",he:"עברית",es:"Español",de:"Deutsch",fr:"Français",it:"Italiano",pt:"Português",uk:"Українська",tr:"Türkçe",ar:"العربية",zh:"中文",ja:"日本語"};
+const LANG_ORDER=["en","ru","he","es","de","fr","it","pt","uk","tr","ar","zh","ja"];
+Object.assign(I18N, window.I18N_EXTRA||{});
+let lang="en", tier="standard";
+/* i18n-extra.js грузится после показа страницы (не тормозит первый показ); до этого меню языков — из готового HTML. */
+let extraReady=!!window.I18N_EXTRA;
+/* Сайт у всех открывается на английском. Если язык браузера другой и он у нас есть —
+   внизу плашка на языке посетителя: через 10 секунд переключаем сам, можно отказаться. Выбор запоминается. */
+function savedLang(){try{const s=localStorage.getItem("fof_lang"); if(s&&I18N[s]) return s;}catch(e){} return null;}
+function browserLang(){
+  const list=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]);
+  for(const x of list){
+    let l=String(x).slice(0,2).toLowerCase(); if(l==="iw") l="he";
+    if(I18N[l]) return l;
+  }
+  return "en";
+}
+/* ?lang=ru в ссылке (реклама, наши страницы на других языках) — сразу этот язык, без плашки. */
+function urlLang(){try{let l=(new URLSearchParams(location.search).get("lang")||"").slice(0,2).toLowerCase(); if(l==="iw") l="he"; return I18N[l]?l:null;}catch(e){return null;}}
+function detect(){ return urlLang()||savedLang()||"en"; }
+let swTimer=null;
+function hideSwitch(){ clearInterval(swTimer); swTimer=null; document.getElementById("swbar").classList.remove("show"); }
+function offerSwitch(){
+  if(savedLang()||urlLang()) return;
+  const c=browserLang(); if(c==="en") return;
+  const L=I18N[c], tx=k=>L[k]??I18N.en[k];
+  const bar=document.getElementById("swbar"); bar.dir=L.dir; bar.lang=c;
+  document.getElementById("sw_q").textContent=tx("sw_q");
+  document.getElementById("sw_yes").textContent=L.name;
+  document.getElementById("sw_no").textContent=tx("sw_no");
+  let left=10; const tEl=document.getElementById("sw_t");
+  const tick=()=>{tEl.textContent=tx("sw_auto").replace("{s}",left);};
+  tick(); bar.classList.add("show");
+  swTimer=setInterval(()=>{left--; if(left<=0){hideSwitch(); setLang(c);} else tick();},1000);
+  document.getElementById("sw_yes").onclick=()=>{hideSwitch(); setLang(c);};
+  document.getElementById("sw_no").onclick=()=>{hideSwitch(); setLang("en");};
+}
+/* 29.11.2026 тексты по справочнику @businesss_pro (marketing/businesss_pro): резонанс/язык клиента, минус в начале и плюс в конце, без «дёшево», страх потери, «почему» сначала */
+const NEWTXT={
+en:{fc_ini:"Y",fc_pr:"34,400 Kč",safe:"✓ The search is paid, but you see the first find free, before paying",h1:"Rent an apartment abroad <em>without an agency.</em>",hsub:"We search in the country's own language. A cheaper supplier, a rare item, a doctor who speaks your language: we find those too.",under:"No card, no sign-up. We reply within an hour.",i1:"30+ languages",i2:"Checked by a person",i3:"Not found: you pay nothing",
+ fc_tag:"Found · 24 Nov",fc_t:"3-room apartment, 71 m², Prague-Karlín",fc_mo:"/ month",fc_w:"From the owner · no agency fee",fc_who:"Yuri, founder",fc_whop:"I read every request and check every find myself.",
+ lose_h:"What searching alone costs you",lose1h:"A month's rent to an agency",lose1p:"That is what agencies charge in many countries. With us there is no fee, just a fixed price you know before we start.",lose2h:"Evenings with 40 tabs open",lose2p:"Sites in a language you don't read. We search in the local language and send you one clear answer.",lose3h:"Money to scammers",lose3p:"Fake listings ask for a deposit before a viewing. We check every listing before you see it.",
+ fin_h:"Tell us what to find",fin_p:"The search is paid, but the first find is free. Like it? Then you decide. Nothing found? You pay nothing.",fin_tg:"or message us on Telegram",
+ pop:"Our pick",f_h:"Tell us what to find",s3p:"Pay a fixed $19, $39 or $89 and get every option we found, checked by hand, with our pick. Nothing found? You pay nothing.",
+ pr_cmp:"<b>For comparison.</b> A relocation service in Spain asks about <b>€1,450</b> for a full rental search. The same goal with us: a full Project <b>from $300, five times less money</b>. <a href=\"/tips/rental-search-help-cost.html\">Compare all options →</a>",
+ a2:"If we send an answer with sources, there is no refund, but we fix anything inaccurate at no extra cost. Before payment we check the task is realistic; if not, we say so at once. And if we find nothing, you get <b>your money back in full</b>.",
+ ab_p:"We believe the thing you need shouldn't cost more just because its listing is in a foreign language. FindOrFree was founded and is run by Yuri. We search with AI tools and our own precise prompts, in the local language of each country. Yuri oversees every result before it goes to you. No secrets: AI does the heavy lifting, and a real person answers for the result."},
+ru:{fc_ini:"Ю",fc_pr:"34 400 Kč",safe:"✓ Поиск платный, но первую находку вы видите бесплатно, до оплаты",h1:"Снять квартиру за границей <em>без агентства.</em>",hsub:"Ищем на местном языке страны. Поставщик дешевле, редкая вещь, врач на вашем языке — тоже найдём.",under:"Без карты и регистрации. Ответим в течение часа.",i1:"30+ языков",i2:"Проверяет человек",i3:"Не нашли — не платите",
+ fc_tag:"Найдено · 24 ноя",fc_t:"Квартира 3+kk, 71 м², Прага-Карлин",fc_mo:"/ мес.",fc_w:"От хозяина · без комиссии агентства",fc_who:"Юрий, основатель",fc_whop:"Сам читаю каждую заявку и проверяю каждую находку.",
+ lose_h:"Что вы теряете, когда ищете сами",lose1h:"Месячную аренду агентству",lose1p:"Столько во многих странах берёт агентство. У нас комиссии нет, только фиксированная цена, которую вы знаете до начала.",lose2h:"Вечера с 40 вкладками",lose2p:"Сайты на языке, которого вы не знаете. Мы ищем на местном языке и присылаем один понятный ответ.",lose3h:"Деньги мошенникам",lose3p:"Фальшивые объявления просят залог до просмотра. Мы проверяем каждое объявление, прежде чем показать его вам.",
+ fin_h:"Расскажите, что найти",fin_p:"Поиск платный, но первая находка бесплатно. Понравится — решите сами. Не нашли — не платите.",fin_tg:"или напишите нам в Telegram",
+ pop:"Наш совет",f_h:"Расскажите, что найти",s3p:"Оплатите фиксированные $19, $39 или $89 и получите все найденные варианты, проверенные вручную, с нашим советом. Ничего не нашли — вы ничего не платите.",
+ pr_cmp:"<b>Для сравнения.</b> Служба переезда в Испании берёт около <b>€1 450</b> за полный поиск квартиры. Та же цель с нами: полный Проект <b>от $300, в 5 раз меньше денег</b>. <a href=\"/tips/rental-search-help-cost.html\">Сравнить все способы →</a>",
+ a2:"Если мы прислали ответ с источниками, возврата нет, но неточное доработаем без доплаты. До оплаты проверяем, реальна ли задача; если нет — говорим сразу. А если не нашли ничего — <b>деньги возвращаем</b>.",
+ ab_p:"Мы верим: нужная вещь не должна стоить дороже только потому, что объявление написано на чужом языке. FindOrFree основал и ведёт Юрий. Мы ищем с помощью ИИ и собственных точных промптов, на местном языке каждой страны. Юрий следит за каждым результатом, прежде чем он попадёт к вам. Без секретов: тяжёлую работу делает ИИ, а за результат отвечает живой человек."},
+uk:{fc_ini:"Ю",fc_pr:"34 400 Kč",safe:"✓ Пошук платний, але першу знахідку ви бачите безкоштовно, до оплати",h1:"Оренда квартири за кордоном <em>без посередника.</em>",hsub:"Шукаємо місцевою мовою країни. Дешевший постачальник, рідкісна річ, лікар, що говорить вашою мовою, — теж знайдемо.",under:"Без картки й реєстрації. Відповімо протягом години.",i1:"30+ мов",i2:"Перевіряє людина",i3:"Не знайшли — не платите",
+ fc_tag:"Знайдено · 24 лис",fc_t:"Квартира 3+kk, 71 м², Прага-Карлін",fc_mo:"/ міс.",fc_w:"Від власника · без комісії агентства",fc_who:"Юрій, засновник",fc_whop:"Сам читаю кожну заявку й перевіряю кожну знахідку.",
+ lose_h:"Що ви втрачаєте, коли шукаєте самі",lose1h:"Місячну оренду агентству",lose1p:"Стільки в багатьох країнах бере агентство. У нас комісії немає, лише фіксована ціна, яку ви знаєте до початку.",lose2h:"Вечори з 40 вкладками",lose2p:"Сайти мовою, якої ви не знаєте. Ми шукаємо місцевою мовою й надсилаємо одну зрозумілу відповідь.",lose3h:"Гроші шахраям",lose3p:"Фальшиві оголошення просять завдаток до перегляду. Ми перевіряємо кожне оголошення, перш ніж показати його вам.",
+ fin_h:"Розкажіть, що знайти",fin_p:"Пошук платний, але перша знахідка безкоштовно. Сподобається — вирішите самі. Не знайшли — не платите.",fin_tg:"або напишіть нам у Telegram",
+ pop:"Наша порада",f_h:"Розкажіть, що знайти"},
+he:{fc_ini:"י",fc_pr:"34,400 Kč",safe:"✓ החיפוש בתשלום, אבל את הממצא הראשון רואים בחינם, לפני התשלום",h1:"דירה בחו״ל <em>בלי תיווך.</em>",hsub:"מחפשים בשפה המקומית של המדינה. ספק זול יותר, פריט נדיר, רופא שמדבר בשפה שלכם — גם את זה נמצא.",under:"בלי כרטיס אשראי ובלי הרשמה. נענה תוך שעה.",i1:"30+ שפות",i2:"אדם בודק",i3:"לא מצאנו — לא משלמים",
+ fc_tag:"נמצא · 24 בנוב׳",fc_t:"דירת 3 חדרים, 71 מ״ר, פראג-קרלין",fc_mo:"/ לחודש",fc_w:"מבעל הדירה · בלי עמלת תיווך",fc_who:"יורי, המייסד",fc_whop:"אני קורא כל בקשה ובודק כל ממצא בעצמי.",
+ lose_h:"מה מפסידים כשמחפשים לבד",lose1h:"שכר דירה חודשי לתיווך",lose1p:"זו עמלת התיווך במדינות רבות. אצלנו אין עמלה, רק מחיר קבוע שידוע לכם מראש.",lose2h:"ערבים עם 40 לשוניות",lose2p:"אתרים בשפה שאתם לא קוראים. אנחנו מחפשים בשפה המקומית ושולחים תשובה אחת ברורה.",lose3h:"כסף לנוכלים",lose3p:"מודעות מזויפות מבקשות פיקדון לפני צפייה. אנחנו בודקים כל מודעה לפני שאתם רואים אותה.",
+ fin_h:"ספרו לנו מה למצוא",fin_p:"החיפוש בתשלום, אבל הממצא הראשון בחינם. מתאים לכם — אתם מחליטים. לא מצאנו — לא משלמים.",fin_tg:"או כתבו לנו בטלגרם",
+ pop:"ההמלצה שלנו",f_h:"ספרו לנו מה למצוא",
+ pr_cmp:"<b>להשוואה.</b> שירות רילוקיישן בספרד גובה כ-<b>€1,450</b> על חיפוש דירה מלא. אותה מטרה אצלנו: פרויקט מלא <b>מ-₪1,090, פי 5 פחות כסף</b>. <a href=\"/tips/rental-search-help-cost.html\">השוואת כל הדרכים ←</a>"},
+es:{fc_ini:"Y",fc_pr:"34.400 Kč",safe:"✓ La búsqueda es de pago, pero el primer hallazgo lo ves gratis, antes de pagar",h1:"Alquila un piso en el extranjero <em>sin agencia.</em>",hsub:"Buscamos en el idioma del país. Un proveedor más barato, una pieza rara, un médico que habla tu idioma: también lo encontramos.",under:"Sin tarjeta ni registro. Respondemos en una hora.",i1:"30+ idiomas",i2:"Lo revisa una persona",i3:"Si no se encuentra: no pagas",
+ fc_tag:"Encontrado · 24 nov",fc_t:"Piso 3+kk, 71 m², Praga-Karlín",fc_mo:"/ mes",fc_w:"Del propietario · sin comisión de agencia",fc_who:"Yuri, fundador",fc_whop:"Leo cada solicitud y reviso cada hallazgo yo mismo.",
+ lose_h:"Lo que pierdes buscando solo",lose1h:"Un mes de alquiler para la agencia",lose1p:"Es lo que cobran las agencias en muchos países. Con nosotros no hay comisión, solo un precio fijo que conoces antes de empezar.",lose2h:"Tardes con 40 pestañas abiertas",lose2p:"Webs en un idioma que no lees. Buscamos en el idioma local y te enviamos una respuesta clara.",lose3h:"Dinero para estafadores",lose3p:"Los anuncios falsos piden fianza antes de la visita. Revisamos cada anuncio antes de enseñártelo.",
+ fin_h:"Cuéntanos qué buscar",fin_p:"La búsqueda es de pago, pero el primer hallazgo es gratis. ¿Te gusta? Tú decides. ¿No encontramos nada? No pagas.",fin_tg:"o escríbenos por Telegram",
+ pop:"Nuestra recomendación",f_h:"Cuéntanos qué buscar",
+ pr_cmp:"<b>Para comparar.</b> Un servicio de reubicación en España cobra unos <b>1.450 €</b> por una búsqueda completa de piso. El mismo objetivo con nosotros: un Proyecto completo <b>desde $300, cinco veces menos dinero</b>. <a href=\"/tips/rental-search-help-cost.html\">Comparar todas las opciones →</a>"},
+de:{fc_ini:"Y",fc_pr:"34.400 Kč",safe:"✓ Die Suche kostet, aber den ersten Fund sehen Sie gratis, vor der Zahlung",h1:"Wohnung im Ausland mieten <em>ohne Makler.</em>",hsub:"Wir suchen in der Landessprache. Ein günstigerer Lieferant, ein seltenes Teil, ein Arzt, der Ihre Sprache spricht: finden wir auch.",under:"Ohne Karte, ohne Anmeldung. Antwort innerhalb einer Stunde.",i1:"30+ Sprachen",i2:"Von Menschen geprüft",i3:"Nichts gefunden: Sie zahlen nichts",
+ fc_tag:"Gefunden · 24. Nov",fc_t:"3-Zimmer-Wohnung, 71 m², Prag-Karlín",fc_mo:"/ Monat",fc_w:"Vom Eigentümer · ohne Maklerprovision",fc_who:"Yuri, Gründer",fc_whop:"Ich lese jede Anfrage und prüfe jeden Fund selbst.",
+ lose_h:"Was Sie die Suche allein kostet",lose1h:"Eine Monatsmiete für den Makler",lose1p:"So viel verlangen Makler in vielen Ländern. Bei uns gibt es keine, nur einen Festpreis, den Sie vorher kennen.",lose2h:"Abende mit 40 offenen Tabs",lose2p:"Seiten in einer Sprache, die Sie nicht lesen. Wir suchen in der Landessprache und schicken Ihnen eine klare Antwort.",lose3h:"Geld für Betrüger",lose3p:"Falsche Inserate verlangen eine Kaution vor der Besichtigung. Wir prüfen jedes Inserat, bevor Sie es sehen.",
+ fin_h:"Sagen Sie uns, was wir finden sollen",fin_p:"Die Suche kostet, aber der erste Fund ist gratis. Gefällt er? Dann entscheiden Sie. Nichts gefunden? Sie zahlen nichts.",fin_tg:"oder schreiben Sie uns auf Telegram",
+ pop:"Unsere Empfehlung",f_h:"Sagen Sie uns, was wir finden sollen",
+ pr_cmp:"<b>Zum Vergleich.</b> Ein Relocation-Service in Spanien verlangt rund <b>1.450 €</b> für eine komplette Wohnungssuche. Dasselbe Ziel bei uns: ein komplettes Projekt <b>ab $300, fünfmal weniger Geld</b>. <a href=\"/tips/rental-search-help-cost.html\">Alle Optionen vergleichen →</a>"}
+};
+/* 29.11.2026 остальные языки главной (справочник @businesss_pro) + недостающие ключи */
+const NEWTXT2={
+uk:{cta:"Отримати першу знахідку безкоштовно →",mcta:"Перша знахідка безкоштовно — почати →",pr_cmp:"<b>Для порівняння.</b> Служба переїзду в Іспанії бере близько <b>€1 450</b> за повний пошук квартири. Та сама мета з нами: повний Проєкт <b>від $300, у 5 разів менше грошей</b>. <a href=\"/tips/rental-search-help-cost.html\">Порівняти всі способи →</a>",s2h:"Перша знахідка — безкоштовно",s2pf:"Ми шукаємо й надсилаємо один знайдений варіант повністю: що це, ціна, де, посилання. Картка не потрібна.",s3h:"Підходить? Відкрийте всі варіанти",s3p:"Сплатіть фіксовані $19, $39 або $89 і отримайте всі знайдені варіанти, перевірені вручну, з нашою порадою. Нічого не знайшли — нічого не платите.",f_btn:"Отримати першу знахідку",fd_cta:"Хочете, знайдемо ваше? Почати →",pr_sub:"Опишіть задачу, і ми скажемо рівень і ціну. Платите лише після того, як побачите першу знахідку. Хочете глибше — переходите на рівень вище й доплачуєте лише різницю.",f_sub:"Заповніть форму. Протягом години підтвердимо поштою, а потім надішлемо першу знахідку. Платите, лише якщо хочете решту варіантів.",f_note:"Картка зараз не потрібна. Платите лише після першої знахідки. Нічого не знайшли — $0.",fd_h:"Знайдено цього тижня",fd_sub:"Справжні оголошення, які ми знайшли в інших країнах та іншими мовами. Це наші власні пошуки для роликів, не замовлення клієнтів. Щось могли вже продати."},
+fr:{fc_ini:"Y",fc_pr:"34 400 Kč",safe:"✓ La recherche est payante, mais vous voyez la première trouvaille gratuitement, avant de payer",h1:"Louer un appartement à l'étranger <em>sans agence.</em>",hsub:"Nous cherchons dans la langue du pays. Un fournisseur moins cher, une pièce rare, un médecin qui parle votre langue : nous les trouvons aussi.",under:"Sans carte ni inscription. Réponse en moins d'une heure.",i1:"30+ langues",i2:"Vérifié par une personne",i3:"Rien trouvé : vous ne payez rien",
+ fc_tag:"Trouvé · 24 nov.",fc_t:"Appartement 3+kk, 71 m², Prague-Karlín",fc_mo:"/ mois",fc_w:"Du propriétaire · sans frais d'agence",fc_who:"Yuri, fondateur",fc_whop:"Je lis chaque demande et vérifie chaque trouvaille moi-même.",
+ lose_h:"Ce que vous perdez en cherchant seul",lose1h:"Un mois de loyer pour l'agence",lose1p:"C'est ce que prennent les agences dans de nombreux pays. Chez nous, pas de commission, seulement un prix fixe connu à l'avance.",lose2h:"Des soirées avec 40 onglets",lose2p:"Des sites dans une langue que vous ne lisez pas. Nous cherchons dans la langue locale et vous envoyons une réponse claire.",lose3h:"De l'argent pour des escrocs",lose3p:"Les fausses annonces demandent un dépôt avant la visite. Nous vérifions chaque annonce avant de vous la montrer.",
+ fin_h:"Dites-nous quoi trouver",fin_p:"La recherche est payante, mais la première trouvaille est gratuite. Elle vous plaît ? À vous de décider. Rien trouvé ? Vous ne payez rien.",fin_tg:"ou écrivez-nous sur Telegram",pop:"Notre conseil",f_h:"Dites-nous quoi trouver",
+ cta:"Recevoir la première trouvaille gratuitement →",mcta:"Première trouvaille gratuite — commencer →",pr_cmp:"<b>Pour comparer.</b> Un service de relocation en Espagne demande environ <b>1 450 €</b> pour une recherche complète. Le même objectif avec nous : un Projet complet <b>dès 300 $, cinq fois moins d'argent</b>. <a href=\"/tips/rental-search-help-cost.html\">Comparer toutes les options →</a>",s2h:"La première trouvaille — gratuite",s2pf:"Nous cherchons et vous envoyons une option trouvée en entier : ce que c'est, le prix, où, le lien. Sans carte.",s3h:"Ça vous convient ? Recevez toutes les options",s3p:"Payez un prix fixe de 19 $, 39 $ ou 89 $ et recevez toutes les options trouvées, vérifiées à la main, avec notre conseil. Rien trouvé ? Vous ne payez rien.",f_btn:"Recevoir ma première trouvaille",fd_cta:"On trouve la vôtre ? Commencer →",pr_sub:"Décrivez votre besoin, nous vous indiquons le niveau et le prix. Vous ne payez qu'après avoir vu la première trouvaille. Pour aller plus loin, passez au niveau supérieur en payant seulement la différence.",f_sub:"Remplissez le formulaire. Nous confirmons par e-mail en moins d'une heure, puis envoyons la première trouvaille. Vous ne payez que si vous voulez le reste.",f_note:"Pas de carte maintenant. Vous payez seulement après la première trouvaille. Rien trouvé = 0 $.",fd_h:"Trouvé cette semaine",fd_sub:"De vraies annonces trouvées dans d'autres pays et d'autres langues. Ce sont nos propres recherches pour nos vidéos, pas des commandes clients. Certaines sont peut-être déjà vendues."},
+it:{fc_ini:"Y",fc_pr:"34.400 Kč",safe:"✓ La ricerca è a pagamento, ma la prima scoperta la vedi gratis, prima di pagare",h1:"Affittare casa all'estero <em>senza agenzia.</em>",hsub:"Cerchiamo nella lingua del paese. Un fornitore più economico, un pezzo raro, un medico che parla la tua lingua: troviamo anche questi.",under:"Senza carta e senza registrazione. Rispondiamo entro un'ora.",i1:"30+ lingue",i2:"Verificato da una persona",i3:"Se non lo troviamo: non paghi",
+ fc_tag:"Trovato · 24 nov",fc_t:"Appartamento 3+kk, 71 m², Praga-Karlín",fc_mo:"/ mese",fc_w:"Dal proprietario · senza commissione d'agenzia",fc_who:"Yuri, fondatore",fc_whop:"Leggo ogni richiesta e controllo ogni scoperta personalmente.",
+ lose_h:"Cosa perdi cercando da solo",lose1h:"Un mese d'affitto all'agenzia",lose1p:"È quanto chiedono le agenzie in molti paesi. Con noi niente commissione, solo un prezzo fisso che conosci prima di iniziare.",lose2h:"Serate con 40 schede aperte",lose2p:"Siti in una lingua che non leggi. Cerchiamo nella lingua locale e ti mandiamo una risposta chiara.",lose3h:"Soldi ai truffatori",lose3p:"Gli annunci falsi chiedono un deposito prima della visita. Controlliamo ogni annuncio prima di mostrartelo.",
+ fin_h:"Dicci cosa trovare",fin_p:"La ricerca è a pagamento, ma la prima scoperta è gratis. Ti piace? Decidi tu. Non troviamo nulla? Non paghi.",fin_tg:"o scrivici su Telegram",pop:"Il nostro consiglio",f_h:"Dicci cosa trovare",
+ cta:"Ricevi la prima scoperta gratis →",mcta:"Prima scoperta gratis — inizia →",pr_cmp:"<b>Per confronto.</b> Un servizio di relocation in Spagna chiede circa <b>1.450 €</b> per una ricerca casa completa. Lo stesso obiettivo con noi: un Progetto completo <b>da $300, cinque volte meno soldi</b>. <a href=\"/tips/rental-search-help-cost.html\">Confronta tutte le opzioni →</a>",s2h:"La prima scoperta — gratis",s2pf:"Cerchiamo e ti inviamo un'opzione trovata completa: cos'è, il prezzo, dove, il link. Senza carta.",s3h:"Ti va bene? Ricevi tutte le opzioni",s3p:"Paga un prezzo fisso di $19, $39 o $89 e ricevi tutte le opzioni trovate, verificate a mano, con il nostro consiglio. Non troviamo nulla? Non paghi nulla.",f_btn:"Ricevi la mia prima scoperta",fd_cta:"Troviamo la tua? Inizia →",pr_sub:"Descrivi il compito e ti diciamo livello e prezzo. Paghi solo dopo aver visto la prima scoperta. Vuoi andare più a fondo? Passa al livello superiore pagando solo la differenza.",f_sub:"Compila il modulo. Entro un'ora confermiamo via email, poi inviamo la prima scoperta. Paghi solo se vuoi il resto.",f_note:"Nessuna carta ora. Paghi solo dopo la prima scoperta. Niente trovato = $0.",fd_h:"Trovato questa settimana",fd_sub:"Annunci veri trovati in altri paesi e lingue. Sono nostre ricerche per i video, non ordini di clienti. Qualcosa potrebbe essere già venduto."},
+pt:{fc_ini:"Y",fc_pr:"34.400 Kč",safe:"✓ A pesquisa é paga, mas vê o primeiro achado grátis, antes de pagar",h1:"Arrendar casa no estrangeiro <em>sem agência.</em>",hsub:"Pesquisamos na língua do país. Um fornecedor mais barato, uma peça rara, um médico que fala a sua língua: também encontramos.",under:"Sem cartão nem registo. Respondemos em menos de uma hora.",i1:"30+ línguas",i2:"Verificado por uma pessoa",i3:"Se não encontrarmos: não paga",
+ fc_tag:"Encontrado · 24 nov",fc_t:"Apartamento 3+kk, 71 m², Praga-Karlín",fc_mo:"/ mês",fc_w:"Do proprietário · sem comissão de agência",fc_who:"Yuri, fundador",fc_whop:"Leio cada pedido e verifico cada achado pessoalmente.",
+ lose_h:"O que perde ao procurar sozinho",lose1h:"Um mês de renda para a agência",lose1p:"É o que as agências cobram em muitos países. Connosco não há comissão, só um preço fixo que conhece antes de começar.",lose2h:"Noites com 40 separadores abertos",lose2p:"Sites numa língua que não lê. Pesquisamos na língua local e enviamos uma resposta clara.",lose3h:"Dinheiro para burlões",lose3p:"Anúncios falsos pedem caução antes da visita. Verificamos cada anúncio antes de o mostrar.",
+ fin_h:"Diga-nos o que encontrar",fin_p:"A pesquisa é paga, mas o primeiro achado é grátis. Gostou? Decide você. Não encontrámos nada? Não paga.",fin_tg:"ou escreva-nos no Telegram",pop:"A nossa recomendação",f_h:"Diga-nos o que encontrar",
+ cta:"Receber o primeiro achado grátis →",mcta:"Primeiro achado grátis — começar →",pr_cmp:"<b>Para comparar.</b> Um serviço de relocalização em Espanha cobra cerca de <b>1.450 €</b> por uma pesquisa completa de casa. O mesmo objetivo connosco: um Projeto completo <b>desde $300, cinco vezes menos dinheiro</b>. <a href=\"/tips/rental-search-help-cost.html\">Comparar todas as opções →</a>",s2h:"O primeiro achado — grátis",s2pf:"Pesquisamos e enviamos uma opção encontrada completa: o que é, o preço, onde, o link. Sem cartão.",s3h:"Serve? Receba todas as opções",s3p:"Pague um preço fixo de $19, $39 ou $89 e receba todas as opções encontradas, verificadas à mão, com a nossa recomendação. Não encontrámos nada? Não paga nada.",f_btn:"Receber o meu primeiro achado",fd_cta:"Encontramos o seu? Começar →",pr_sub:"Descreva a tarefa e dizemos o nível e o preço. Só paga depois de ver o primeiro achado. Quer ir mais fundo? Suba de nível e pague só a diferença.",f_sub:"Preencha o formulário. Numa hora confirmamos por email e depois enviamos o primeiro achado. Só paga se quiser o resto.",f_note:"Sem cartão agora. Só paga depois do primeiro achado. Nada encontrado = $0.",fd_h:"Encontrado esta semana",fd_sub:"Anúncios reais que encontrámos noutros países e línguas. São pesquisas nossas para vídeos, não pedidos de clientes. Algo pode já estar vendido."},
+tr:{fc_ini:"Y",fc_pr:"34.400 Kč",safe:"✓ Arama ücretli, ama ilk bulguyu ödemeden önce ücretsiz görürsünüz",h1:"Yurt dışında ev kiralayın <em>emlakçısız.</em>",hsub:"Ülkenin kendi dilinde arıyoruz. Daha ucuz tedarikçi, nadir parça, dilinizi konuşan doktor: onları da buluruz.",under:"Kart yok, kayıt yok. Bir saat içinde yanıt veriyoruz.",i1:"30+ dil",i2:"Bir insan kontrol eder",i3:"Bulunamazsa: ödemezsiniz",
+ fc_tag:"Bulundu · 24 Kas",fc_t:"3+kk daire, 71 m², Prag-Karlín",fc_mo:"/ ay",fc_w:"Ev sahibinden · emlakçı komisyonu yok",fc_who:"Yuri, kurucu",fc_whop:"Her talebi okur, her bulguyu kendim kontrol ederim.",
+ lose_h:"Tek başına aramanın size maliyeti",lose1h:"Emlakçıya bir aylık kira",lose1p:"Birçok ülkede emlakçılar bu kadar alır. Bizde komisyon yok, sadece baştan bildiğiniz sabit bir fiyat.",lose2h:"40 sekmeyle geçen akşamlar",lose2p:"Okuyamadığınız dilde siteler. Yerel dilde arar, size tek ve net bir yanıt göndeririz.",lose3h:"Dolandırıcılara giden para",lose3p:"Sahte ilanlar görmeden önce depozito ister. Her ilanı size göstermeden önce kontrol ederiz.",
+ fin_h:"Ne bulmamızı istediğinizi yazın",fin_p:"Arama ücretli, ama ilk bulgu ücretsiz. Beğendiniz mi? Karar sizin. Hiçbir şey bulamadık mı? Ödemezsiniz.",fin_tg:"ya da Telegram'dan yazın",pop:"Önerimiz",f_h:"Ne bulmamızı istediğinizi yazın",
+ cta:"İlk bulguyu ücretsiz alın →",mcta:"İlk bulgu ücretsiz — başla →",pr_cmp:"<b>Karşılaştırma için.</b> İspanya'da bir taşınma hizmeti tam ev araması için yaklaşık <b>1.450 €</b> istiyor. Bizimle aynı hedef: tam Proje <b>300 $'dan başlayarak, beş kat daha az para</b>. <a href=\"/tips/rental-search-help-cost.html\">Tüm seçenekleri karşılaştırın →</a>",s2h:"İlk bulgu — ücretsiz",s2pf:"Arar ve bulduğumuz bir seçeneği eksiksiz göndeririz: ne olduğu, fiyatı, yeri, bağlantısı. Kart gerekmez.",s3h:"Uygun mu? Tüm seçenekleri alın",s3p:"19 $, 39 $ veya 89 $ sabit ücret ödeyin, elle kontrol edilmiş tüm seçenekleri önerimizle birlikte alın. Hiçbir şey bulamadık mı? Hiçbir şey ödemezsiniz.",f_btn:"İlk bulgumu al",fd_cta:"Sizinkini bulalım mı? Başla →",pr_sub:"Görevinizi anlatın, seviyeyi ve fiyatı söyleyelim. Yalnızca ilk bulguyu gördükten sonra ödersiniz. Daha derin mi? Bir üst seviyeye geçin, sadece farkı ödeyin.",f_sub:"Formu doldurun. Bir saat içinde e-postayla onaylar, sonra ilk bulguyu göndeririz. Yalnızca geri kalanını isterseniz ödersiniz.",f_note:"Şimdi kart gerekmez. Yalnızca ilk bulgudan sonra ödersiniz. Bulunamadı = 0 $.",fd_h:"Bu hafta bulunanlar",fd_sub:"Başka ülkelerde ve dillerde bulduğumuz gerçek ilanlar. Videolarımız için kendi aramalarımız, müşteri siparişi değil. Bazıları satılmış olabilir."},
+ar:{fc_ini:"Y",fc_pr:"34,400 Kč",safe:"✓ البحث مدفوع، لكنك ترى أول نتيجة مجانًا، قبل الدفع",h1:"استأجر شقة في الخارج <em>بدون وسيط.</em>",hsub:"نبحث بلغة البلد نفسه. مورّد أرخص، قطعة نادرة، طبيب يتحدث لغتك: نجدها أيضًا.",under:"بدون بطاقة وبدون تسجيل. نرد خلال ساعة.",i1:"أكثر من 30 لغة",i2:"يتحقق منها إنسان",i3:"إن لم نجد: لا تدفع",
+ fc_tag:"وُجدت · 24 نوفمبر",fc_t:"شقة 3+kk، ‏71 م²، براغ-كارلين",fc_mo:"/ شهريًا",fc_w:"من المالك · بدون عمولة وسيط",fc_who:"يوري، المؤسس",fc_whop:"أقرأ كل طلب وأتحقق من كل نتيجة بنفسي.",
+ lose_h:"ما تخسره عندما تبحث وحدك",lose1h:"إيجار شهر كامل للوسيط",lose1p:"هذا ما يأخذه الوسطاء في كثير من الدول. لدينا لا عمولة، فقط سعر ثابت تعرفه مسبقًا.",lose2h:"أمسيات مع 40 تبويبًا",lose2p:"مواقع بلغة لا تقرأها. نبحث باللغة المحلية ونرسل لك إجابة واحدة واضحة.",lose3h:"أموال للمحتالين",lose3p:"الإعلانات المزيفة تطلب عربونًا قبل المعاينة. نتحقق من كل إعلان قبل أن تراه.",
+ fin_h:"أخبرنا بما نبحث عنه",fin_p:"البحث مدفوع، لكن أول نتيجة مجانية. أعجبتك؟ القرار لك. لم نجد شيئًا؟ لا تدفع.",fin_tg:"أو راسلنا على تيليجرام",pop:"ننصح به",f_h:"أخبرنا بما نبحث عنه",
+ cta:"احصل على أول نتيجة مجانًا ←",mcta:"أول نتيجة مجانًا — ابدأ ←",pr_cmp:"<b>للمقارنة.</b> خدمة انتقال في إسبانيا تطلب نحو <b>1,450 €</b> لبحث كامل عن شقة. الهدف نفسه معنا: مشروع كامل <b>من 300 $، أي أقل بخمس مرات</b>. <a href=\"/tips/rental-search-help-cost.html\">قارن كل الخيارات ←</a>",s2h:"أول نتيجة — مجانًا",s2pf:"نبحث ونرسل لك خيارًا واحدًا كاملًا: ما هو، السعر، المكان، الرابط. بدون بطاقة.",s3h:"مناسب؟ احصل على كل الخيارات",s3p:"ادفع سعرًا ثابتًا 19 $ أو 39 $ أو 89 $ واحصل على كل الخيارات التي وجدناها، مفحوصة يدويًا، مع نصيحتنا. لم نجد شيئًا؟ لا تدفع شيئًا.",f_btn:"احصل على أول نتيجة",fd_cta:"نجد ما تبحث عنه؟ ابدأ ←",pr_sub:"صف مهمتك وسنخبرك بالمستوى والسعر. تدفع فقط بعد رؤية أول نتيجة. تريد أعمق؟ انتقل لمستوى أعلى وادفع الفرق فقط.",f_sub:"املأ النموذج. نؤكد بالبريد خلال ساعة، ثم نرسل أول نتيجة. تدفع فقط إذا أردت الباقي.",f_note:"لا حاجة لبطاقة الآن. تدفع فقط بعد أول نتيجة. لم نجد = 0 $.",fd_h:"وجدناه هذا الأسبوع",fd_sub:"إعلانات حقيقية وجدناها في دول ولغات أخرى. هذه عمليات بحث خاصة بنا لمقاطع الفيديو، وليست طلبات عملاء. ربما بيع بعضها."},
+zh:{fc_ini:"Y",fc_pr:"34,400 Kč",safe:"✓ 搜索是付费的，但第一个结果您可以在付款前免费查看",h1:"在国外租房，<em>不找中介。</em>",hsub:"我们用当地语言搜索。更便宜的供应商、稀有零件、说您语言的医生，也能找到。",under:"无需银行卡，无需注册。一小时内回复。",i1:"30+ 种语言",i2:"人工核实",i3:"找不到：无需付款",
+ fc_tag:"已找到 · 11月24日",fc_t:"3+kk 公寓，71 平方米，布拉格-卡林",fc_mo:"/ 月",fc_w:"房东直租 · 无中介费",fc_who:"Yuri，创始人",fc_whop:"每个请求我都亲自阅读，每个结果我都亲自核实。",
+ lose_h:"自己找房的代价",lose1h:"给中介一个月房租",lose1p:"这是很多国家中介的收费。我们没有中介费，只有开始前就知道的固定价格。",lose2h:"开着 40 个标签页的夜晚",lose2p:"网站用的是您看不懂的语言。我们用当地语言搜索，给您一个清楚的答案。",lose3h:"钱落入骗子手中",lose3p:"假房源在看房前就要押金。每个房源我们都先核实再给您看。",
+ fin_h:"告诉我们要找什么",fin_p:"搜索是付费的，但第一个结果免费。喜欢吗？由您决定。没找到？不用付钱。",fin_tg:"或在 Telegram 上联系我们",pop:"我们推荐",f_h:"告诉我们要找什么",
+ cta:"免费获取第一个结果 →",mcta:"第一个结果免费 — 开始 →",pr_cmp:"<b>对比一下。</b>西班牙的搬迁服务完整找房约收 <b>1,450 €</b>。同样的目标，我们的完整项目 <b>300 美元起，花费少五倍</b>。<a href=\"/tips/rental-search-help-cost.html\">比较所有方式 →</a>",s2h:"第一个结果 — 免费",s2pf:"我们搜索并完整发送一个找到的选项：是什么、价格、地点、链接。无需银行卡。",s3h:"合适吗？获取全部选项",s3p:"支付固定的 19、39 或 89 美元，获得我们找到的全部选项，人工核实并附上我们的推荐。没找到？分文不收。",f_btn:"获取我的第一个结果",fd_cta:"帮您也找一个？开始 →",pr_sub:"描述您的需求，我们告诉您级别和价格。看到第一个结果后才付款。想更深入？升级只需补差价。",f_sub:"填写表格。一小时内邮件确认，然后发送第一个结果。只有想要其余结果时才付款。",f_note:"现在无需银行卡。看到第一个结果后才付款。没找到 = 0 美元。",fd_h:"本周找到",fd_sub:"我们在其他国家、用其他语言找到的真实房源和商品。这是我们为视频做的搜索，不是客户订单。有些可能已售出。"},
+ja:{fc_ini:"Y",fc_pr:"34,400 Kč",safe:"✓ 検索は有料ですが、最初の発見は支払い前に無料でご覧いただけます",h1:"海外の部屋探しを<em>仲介なしで。</em>",hsub:"その国の言葉で探します。もっと安い仕入れ先、希少な部品、あなたの言葉を話す医師も見つけます。",under:"カード不要・登録不要。1時間以内に返信します。",i1:"30以上の言語",i2:"人が確認",i3:"見つからなければ全額返金",
+ fc_tag:"発見 · 11月24日",fc_t:"3+kk アパート、71㎡、プラハ・カルリーン",fc_mo:"/ 月",fc_w:"オーナー直接 · 仲介手数料なし",fc_who:"ユーリ、創業者",fc_whop:"すべての依頼を読み、すべての発見を自分で確認します。",
+ lose_h:"自分で探すと失うもの",lose1h:"仲介に家賃1か月分",lose1p:"多くの国で仲介業者が取る額です。私たちは手数料なし、開始前にわかる固定料金だけです。",lose2h:"タブ40個を開いた夜",lose2p:"読めない言語のサイト。私たちは現地の言葉で探し、わかりやすい答えをひとつお送りします。",lose3h:"詐欺師に渡るお金",lose3p:"偽物件は内見前に手付金を求めます。すべての物件を確認してからお見せします。",
+ fin_h:"探してほしいものを教えてください",fin_p:"検索は有料ですが、最初の発見は無料です。気に入ったら、あなたが決めてください。見つからなければ支払いは不要です。",fin_tg:"または Telegram でご連絡ください",pop:"おすすめ",f_h:"探してほしいものを教えてください",
+ cta:"最初の発見を無料で受け取る →",mcta:"最初の発見は無料 — 始める →",pr_cmp:"<b>比較すると。</b>スペインの移住サポートは部屋探し一式で約 <b>1,450 €</b>。同じ目的で、私たちのプロジェクトは <b>300ドルから、5分の1の費用</b>です。<a href=\"/tips/rental-search-help-cost.html\">すべての方法を比較 →</a>",s2h:"最初の発見 — 無料",s2pf:"探して、見つけた候補をひとつ丸ごとお送りします：何か、価格、場所、リンク。カード不要。",s3h:"気に入ったら、すべての候補を",s3p:"19・39・89ドルの固定料金で、手作業で確認した全候補をおすすめ付きでお届けします。見つからなければ一切お支払い不要です。",f_btn:"最初の発見を受け取る",fd_cta:"あなたの探し物も見つけます — 始める →",pr_sub:"ご依頼内容を書いていただければ、レベルと価格をお伝えします。最初の発見を見てからお支払い。さらに深く探すなら、差額だけで上のレベルへ。",f_sub:"フォームにご記入ください。1時間以内にメールで確認し、最初の発見をお送りします。残りが欲しい場合のみお支払いください。",f_note:"今はカード不要。最初の発見の後にお支払い。見つからなければ0ドル。",fd_h:"今週見つけたもの",fd_sub:"他の国・他の言語で見つけた本物の掲載です。動画のための私たち自身の検索で、お客様の注文ではありません。売り切れの場合もあります。"}
+};
+for(const l in NEWTXT2){NEWTXT[l]=Object.assign(NEWTXT2[l],NEWTXT[l]||{});}
+for(const l in (window.NEWTXT3||{})){NEWTXT[l]=Object.assign(NEWTXT[l]||{},window.NEWTXT3[l]);}
+function t(k){return (NEWTXT[lang]&&NEWTXT[lang][k])??I18N[lang][k]??NEWTXT.en[k]??I18N.en[k]??"";}
+function has(k){return !!((NEWTXT[lang]&&NEWTXT[lang][k])||I18N[lang][k]);}
+/* Примерная цена в местной валюте по часовому поясу посетителя. Оплата всё равно в USD (или ₪ в Израиле). Курсы примерные, обновлять раз в месяц. */
+const LOCAL={rates:{EUR:.86,GBP:.76,CZK:21,PLN:3.65,UAH:41.5,AED:3.67,CAD:1.39,AUD:1.53,NZD:1.7,BRL:5.4,MXN:18.6,CHF:.8,TRY:41,INR:88,SGD:1.3,JPY:150,SEK:9.5,NOK:10.1,DKK:6.4,HUF:340,RON:4.35,GEL:2.7,BGN:1.68,THB:33,ZAR:17.5,ARS:1400,CLP:950,COP:3900},
+ tz:{"Europe/London":"GBP","Europe/Dublin":"EUR","Europe/Prague":"CZK","Europe/Warsaw":"PLN","Europe/Kyiv":"UAH","Europe/Kiev":"UAH","Asia/Dubai":"AED","Europe/Zurich":"CHF","Europe/Istanbul":"TRY","Asia/Kolkata":"INR","Asia/Calcutta":"INR","Asia/Singapore":"SGD","Asia/Tokyo":"JPY","Europe/Stockholm":"SEK","Europe/Oslo":"NOK","Europe/Copenhagen":"DKK","Europe/Budapest":"HUF","Europe/Bucharest":"RON","Asia/Tbilisi":"GEL","Europe/Sofia":"BGN","Asia/Bangkok":"THB","Africa/Johannesburg":"ZAR","America/Sao_Paulo":"BRL","America/Mexico_City":"MXN","America/Toronto":"CAD","America/Vancouver":"CAD","America/Montreal":"CAD","America/Edmonton":"CAD","America/Winnipeg":"CAD","America/Halifax":"CAD","America/Buenos_Aires":"ARS","America/Argentina/Buenos_Aires":"ARS","America/Santiago":"CLP","America/Bogota":"COP","Pacific/Auckland":"NZD"},
+ euro:["Berlin","Paris","Madrid","Rome","Lisbon","Amsterdam","Brussels","Vienna","Athens","Helsinki","Tallinn","Riga","Vilnius","Bratislava","Ljubljana","Zagreb","Luxembourg","Malta","Monaco","Nicosia","Asia/Nicosia","Asia/Famagusta","Atlantic/Madeira","Atlantic/Canary"],
+ word:{en:"approx.",ru:"примерно",he:"בערך",es:"aprox.",de:"ca.",fr:"env.",it:"circa",pt:"aprox.",uk:"приблизно",tr:"yaklaşık",ar:"تقريبًا",zh:"约",ja:"約"},
+ il:{en:"in Israel",ru:"в Израиле",es:"en Israel",de:"in Israel",fr:"en Israël",it:"in Israele",pt:"em Israel",uk:"в Ізраїлі",tr:"İsrail'de",ar:"في إسرائيل",zh:"以色列",ja:"イスラエル"},
+ cur:null};
+(()=>{try{const z=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+ if(z==="Asia/Jerusalem"||z==="Asia/Tel_Aviv"){LOCAL.cur="ILS";return;}
+ if(z.startsWith("Australia/")){LOCAL.cur="AUD";return;}
+ if(LOCAL.tz[z]){LOCAL.cur=LOCAL.tz[z];return;}
+ if(LOCAL.euro.some(c=>z===c||z==="Europe/"+c)) LOCAL.cur="EUR";
+}catch(e){}})();
+function localPrice(x){
+ const c=LOCAL.cur; if(!c||lang==="he") return "";
+ const loc=I18N[lang]&&I18N[lang].dir==="rtl"?"en":lang;
+ const f=(v,cc)=>new Intl.NumberFormat(loc,{style:"currency",currency:cc,currencyDisplay:"narrowSymbol",maximumFractionDigits:0}).format(v);
+ if(c==="ILS") return (LOCAL.il[lang]||LOCAL.il.en)+" "+f(CONFIG.pricesILS[x],"ILS");
+ const r=LOCAL.rates[c]; if(!r) return "";
+ return (LOCAL.word[lang]||LOCAL.word.en)+" "+f(CONFIG.prices[x]*r,c);
+}
+function money(x){return lang==="he"?"₪"+CONFIG.pricesILS[x]:"$"+CONFIG.prices[x];}
+const FINDS=[
+ {n:{en:"Vespa Primavera 2023, 11,087 km",ru:"Vespa Primavera 2023, пробег 11 087 км",he:"וספה Primavera 2023, ‏11,087 ק״מ",es:"Vespa Primavera 2023, 11.087 km",de:"Vespa Primavera 2023, 11.087 km"},p:"€3,600",was:"€5,390",w:{en:"Lisbon, Portugal · private seller",ru:"Лиссабон, Португалия · частник",he:"ליסבון, פורטוגל · מוכר פרטי",es:"Lisboa, Portugal · particular",de:"Lissabon, Portugal · privat"},s:"standvirtual.com",d:24,l:"PT · ES · IT · EN"},
+ {n:{en:"Brompton C Line Urban folding bike",ru:"Складной велосипед Brompton C Line Urban",he:"אופניים מתקפלים Brompton C Line Urban",es:"Bicicleta plegable Brompton C Line Urban",de:"Faltrad Brompton C Line Urban"},p:"€800",was:"€2,000+",w:{en:"Belém, Lisbon, Portugal",ru:"Белен, Лиссабон, Португалия",he:"בלם, ליסבון, פורטוגל",es:"Belém, Lisboa, Portugal",de:"Belém, Lissabon, Portugal"},s:"olx.pt",d:17,l:"PT · EN · ES · FR"},
+ {n:{en:"Thermomix TM6",ru:"Thermomix TM6",he:"Thermomix TM6",es:"Thermomix TM6",de:"Thermomix TM6"},p:"1,300 zł",eur:"€300",was:"4,600 zł",w:{en:"Bydgoszcz, Poland",ru:"Быдгощ, Польша",he:"בידגושץ׳, פולין",es:"Bydgoszcz, Polonia",de:"Bydgoszcz, Polen"},s:"olx.pl",d:19,l:"PL · DE · RU · UK"},
+ {n:{en:"Jura E6 coffee machine",ru:"Кофемашина Jura E6",he:"מכונת קפה Jura E6",es:"Cafetera Jura E6",de:"Kaffeevollautomat Jura E6"},p:"800 zł",eur:"€190",was:"2,600 zł",w:{en:"Tychy, Poland",ru:"Тыхы, Польша",he:"טיכי, פולין",es:"Tychy, Polonia",de:"Tychy, Polen"},s:"olx.pl",d:12,l:"PL · DE · CZ · EN"},
+ {n:{en:"Caravan “Lord”",ru:"Дом на колёсах (прицеп Lord)",he:"קרוואן נגרר Lord",es:"Caravana Lord",de:"Wohnwagen Lord"},p:"10,683 lei",eur:"€2,100",w:{en:"Izvoarele, Romania",ru:"Изворэле, Румыния",he:"איזבוארלה, רומניה",es:"Izvoarele, Rumanía",de:"Izvoarele, Rumänien"},s:"olx.ro",d:24,l:"RO · DE · PL · EN"},
+ {n:{en:"Mercedes W124 front indicator, new",ru:"Поворотник Mercedes W124, новый",he:"פנס איתות קדמי למרצדס W124, חדש",es:"Intermitente delantero Mercedes W124, nuevo",de:"Blinker vorne Mercedes W124, neu"},p:"38 zł",eur:"€9",w:{en:"Żory, Poland",ru:"Жоры, Польша",he:"ז׳ורי, פולין",es:"Żory, Polonia",de:"Żory, Polen"},s:"otomoto.pl",d:17,l:"PL · DE · NL · EN"}];
+function renderFinds(){const pick=o=>o[lang]||o.en;let fmt;try{fmt=new Intl.DateTimeFormat(lang,{day:"numeric",month:"short"});}catch(e){fmt=new Intl.DateTimeFormat("en",{day:"numeric",month:"short"});}
+ (document.getElementById("foundlist")||{}).innerHTML=FINDS.map(f=>`<div class="find"><div class="fn">${pick(f.n)}</div><div class="fp" dir="ltr"><b>${f.p}</b>${f.eur?`<span class="eur">≈ ${f.eur}</span>`:""}${f.was?`<span class="was">${t("fd_new")} <s>${f.was}</s></span>`:""}</div><div class="fw">📍 ${pick(f.w)}</div><div class="fm">${f.s} · ${fmt.format(new Date(2026,10,f.d))}<br>${t("fd_in")}: <span dir="ltr">${f.l}</span></div></div>`).join("");}
+function render(){
+  const d=I18N[lang];
+  document.documentElement.lang=lang; document.documentElement.dir=d.dir;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n,fb=el.dataset.fb;if(fb){const own=has(k)||has(fb);el.style.display=own?"":"none";}el.innerHTML=(!has(k)&&fb&&has(fb))?t(fb):t(k);});
+  document.querySelectorAll("#lose").forEach(el=>{el.style.display=has("lose_h")?"":"none";});document.querySelectorAll("[data-own]").forEach(el=>{if(el.closest("#lose"))return;el.style.display=has(el.dataset.i18n)?"":"none";});
+  renderFinds();
+  (document.getElementById("exlist")||{}).innerHTML=(d.ex||I18N.en.ex).map(x=>`<span>${x}</span>`).join("");
+  const langEl=document.getElementById("lang");
+  langEl.innerHTML='<select class="on" aria-label="Language">'+LANG_ORDER.map(k=>`<option value="${k}"${k===lang?' selected':''}>${(I18N[k]&&I18N[k].name)||LANG_NAMES[k]}</option>`).join("")+'</select>';
+  
+  ["simple","standard","deep"].forEach(x=>{document.querySelectorAll(`.price[data-tier="${x}"] .amt,.tier[data-tier="${x}"] b`).forEach(el=>{el.textContent=money(x);});const lp=localPrice(x);document.querySelectorAll(`.price[data-tier="${x}"] .amt,.tier[data-tier="${x}"] b`).forEach(el=>{let l=el.nextElementSibling;if(!(l&&l.classList.contains("loc")))l=null;if(!lp){if(l)l.remove();return;}if(!l){l=document.createElement("span");l.className="loc";el.after(l);}l.textContent=lp;});});
+  document.getElementById("year").textContent=new Date().getFullYear();
+  document.getElementById("sellerlink").href="legal.html#"+(lang==="he"?"contact":lang==="ru"?"contact-ru":"contact-en");
+}
+function setLang(l){ if(!LANG_NAMES[l]) return; if(!I18N[l]){ try{localStorage.setItem("fof_lang",l);}catch(e){} location.search=location.search?location.search+"&lang="+l:"?lang="+l; return; } hideSwitch(); lang=l; try{localStorage.setItem("fof_lang",lang);}catch(e){} render(); }
+document.getElementById("lang").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return; setLang(b.dataset.l);
+});
+document.getElementById("lang").addEventListener("change",e=>{
+  if(e.target.tagName==="SELECT"&&e.target.value) setLang(e.target.value);
+});
+function selTier(x){
+  tier=x;
+  document.querySelectorAll(".tier,.price").forEach(el=>el.classList.toggle("sel",el.dataset.tier===x));
+}
+document.addEventListener("click",e=>{
+  const el=e.target.closest(".tier,.price"); if(!el) return; selTier(el.dataset.tier);
+  if(el.classList.contains("price")) document.getElementById("request").scrollIntoView({behavior:"smooth"});
+});
+
+/* ===== Отправка заявок через Web3Forms (api.web3forms.com) =====
+   FormData без JSON — браузер не делает предварительный запрос OPTIONS. Не вышло за 15 с — показываем запасной вариант (письмо/копирование). */
+/* Счётчик событий GoatCounter: заявка, отзыв, оплата. Ждём загрузки count.js до 10 с. */
+function gcEvent(name,tries){tries=tries||0;try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:name,title:name,event:true});return;}}catch(e){return;}if(tries<20)setTimeout(()=>gcEvent(name,tries+1),500);}
+
+/* Two independent channels: Web3Forms (limits bursts silently) and FormSubmit (backup). Sent = at least one accepted. */
+async function sendWeb3(payload){
+  if(!CONFIG.web3formsKey) return false;
+  try{
+    const fd=new FormData();
+    fd.append("access_key",CONFIG.web3formsKey);
+    fd.append("subject",payload._subject||"[FindOrFree] new message");
+    fd.append("from_name","FindOrFree website");
+    Object.entries(payload).forEach(([k,v])=>{if(k!=="_subject") fd.append(k,v==null?"":String(v));});
+    const ctrl=new AbortController(); const tm=setTimeout(()=>ctrl.abort(),15000);
+    const r=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Accept":"application/json"},body:fd,signal:ctrl.signal});
+    clearTimeout(tm);
+    let j={}; try{j=await r.json();}catch(_){}
+    return r.ok && j.success!==false;
+  }catch(err){return false;}
+}
+async function sendFormSubmit(payload){
+  try{
+    const body={_captcha:"false",_template:"table",_subject:payload._subject||"[FindOrFree] new message"};
+    Object.entries(payload).forEach(([k,v])=>{if(k!=="_subject") body[k]=v==null?"":String(v);});
+    const ctrl=new AbortController(); const tm=setTimeout(()=>ctrl.abort(),15000);
+    const r=await fetch("https://formsubmit.co/ajax/eefc74a729e16c47c95d939a6747411e",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(body),signal:ctrl.signal});
+    clearTimeout(tm);
+    let j={}; try{j=await r.json();}catch(_){}
+    return r.ok && String(j.success)!=="false";
+  }catch(err){return false;}
+}
+async function sendForm(payload){
+  const res=await Promise.all([sendWeb3(payload),sendFormSubmit(payload)]);
+  return res[0]||res[1];
+}
+
+document.getElementById("form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const req=document.getElementById("req"), email=document.getElementById("email");
+  if(!req.value.trim()){req.focus();req.style.outline="2px solid #ff7a59";return;}
+  if(!email.value.trim()||!/\S+@\S+\.\S+/.test(email.value)){email.focus();email.style.outline="2px solid #ff7a59";return;}
+  const ag=document.getElementById("agree"); if(ag&&!ag.checked){ag.focus();ag.closest("label").style.outline="2px solid #ff7a59";ag.closest("label").style.borderRadius="8px";return;}
+  const btn=document.querySelector(".btn"); btn.disabled=true;
+  const price=tier==="project"?t("t4amt"):money(tier);
+  const payload={
+    _subject:`[FindOrFree] ${tier.toUpperCase()} ${price} — new request`,
+    tier, price, request:req.value.trim(), email:email.value.trim(),
+    name:document.getElementById("name").value.trim(),
+    deadline:document.getElementById("deadline").value, language:lang, page:location.href,
+    agreed_terms:"YES — Terms + Refund policy accepted; asked to start right after payment; "+new Date().toISOString()
+  };
+  const text=`FINDORFREE REQUEST\nAgreed to Terms + Refund policy: yes\nLevel: ${tier} (${price})\nDeadline: ${payload.deadline}\nLanguage: ${lang}\nName: ${payload.name||"-"}\nEmail: ${payload.email}\n\n${payload.request}`;
+  const sent=await sendForm(payload);
+  gcEvent((sent?"request-sent-":"request-fallback-")+tier+"-"+lang);
+  document.getElementById("formbody").style.display="none";
+  const done=document.getElementById("done"); done.style.display="block";
+  const alt=document.getElementById("alt"); alt.innerHTML="";
+  if(sent){
+    document.getElementById("d_text").textContent=(tier==="project"?t("d_text_project"):t("d_text")).replace("{email}",payload.email).replace("{price}",price);
+    document.getElementById("summary").style.display="none";
+  }else{
+    document.getElementById("d_text").textContent=t("d_fallback");
+    if(CONFIG.whatsapp){const a=document.createElement("a");a.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text);a.target="_blank";a.rel="noopener";a.textContent=t("d_wa");alt.appendChild(a);}
+    const m=document.createElement("a");m.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent(payload._subject)+"&body="+encodeURIComponent(text);m.textContent=t("d_mail")+" · "+CONFIG.email;alt.appendChild(m);
+    const c=document.createElement("button");c.type="button";c.textContent=t("d_copy");
+    c.onclick=async()=>{try{await navigator.clipboard.writeText(text);c.textContent=t("d_copied");}catch(e){}};alt.appendChild(c);
+    document.getElementById("summary").textContent=text;
+  }
+  done.scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+
+/* ===== Рейтинг ===== */
+let stars=0;
+(document.getElementById("stars")||document.createElement("i")).addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;stars=+b.dataset.s;
+  document.querySelectorAll("#stars button").forEach(x=>x.classList.toggle("on",+x.dataset.s<=stars));});
+(document.getElementById("rvform")||document.createElement("i")).addEventListener("submit",async e=>{
+  e.preventDefault(); if(!stars){document.getElementById("stars").style.outline="2px solid #ff7a59";return;}
+  const txt=document.getElementById("rvtext").value.trim(), nm=document.getElementById("rvname").value.trim();
+  const payload={_subject:`[FindOrFree] Review ${stars}/5`,stars,review:txt,name:nm,language:lang,page:location.href};
+  const text=`FINDORFREE REVIEW\nRating: ${stars}/5\nName: ${nm||"-"}\n\n${txt}`;
+  const sent=await sendForm(payload);
+  gcEvent("review-"+stars+"-stars");
+  document.getElementById("rvbody").style.display="none";const d=document.getElementById("rvdone");d.style.display="block";
+  const alt=document.getElementById("rvalt");alt.innerHTML="";
+  if(sent){document.getElementById("rv_dtext").textContent=t("rv_sent");}
+  else{document.getElementById("rv_dtext").textContent=t("rv_fallback");
+    if(CONFIG.whatsapp){const a=document.createElement("a");a.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(text);a.target="_blank";a.rel="noopener";a.textContent=t("d_wa");alt.appendChild(a);}
+    const m=document.createElement("a");m.href="mailto:"+CONFIG.email+"?subject="+encodeURIComponent(payload._subject)+"&body="+encodeURIComponent(text);m.textContent=t("d_mail")+" · "+CONFIG.email;alt.appendChild(m);
+    const c=document.createElement("button");c.type="button";c.textContent=t("d_copy");c.onclick=async()=>{try{await navigator.clipboard.writeText(text);c.textContent=t("d_copied");}catch(e){}};alt.appendChild(c);}
+  d.scrollIntoView({behavior:"smooth",block:"center"});
+});
+
+lang=detect(); render(); selTier("standard");
+(function(){const s=document.createElement("script"); s.src="i18n-extra.js"; s.async=true;
+  s.onload=()=>{Object.assign(I18N,window.I18N_EXTRA||{}); extraReady=true; lang=detect(); render(); offerSwitch();};
+  s.onerror=()=>{extraReady=true; render(); offerSwitch();};
+  document.head.appendChild(s);})();
+
+</script>
+<script id="paid-js">
+/* Возврат со страницы оплаты PayPlus: ?paid=1 — успех, ?paid=0 — не прошло */
+(()=>{const q=new URLSearchParams(location.search).get("paid");if(q!=="1"&&q!=="0")return;try{if(localStorage.fofWait){location.replace("/shop/?paid="+q);return}}catch(e){}
+const T={en:["✅ Payment received. Thank you! We have started on your request and will reply by email.","Payment didn't go through. No money was taken. Try again with the link from our email, or write to support@findorfree.com."],
+ru:["✅ Оплата получена, спасибо! Мы уже начали ваш поиск и ответим на почту.","Оплата не прошла, деньги не списаны. Попробуйте ещё раз по ссылке из письма или напишите на support@findorfree.com."],
+he:["✅ התשלום התקבל, תודה! התחלנו לעבוד על הבקשה ונענה במייל.","התשלום לא עבר, לא חויבתם. נסו שוב מהקישור במייל או כתבו ל-support@findorfree.com."]};
+const L=(typeof lang!=="undefined"&&T[lang])?lang:((navigator.language||"en").slice(0,2) in T?(navigator.language||"en").slice(0,2):"en");
+const d=document.createElement("div");d.setAttribute("role","status");d.dir=L==="he"?"rtl":"ltr";
+d.style.cssText="position:fixed;left:12px;right:12px;top:12px;z-index:9999;padding:"+(L==="he"?"14px 16px 14px 44px":"14px 44px 14px 16px")+";border-radius:14px;font:600 15px/1.5 system-ui,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.4);"+(q==="1"?"background:#1f7a4a;color:#fff":"background:#7a2e1f;color:#fff");
+d.textContent=T[L][q==="1"?0:1];if(typeof gcEvent==="function")gcEvent(q==="1"?"payment-success":"payment-failed");const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","close");
+x.style.cssText="position:absolute;top:8px;"+(L==="he"?"left":"right")+":10px;background:none;border:0;color:#fff;font-size:22px;cursor:pointer";x.onclick=()=>d.remove();d.append(x);document.body.append(d);
+try{history.replaceState(null,"",location.pathname+location.hash);}catch(e){}})();
+</script>
+<script data-goatcounter="https://findorfree.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/tg-button.js" defer></script>
+<style id="short-css">
+/* compact */
+.trust{margin:48px 0 0!important;padding:22px 0!important}
+.trust .tq{display:none}
+.trust .tgrid{margin:0!important;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center}
+.trust .tgrid span{display:none}
+.trust .tgrid>div{border:0!important;padding:0!important}
+.gal{margin-top:40px!important}
+.gal>*{max-height:300px;overflow:hidden}
+.fin{padding:40px 0 0!important}
+.fin .sub,.fin .fine,.fin small{display:none}
+.fin .h2{font-size:clamp(28px,3vw,38px)!important}
+.ft-col:nth-of-type(n+2){display:none}
+.ft .ft-in{padding-bottom:0}.ft .ft-brand p,.ft-langs{display:none}
+.ft{padding-top:28px!important}
+.hd{position:absolute!important}
+.ft-col{display:none!important}
+.fin form>p,.fin .note,.fin .priv{display:none}
+.fin{padding-bottom:0!important}
+
+.hprice{margin:16px auto 0;max-width:34em;font-size:clamp(16px,1.3vw,19px);font-weight:500;color:var(--ink);text-align:center}
+.hex{margin:10px 0 0;text-align:center}.hex a{color:var(--acc);font-weight:600;font-size:15px;text-decoration:none;border-bottom:1.5px solid currentColor}
+.fin .tiers,.fin label.opt,.fin details.more{display:none!important}
+.trust{padding-top:clamp(20px,4vh,48px)}
+</style>
+
+<style id="ask-css">
+.hA-cta{display:none!important}
+.askrow{max-width:760px;margin:30px auto 0;display:flex;gap:10px;padding:8px;background:#fff;border-radius:999px;box-shadow:0 12px 40px rgba(16,110,80,.18);border:2px solid #0f6b4d}
+.askrow input{flex:1;border:0;outline:0;font:500 19px Inter,system-ui,sans-serif;padding:14px 22px;background:transparent;min-width:0}
+.askrow button{border:0;border-radius:999px;background:#0f6b4d;color:#fff;font:700 17px Inter,system-ui,sans-serif;padding:0 30px;cursor:pointer;white-space:nowrap}
+.askhint{text-align:center;margin-top:12px;font:600 15px Inter,system-ui,sans-serif;color:#0f6b4d;min-height:22px}
+.gcard{cursor:pointer;transition:transform .25s,box-shadow .25s}.gcard:hover{transform:translateY(-6px)}
+.gcard.on{outline:4px solid #0f6b4d;outline-offset:3px}
+</style>
+<script id="ask-js">(function(){
+var T={Apartment:["City, budget, rooms, when to move in…","Apartment: first find free, other options $19"],Repairman:["What broke and where?","Repairman: first find free, other options $19"],Doctor:["Which doctor, which city, which language?","Doctor: first find free, other options $19"],"Rare part":["What exactly are you looking for?","Rare part: first find free, other options $19"],Software:["What do you need the program to do?","Software: first find free, other options $19"]};
+var gal=document.querySelector(".gal"),h=document.getElementById("hprice");if(!gal)return;
+var row=document.createElement("div");row.innerHTML='<form class="askrow" id="askf"><input id="askin" placeholder="Write what you need — in your own words" autocomplete="off"><button type="submit">Find it free →</button></form><div class="askhint" id="askhint">…or tap one of the five below</div>';
+gal.parentNode.insertBefore(row,gal);
+var inp=row.querySelector("#askin"),hint=row.querySelector("#askhint");
+document.querySelectorAll(".gcard").forEach(function(c){c.addEventListener("click",function(){var k=c.querySelector("figcaption").textContent.trim(),d=T[k];if(!d)return;document.querySelectorAll(".gcard").forEach(function(x){x.classList.remove("on")});c.classList.add("on");inp.placeholder=d[0];hint.textContent=d[1];window.scrollTo({top:row.getBoundingClientRect().top+scrollY-120,behavior:"smooth"});setTimeout(function(){inp.focus()},500)})});
+row.querySelector("#askf").addEventListener("submit",function(e){e.preventDefault();var r=document.getElementById("req"),m=document.getElementById("email");if(r)r.value=inp.value;var f=document.getElementById("request");f.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){(inp.value?m:r).focus()},600)});
+})();</script>
+<script id="short-js">
+(function(){function fill(){var p=document.getElementById("hprice"),e=document.getElementById("hex");if(p&&typeof t==="function"&&typeof money==="function"){p.textContent=t("n_price").replace("{p}",money("simple"));}if(e&&typeof t==="function"){e.textContent=t("n_ex");}}
+var _r=window.render;if(typeof _r==="function"){window.render=function(){_r.apply(this,arguments);fill();};}fill();})();
+</script>
+</body>
+</html>
