@@ -191,6 +191,12 @@ body.onhome .sub{font-size:clamp(17px,1.5vw,21px);max-width:30em}
 .askbox .e{border-color:#c4382b!important}
 .okbox{text-align:center;padding:30px 10px}
 .okbox .tick{width:68px;height:68px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 12px;color:var(--acc)}
+.pricerow{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pricerow span{background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px;color:var(--ink2);line-height:1.25}
+.pricerow b{display:block;color:var(--ink);font-size:15px}
+.vis .main{max-height:clamp(300px,52vh,470px)}
+.vis .main img{height:auto!important;object-fit:initial!important}
+.vis .lk{right:12px!important;top:14px!important}
 </style></head><body>
 <div class="wrap">
  <div class="brand"><a href="#" id="logo">FindOrFree</a><span class="nf">NO FIND · NO PAY</span></div>
@@ -247,13 +253,14 @@ app.innerHTML=`<div class="screen">
 <div class="hero2"><div>
 <span class="flag">Квартиры в Праге у нас готовы сразу</span>
 <h1>Что вам <em>найти</em>?</h1>
-<p class="sub">Скажите, что нужно. Первую находку покажем бесплатно. Не нашли ничего: ничего не платите.</p>
+<p class="sub">Скажите, что нужно. Мы найдём и покажем настоящий вариант, а не ссылку на поиск.</p>
 ${intake()}
+<div class="pricerow"><span><b>Первая находка</b> бесплатно</span><span><b>Остальные варианты</b> ${PR()}</span><span><b>Не нашли</b> не платите</span></div>
 </div>
 <div class="vis" onclick="topicGo('apt')"><div class="main"><img src="${f.snap}" alt="Пример находки"></div><div class="bd">Пример: что мы нашли для клиента ${CHECKED}</div><div class="lk">Так выглядит находка</div></div></div>
 <div class="proof">
 <div><h3>Как это работает</h3><ol><li><b>1</b>Пишете, что нужно найти</li><li><b>2</b>Видите настоящую находку, бесплатно</li><li><b>3</b>Платите ${PR()}, только если нужны остальные варианты и адреса</li></ol></div>
-<div><h3>Гарантия</h3><p>Первая находка бесплатна. Не нашли ничего: ничего не платите. Открыли остальные и ни один не подошёл: вернём деньги.</p></div>
+<div><h3>Гарантия</h3><p>Первая находка бесплатна и открыта полностью. Вы платите только за остальные варианты. Не нашли ничего — не платите. Открыли остальные и ни один не подошёл — вернём деньги.</p></div>
 <div><h3>Почему мы</h3><div class="fq"><div class="av">${slang==='he'?'י':slang==='en'?'Y':'Ю'}</div><div><q>${STORY[slang].q}</q><button onclick="openStory()">Моя история →</button></div></div></div>
 </div>
 <div class="payrow"><span>Оплата через PayPlus по защищённому соединению. Карту мы не видим.</span>${PM('sm')}</div>
