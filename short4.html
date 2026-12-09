@@ -579,6 +579,25 @@ document.getElementById("tpx").onclick=close;tp.addEventListener("click",functio
 document.getElementById("tpf").addEventListener("submit",function(e){e.preventDefault();if(cur.go){location.href=cur.go;return}
 var v=[].map.call(tp.querySelectorAll("input"),function(i,n){return cur.q[n][0]+" "+i.value}).join("; ");var r=document.getElementById("req");if(r)r.value=document.getElementById("tph").textContent+": "+v;close();document.getElementById("request").scrollIntoView({behavior:"smooth"});setTimeout(function(){var m=document.getElementById("email");m&&m.focus()},600)});
 })();</script>
+
+<div id="cs" class="fofov" hidden><div class="tpc"><button class="tpx" id="csx" aria-label="Close">×</button>
+<span class="tph">Example search</span><h2 id="cst"></h2>
+<img id="csi" alt="" style="width:100%;border-radius:14px;margin:6px 0 4px;display:block">
+<div class="csr"><b>1. A typical request (illustrative, not a real client's order)</b><p id="csq"></p></div>
+<div class="csr"><b>2. How we searched</b><p>A deep search across the main rental portals of the city, in the local language. We filter by your budget, size and area, drop duplicates and ads that no longer exist, then check the listing.</p></div>
+<div class="csr"><b>3. The real listing behind this card</b><p id="csf"></p></div>
+<div class="csr"><b>4. What it costs</b><p>Our price list, not a client's receipt: the first find is free. Other options from <b>$19</b>. If nothing is found, you pay nothing.</p></div>
+<p class="csn">Source portal, street and contacts stay hidden until you open the find, so the search stays worth paying for. This is an example search from public listings, not an order from a client.</p>
+<button class="tpb" id="csb">Search for mine →</button></div></div>
+<style>.csr{margin:14px 0}.csr b{display:block;font-size:15px;margin-bottom:4px}.csr p{margin:0;color:#445;font-size:15px;line-height:1.5}.csn{font-size:13px;color:#889;margin:16px 0}.exr figure{cursor:pointer}</style>
+<script id="cs-js">(function(){
+var C=[["3+1, 105 m², Prague","A 3-room apartment in Prague, about 100 m², up to 40,000 CZK a month.","Furnished 3+1, 105 m², 36,000 CZK a month plus utilities, deposit about 40,000 CZK. Balcony, parking."],
+["3+kk, 71 m², Prague","A 3-room apartment in Prague, around 70 m², up to 35,000 CZK a month.","3+kk, 71 m², 34,400 CZK a month plus utilities, terrace, partly furnished."],
+["3+kk, 83 m², Prague","A bright 3-room apartment in Prague, 80 m² or more, up to 35,000 CZK a month.","3+kk, 83 m², 33,000 CZK a month plus utilities, balcony, furnished."],
+["3+kk, Prague","A 3-room apartment in Prague, up to 36,000 CZK a month.","3+kk apartment in Prague, rent in your range, photos and floor details in the find."]];
+var cs=document.getElementById("cs");document.querySelectorAll(".exr figure").forEach(function(f,i){f.addEventListener("click",function(){var c=C[i];if(!c)return;document.getElementById("cst").textContent=c[0];document.getElementById("csq").textContent=c[1];document.getElementById("csf").textContent=c[2];document.getElementById("csi").src=f.querySelector("img").src;cs.hidden=false;document.body.style.overflow="hidden"})});
+function x(){cs.hidden=true;document.body.style.overflow=""}document.getElementById("csx").onclick=x;document.getElementById("csb").onclick=function(){x();document.getElementById("askin").focus()};cs.addEventListener("click",function(e){if(e.target===cs)x()});
+})();</script>
 <div class="swbar" id="swbar" role="dialog" aria-live="polite"><div><span id="sw_q"></span><small id="sw_t"></small></div>
 <script id="reveal-js">(function(){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{rootMargin:'0px 0px -8% 0px',threshold:.06});
