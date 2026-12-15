@@ -156,6 +156,7 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 .heroA{padding:118px 0 0}
 .hA-top{text-align:center;max-width:900px}
 .heroA .h1{margin:26px 0 0}
+.heroA .h1 em::before{content:"\A";white-space:pre}
 .heroA .lead{margin:22px auto 0;max-width:620px}
 .hA-cta{margin:36px 0 0;display:flex;flex-direction:column;align-items:center;gap:14px}
 .hA-shop{font-size:15px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--acc);padding:6px 4px}
@@ -413,6 +414,23 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 .swbar button{border-radius:999px;padding:8px 15px;font-size:14px;font-family:inherit;cursor:pointer;
   border:1px solid var(--line);background:transparent;color:var(--ink)}
 .swbar button.yes{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600}
+/* ===== aesthetic pass 15.12: one centered axis, one rhythm ===== */
+.rhead{max-width:860px;margin:0 auto;text-align:center}
+.rhead .rcnote{margin-inline:auto}
+.sec>.wrap>.h2,.sec>.wrap>h2,.faq>.wrap>.h2{max-width:none;text-align:center;margin-inline:auto}
+.sec>.wrap>.sub{text-align:center;margin-inline:auto;max-width:62ch}
+.sec .grid3,.sec .fgrid{margin-top:44px}
+.fcta{text-align:center;margin:36px 0 0}
+.faq>.wrap>details{max-width:860px;margin-inline:auto}
+.faq>.wrap>.h2{margin-bottom:34px}
+.sec .ex{justify-content:center;margin-top:34px}
+.card.about{margin-inline:auto;max-width:860px}
+.rv-empty,#rvform{max-width:640px;margin-inline:auto}
+.rv-empty{text-align:center}
+.final .nb{display:inline-flex}
+.tgl{text-align:center;margin-top:18px}
+.soc .wrap{justify-content:center}
+.ev-row{margin-top:8px}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "name": "FindOrFree", "url": "https://findorfree.com/", "logo": "https://findorfree.com/favicon.png", "email": "support@findorfree.com", "@id": "https://findorfree.com/#org", "founder": {"@type": "Person", "name": "Yuri"}}, {"@type": "WebSite", "@id": "https://findorfree.com/#site", "url": "https://findorfree.com/", "name": "FindOrFree", "publisher": {"@id": "https://findorfree.com/#org"}, "inLanguage": ["en", "ru", "he", "es", "de"]}, {"@type": "Service", "name": "FindOrFree search service", "serviceType": "Search and research on request", "provider": {"@id": "https://findorfree.com/#org"}, "areaServed": "Worldwide", "description": "We find products, suppliers, homes, trusted pros and information in any country and language. Not found — full refund.", "offers": [{"@type": "Offer", "name": "Level 1 · Quick find", "price": "19", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Level 2 · Search with checks", "price": "39", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Level 3 · Deep search", "price": "89", "priceCurrency": "USD"}]}]}</script>
 </head>
@@ -437,7 +455,7 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
     <div class="hA-cta rv" style="--d:300ms">
       <a class="nb acc" href="#request" data-goatcounter-click="to-form-hero" data-i18n="n_cta">What should we find?</a>
       <span class="hA-note" data-i18n="n_hnote">The first search is on us</span>
-      <a class="hA-shop" href="/shop/" data-goatcounter-click="to-shop-hero" data-i18n="n_shop">See a real find and buy it now →</a>
+      <a class="hA-shop" href="shop/" data-goatcounter-click="to-shop-hero" data-i18n="n_shop">See a real find and buy it now →</a>
       <a class="hA-shop" href="#s4" data-goatcounter-click="to-wholesale-hero" data-i18n="w_hero">Buying in bulk? Ask for a factory price →</a>
     </div>
   </div>
@@ -455,7 +473,7 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
     <span class="eyebrow" id="hv-eb">How it works</span>
     <h2 class="h2" id="hv-h">Write. We find. <em class="ser">Pay only if it fits.</em></h2>
     <div class="hv-box">
-      <video id="hv-v" muted playsinline loop preload="none" controls controlslist="nodownload"></video>
+      <video id="hv-v" muted playsinline loop preload="metadata" controls controlslist="nodownload"></video>
       <button type="button" class="hv-snd" id="hv-snd" data-goatcounter-click="video-sound">🔊 Sound</button>
     </div>
   </div>
@@ -465,8 +483,8 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
     <span class="eyebrow" id="ev-eb">In 12 seconds</span>
     <h2 class="h2" id="ev-h">Two searches. <em class="ser">Zero risk.</em></h2>
     <div class="ev-row">
-      <video id="ev-a" muted playsinline loop preload="none" poster="/video/ex_find_poster.jpg"></video>
-      <video id="ev-b" muted playsinline loop preload="none" poster="/video/ex_price_poster.jpg"></video>
+      <video id="ev-a" muted playsinline loop controls controlslist="nodownload noremoteplayback" preload="metadata" poster="video/ex_find_poster.jpg"></video>
+      <video id="ev-b" muted playsinline loop controls controlslist="nodownload noremoteplayback" preload="metadata" poster="video/ex_price_poster.jpg"></video>
     </div>
   </div>
 </section>
@@ -579,7 +597,7 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 <div class="wrap">
    <h2 class="h2" data-i18n="fd_h">Found this week</h2><p class="sub" data-i18n="fd_sub">Real listings we found in other countries and languages. These are our own searches for our videos, not client orders. Some may already be sold.</p>
   <div class="fgrid" id="foundlist"></div>
-  <p class="fcta"><a class="cta" href="#request" data-goatcounter-click="to-form-found" data-i18n="fd_cta">Want us to find yours? First find free →</a></p>
+  <p class="fcta"><a class="nb acc" href="#request" data-goatcounter-click="to-form-found" data-i18n="fd_cta">Want us to find yours? First find free →</a></p>
 </div>
 </section>
 <section class="fin" id="request">
@@ -649,7 +667,7 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 <div class="wrap">
    <h2 class="h2" data-i18n="fin_h" data-fb="f_h">Tell us what to find</h2>
   <p data-i18n="fin_p" data-fb="f_note">The search is paid, but the first find is free. Like it? Then you decide. Nothing found? You pay nothing.</p>
-  <a class="cta" href="#request" data-goatcounter-click="to-form-final" data-i18n="cta">Get your first find free →</a>
+  <a class="nb acc" href="#request" data-goatcounter-click="to-form-final" data-i18n="cta">Get your first find free →</a>
   <a class="tgl" href="https://t.me/findorfree_inbox_bot" target="_blank" rel="noopener" data-goatcounter-click="out-telegram-final" data-i18n="fin_tg" data-own="1">or message us on Telegram</a>
 </div>
 </section>
@@ -1193,7 +1211,7 @@ lang=detect(); render(); selTier("standard");
   document.head.appendChild(s);})();
 
 (function(){
-  var B="/video/";
+  var B="video/";
   var V={ru:"how_ru",he:"how_he",en:"how_en"};
   var T={ru:["Как это работает","Напишите. Мы находим. <em class=\"ser\">Платите, только если подошло.</em>","🔊 Звук"],
          he:["איך זה עובד","כתבו. אנחנו מוצאים. <em class=\"ser\">משלמים רק אם מתאים.</em>","🔊 סאונד"],
@@ -1223,7 +1241,7 @@ lang=detect(); render(); selTier("standard");
   var a=document.getElementById("ev-a"),b=document.getElementById("ev-b"),cur="",on=false;
   function apply(){var k=T[lang]?lang:"en";
     document.getElementById("ev-eb").textContent=T[k][0];document.getElementById("ev-h").innerHTML=T[k][1];
-    if(cur!==k){cur=k;a.src="/video/ex_find_"+k+".mp4";b.src="/video/ex_price_"+k+".mp4";if(on){a.play().catch(function(){});b.play().catch(function(){});}}}
+    if(cur!==k){cur=k;a.src="video/ex_find_"+k+".mp4";b.src="video/ex_price_"+k+".mp4";if(on){a.play().catch(function(){});b.play().catch(function(){});}}}
   if("IntersectionObserver" in window){new IntersectionObserver(function(e){on=e[0].isIntersecting;[a,b].forEach(function(v){if(on)v.play().catch(function(){});else v.pause();});},{threshold:.4}).observe(document.getElementById("ev-a"));}
   var _r2=window.render;window.render=function(){_r2.apply(this,arguments);apply();};apply();
 })();
