@@ -480,7 +480,7 @@ html[dir=rtl] .nb:hover .arr{transform:scaleX(-1) translateX(4px)}
 </section>
 <section class="ex-vid" id="exvid">
   <div class="ev-in">
-    <span class="eyebrow" id="ev-eb">In 12 seconds</span>
+    <span class="eyebrow" id="ev-eb">In 13 seconds</span>
     <h2 class="h2" id="ev-h">Two searches. <em class="ser">Zero risk.</em></h2>
     <div class="ev-row">
       <video id="ev-a" muted playsinline loop controls controlslist="nodownload noremoteplayback" preload="metadata" poster="video/ex_find_poster.jpg"></video>
@@ -1237,11 +1237,11 @@ lang=detect(); render(); selTier("standard");
 </script>
 <script>
 (function(){
-  var T={ru:["За 12 секунд","Два поиска. <em class=\"ser\">Ноль риска.</em>"],he:["ב-12 שניות","שני חיפושים. <em class=\"ser\">אפס סיכון.</em>"],en:["In 12 seconds","Two searches. <em class=\"ser\">Zero risk.</em>"]};
+  var T={ru:["За 13 секунд","Два поиска. <em class=\"ser\">Ноль риска.</em>"],he:["ב-13 שניות","שני חיפושים. <em class=\"ser\">אפס סיכון.</em>"],en:["In 13 seconds","Two searches. <em class=\"ser\">Zero risk.</em>"]};
   var a=document.getElementById("ev-a"),b=document.getElementById("ev-b"),cur="",on=false;
   function apply(){var k=T[lang]?lang:"en";
     document.getElementById("ev-eb").textContent=T[k][0];document.getElementById("ev-h").innerHTML=T[k][1];
-    if(cur!==k){cur=k;a.src="video/ex_find_"+k+".mp4";b.src="video/ex_price_"+k+".mp4";if(on){a.play().catch(function(){});b.play().catch(function(){});}}}
+    if(cur!==k){cur=k;a.src="video/ex_find_en.mp4";b.src="video/ex_price_en.mp4";if(on){a.play().catch(function(){});b.play().catch(function(){});}}}
   if("IntersectionObserver" in window){new IntersectionObserver(function(e){on=e[0].isIntersecting;[a,b].forEach(function(v){if(on)v.play().catch(function(){});else v.pause();});},{threshold:.4}).observe(document.getElementById("ev-a"));}
   var _r2=window.render;window.render=function(){_r2.apply(this,arguments);apply();};apply();
 })();
