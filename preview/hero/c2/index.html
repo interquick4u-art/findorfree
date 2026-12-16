@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FindOrFree - preview C2</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}
+.ser{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,5vw,80px)}
+header.top .logo{font-weight:700;font-size:26px;letter-spacing:-.035em;text-decoration:none;display:inline-flex;align-items:center}
+header.top nav a{font-size:14.5px;font-weight:500;text-decoration:none;margin-left:28px;opacity:.75}header.top nav a:hover{opacity:1}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+html,body{overflow-x:hidden}body{background:#fbfaf8;color:#0d1117}
+header.top{background:rgba(251,250,248,.85);backdrop-filter:blur(16px)}header.top .logo{color:#0d1117}header.top .logo i{font-style:normal;color:#0f6b4f}
+.hero{padding:112px clamp(24px,4vw,64px) 30px;max-width:1700px;margin:0 auto}
+.top3{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:end;margin-bottom:30px}
+.pill{display:inline-block;background:linear-gradient(135deg,#0f6b4f,#0a4d39);color:#fff;font-weight:700;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:10px 20px;border-radius:999px;margin-bottom:22px}
+h1{margin:0;font-size:clamp(46px,5.4vw,100px);line-height:.93;letter-spacing:-.045em;font-weight:600}h1 .ser{color:#0f6b4f;display:block}
+.side p{font-size:clamp(17px,1.3vw,20px);line-height:1.5;color:#39414d;margin:0 0 20px;max-width:540px}
+.hint{font-size:15px;color:#0f6b4f;font-weight:600;display:flex;align-items:center;gap:10px}.hint:before{content:"";width:34px;height:2px;background:#0f6b4f}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(140px,16vh);gap:16px}
+.b{position:relative;border-radius:28px;overflow:hidden;background:#fff;cursor:pointer;border:0;padding:0;text-align:left;color:inherit;font:inherit;transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s;animation:fl 7s ease-in-out infinite}
+.b:nth-child(2){animation-delay:-1.4s}.b:nth-child(3){animation-delay:-2.8s}.b:nth-child(5){animation-delay:-4.2s}.b:nth-child(6){animation-delay:-5.6s}
+@keyframes fl{50%{transform:translateY(-6px)}}
+.b:hover{animation:none;transform:scale(1.015);box-shadow:0 30px 60px -28px rgba(13,17,23,.5)}
+.b img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s}.b:hover img{transform:scale(1.07)}
+.b .in{position:absolute;inset:auto 0 0 0;padding:24px 26px;color:#fff;background:linear-gradient(transparent,rgba(5,10,8,.85));display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.b h3{margin:0;font-size:clamp(22px,2.1vw,34px);letter-spacing:-.03em;line-height:1.05}.b p{margin:6px 0 0;font-size:14.5px;opacity:.9}
+.go{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;color:#0f6b4f;display:grid;place-items:center;font-size:20px;font-weight:700;transition:transform .3s}.b:hover .go{transform:translateX(4px)}
+.b1{grid-column:span 5;grid-row:span 3}.b2{grid-column:span 4;grid-row:span 2}.b3{grid-column:span 3;grid-row:span 2}.b5{grid-column:span 4;grid-row:span 1}
+.b.bulk{grid-column:span 3;grid-row:span 1;background:#0f6b4f;color:#fff;padding:24px 26px;display:flex;flex-direction:column;justify-content:space-between;animation-name:fl}
+.b.bulk .big{font-size:clamp(22px,1.9vw,32px);line-height:1.05;letter-spacing:-.03em;font-weight:600}.b.bulk .big .ser{color:#cfeee0;display:block;font-size:1.1em;opacity:1}.b.bulk span{font-size:14.5px;opacity:.9;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.b.bulk .go{width:38px;height:38px;background:#fff}
+.foot{display:flex;gap:36px;justify-content:center;align-items:center;flex-wrap:wrap;padding:46px 24px 60px;color:#4b5461;font-size:15px}.foot b{color:#0d1117;font-weight:600}
+.panel-bg{position:fixed;inset:0;background:rgba(13,17,23,.45);opacity:0;pointer-events:none;transition:opacity .35s;z-index:80;backdrop-filter:blur(4px)}.panel-bg.on{opacity:1;pointer-events:auto}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(520px,100vw);background:#fff;z-index:90;padding:44px 40px;transform:translateX(105%);transition:transform .55s cubic-bezier(.16,1,.3,1);overflow:auto;box-shadow:-30px 0 80px -30px rgba(0,0,0,.4)}.panel.on{transform:none}
+.panel .x{position:absolute;top:18px;right:22px;border:0;background:#f1efea;width:40px;height:40px;border-radius:50%;font-size:20px;cursor:pointer}
+.panel img{width:100%;height:190px;object-fit:cover;border-radius:20px;margin:6px 0 22px}.panel h2{margin:0 0 6px;font-size:34px;letter-spacing:-.035em}.panel .sub{color:#5a6472;margin:0 0 24px;font-size:16px}
+.opt{display:flex;justify-content:space-between;gap:18px;align-items:center;padding:18px 20px;border:1.5px solid #e4e0d8;border-radius:16px;margin-bottom:12px;font-size:16px;transition:border-color .2s,background .2s}.opt:hover{border-color:#0f6b4f;background:#f2f8f5}.opt span{flex:1}.opt b{white-space:nowrap;color:#0f6b4f;font-size:17px;text-align:right}
+.panel .cta{display:block;text-align:center;margin-top:22px;background:#0f6b4f;color:#fff;text-decoration:none;font-weight:600;padding:18px;border-radius:999px;font-size:17px}.panel .cta:hover{background:#0d1117}
+.panel .note{margin:14px 0 0;color:#5a6472;font-size:14px;text-align:center}
+@media(max-width:1000px){.top3{grid-template-columns:1fr}.bento{grid-template-columns:1fr 1fr;grid-auto-rows:220px}.b1,.b2,.b3,.b5,.b.bulk{grid-column:span 1;grid-row:span 1}}
+</style></head><body>
+<header class="top"><a class="logo" href="#">Find<i>Or</i>Free</a><nav><a href="#b">What we find</a><a href="#" data-o="bulk" class="op">Wholesale</a></nav></header>
+<section class="hero"><div class="top3"><div class="rv"><span class="pill">No find &middot; no pay</span><h1>We find what <span class="ser">you are looking for.</span></h1></div>
+<div class="side rv"><p>An apartment, a repairman, a doctor, a rare part, the right person. And for businesses: direct factory prices for bulk buyers. We search in the local language until we find it.</p><div class="hint">Choose what you need</div></div></div>
+<div class="bento" id="b">
+<button class="b b1 op rv" data-o="apt"><img src="../../../img/apartment.webp" alt=""><div class="in"><div><h3>Apartment abroad</h3><p>Found in the local language, before the agents do.</p></div><span class="go">&rarr;</span></div></button>
+<button class="b b2 op rv" data-o="rep"><img src="../../../img/master.webp" alt=""><div class="in"><div><h3>Repairman or service</h3><p>Verified and available this week.</p></div><span class="go">&rarr;</span></div></button>
+<button class="b b3 op rv" data-o="doc"><img src="../../../img/doctor.webp" alt=""><div class="in"><div><h3>Doctor or lawyer</h3><p>Speaks your language.</p></div><span class="go">&rarr;</span></div></button>
+<button class="b bulk op rv" data-o="bulk"><div class="big">Buying in bulk? <span class="ser">Factory prices.</span></div><span>Direct intermediary, lowest price<i class="go">&rarr;</i></span></button>
+<button class="b b5 op rv" data-o="part"><img src="../../../img/supplier.webp" alt=""><div class="in"><div><h3>Rare part or supplier</h3></div><span class="go">&rarr;</span></div></button>
+</div></section>
+<div class="foot"><span><b>First search is on us.</b> You see the find first.</span><span><b>Not found?</b> You pay nothing.</span><span><b>Quick answer</b> in a few hours.</span></div>
+<div class="panel-bg" id="pb"></div>
+<aside class="panel" id="pn"><button class="x" id="px">&times;</button><img id="pi" alt=""><h2 id="pt"></h2><p class="sub" id="ps">Choose what is closest. The price is shown for this task.</p><div id="po"></div><a class="cta" href="/#form">Start my free search &rarr;</a><p class="note">The first find is free. Not found: you pay nothing.</p></aside>
+<script>var O={"apt": {"t": "Apartment abroad", "o": [["Rent an apartment", "from $300"], ["Relocation search: flat, area, documents", "from $300"]], "i": "apartment"}, "rep": {"t": "Repairman or service", "o": [["Plumber, electrician, mover, cleaner", "$39"]], "i": "master"}, "doc": {"t": "Doctor or lawyer", "o": [["A specialist who speaks your language", "$39"]], "i": "doctor"}, "part": {"t": "Rare part or supplier", "o": [["One hard-to-find item or one supplier", "$89"]], "i": "supplier"}, "quick": {"t": "Quick answer", "o": [["One precise answer in a few hours", "$19"]], "i": "products"}, "bulk": {"t": "Wholesale and factories", "o": [["Direct factory price search for bulk buyers", "Fee up to 5%"], ["Samples, inspection, shipping, your own label", "Quoted per order"]], "i": "supplier"}};
+var pn=document.getElementById("pn"),pb=document.getElementById("pb");
+function openP(k){var d=O[k];document.getElementById("pt").textContent=d.t;document.getElementById("ps").textContent=k=="bulk"?"We are your direct intermediary and look for the lowest factory price. Our fee is included in the price you get.":"Choose what is closest. The price is shown for this task.";document.getElementById("pi").src="../../../img/"+d.i+".webp";document.getElementById("po").innerHTML=d.o.map(function(x){return '<div class="opt"><span>'+x[0]+'</span><b>'+x[1]+'</b></div>'}).join("");pn.classList.add("on");pb.classList.add("on")}
+function closeP(){pn.classList.remove("on");pb.classList.remove("on")}
+document.querySelectorAll(".op").forEach(function(e){e.addEventListener("click",function(ev){ev.preventDefault();openP(e.dataset.o)})});
+pb.onclick=closeP;document.getElementById("px").onclick=closeP;document.addEventListener("keydown",function(e){if(e.key=="Escape")closeP()});</script>
+<script>var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});</script>
+<script src="../../../social-top.js" defer></script></body></html>
