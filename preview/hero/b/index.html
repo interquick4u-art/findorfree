@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FindOrFree - preview B</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}
+.ser{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,5vw,80px)}
+header.top .logo{font-weight:700;font-size:26px;letter-spacing:-.035em;text-decoration:none;display:inline-flex;align-items:center}
+header.top nav a{font-size:14.5px;font-weight:500;text-decoration:none;margin-left:28px;opacity:.75}header.top nav a:hover{opacity:1}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+body{background:#070b09;color:#eef3f0}
+header.top{background:rgba(7,11,9,.6);backdrop-filter:blur(16px)}header.top .logo{color:#fff}header.top .logo i{font-style:normal;color:#3ddc97}
+header.top nav a{color:#fff}body a[href*="tiktok.com/@findorfree"] svg{fill:#fff!important}
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 24px 80px;overflow:hidden}
+.glow{position:absolute;width:900px;height:900px;left:50%;top:-30%;transform:translateX(-50%);background:radial-gradient(circle,rgba(61,220,151,.28),rgba(61,220,151,0) 62%);animation:br 7s ease-in-out infinite}
+@keyframes br{50%{opacity:.6;transform:translateX(-50%) scale(1.08)}}
+.pill{position:relative;display:inline-flex;gap:10px;align-items:center;font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:#3ddc97;border:1px solid rgba(61,220,151,.4);padding:9px 18px;border-radius:999px;background:rgba(61,220,151,.07)}
+h1{position:relative;margin:34px 0 0;font-size:clamp(54px,7.4vw,128px);line-height:.95;letter-spacing:-.045em;font-weight:600;max-width:1300px}
+h1 .ser{background:linear-gradient(90deg,#3ddc97,#f5c04a);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.08em}
+.lead{position:relative;color:#9aa8a1;font-size:clamp(17px,1.4vw,21px);max-width:640px;line-height:1.5;margin:30px 0 44px}
+.search{position:relative;display:flex;align-items:center;width:min(760px,92vw);background:#fff;color:#0d1117;border-radius:999px;padding:10px 10px 10px 30px;box-shadow:0 0 0 6px rgba(255,255,255,.07),0 30px 80px -20px rgba(61,220,151,.5)}
+.search .q{flex:1;text-align:left;font-size:clamp(16px,1.5vw,21px);color:#0d1117;min-height:1.4em}.search .q:after{content:"|";margin-left:2px;animation:bl 1s steps(1) infinite;color:#0f6b4f}@keyframes bl{50%{opacity:0}}
+.search button{border:0;background:#0f6b4f;color:#fff;font:600 17px Inter;padding:18px 30px;border-radius:999px;cursor:pointer;transition:background .2s}.search button:hover{background:#f5a623;color:#0d1117}
+.small{position:relative;margin-top:22px;color:#7f8d86;font-size:14px}
+.chips{position:relative;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:44px}
+.chips span{border:1px solid rgba(255,255,255,.14);padding:11px 18px;border-radius:999px;font-size:15px;color:#cdd8d2;background:rgba(255,255,255,.03)}.chips b{color:#f5c04a;margin-left:8px}
+.sec{padding:130px clamp(24px,5vw,80px);max-width:1400px;margin:0 auto}.sec h2{font-size:clamp(38px,5vw,76px);letter-spacing:-.04em;line-height:1;margin:0 0 60px;max-width:900px}.sec h2 .ser{color:#3ddc97}
+.g{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.tile{border-radius:24px;overflow:hidden;background:#101713;border:1px solid rgba(255,255,255,.08);transition:transform .35s,border-color .35s}.tile:hover{transform:translateY(-8px);border-color:rgba(61,220,151,.6)}
+.tile img{width:100%;height:230px;object-fit:cover;display:block}.tile div{padding:22px}.tile h3{margin:0 0 8px;font-size:20px;letter-spacing:-.02em}.tile p{margin:0 0 18px;color:#93a39b;font-size:14.5px;line-height:1.45}.tile b{color:#f5c04a;font-size:20px}
+.end{text-align:center;padding:120px 24px;border-top:1px solid rgba(255,255,255,.08)}.end h2{font-size:clamp(40px,5.6vw,92px);letter-spacing:-.04em;margin:0}.end .ser{color:#3ddc97}
+@media(max-width:1000px){.g{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<header class="top"><a class="logo" href="#">Find<i>Or</i>Free</a><nav><a href="#t">What we find</a><a href="#t">Wholesale</a></nav></header>
+<section class="hero"><div class="glow"></div><span class="pill">No find &middot; no pay</span>
+<h1>We find what <span class="ser">you are looking for.</span></h1>
+<p class="lead">An apartment, a repairman, a doctor, a rare part, the right person. Say what you need. We search in the local language until we find it.</p>
+<div class="search"><span class="q" id="q"></span><button>Find it for me</button></div>
+<div class="small">The first search is on us. You see the find first and pay only if it is yours.</div>
+<div class="chips"><span>Apartment <b>from $300</b></span><span>Repairman <b>$39</b></span><span>Doctor or lawyer <b>$39</b></span><span>Rare part <b>$89</b></span><span>Quick answer <b>$19</b></span></div></section>
+<section class="sec" id="t"><h2 class="rv">Five tasks. <span class="ser">Each with a clear price.</span></h2><div class="g"><div class="tile rv"><img src="../../../img/apartment.webp"><div><h3>Apartment abroad</h3><p>A home in the city you are moving to, found in the local language.</p><b>from $300</b></div></div><div class="tile rv"><img src="../../../img/master.webp"><div><h3>Repairman or service</h3><p>A plumber, an electrician, a mover: verified and available.</p><b>$39</b></div></div><div class="tile rv"><img src="../../../img/doctor.webp"><div><h3>Doctor or lawyer</h3><p>The right specialist who speaks your language.</p><b>$39</b></div></div><div class="tile rv"><img src="../../../img/supplier.webp"><div><h3>Rare part or supplier</h3><p>The factory or shop that actually has it, with a real price.</p><b>$89</b></div></div><div class="tile rv"><img src="../../../img/products.webp"><div><h3>Quick answer</h3><p>One precise answer, found for you in a few hours.</p><b>$19</b></div></div></div></section>
+<section class="end"><h2 class="rv">Not found? <span class="ser">You pay nothing.</span></h2></section>
+<script>var W=["a 2-room flat in Berlin, quiet, near a metro","a plumber in Tokyo who speaks English","a dentist in Lisbon, this week","a factory for 5,000 steel hinges","an old spare part for my Vespa"],wi=0,ci=0,del=false,q=document.getElementById("q");
+function tk(){var w=W[wi];if(!del){ci++;q.textContent=w.slice(0,ci);if(ci==w.length){del=true;return setTimeout(tk,1700)}setTimeout(tk,45)}else{ci--;q.textContent=w.slice(0,ci);if(ci==0){del=false;wi=(wi+1)%W.length;return setTimeout(tk,400)}setTimeout(tk,22)}}tk();</script><script>var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});</script>
+<script src="../../../social-top.js" defer></script></body></html>
