@@ -9,7 +9,7 @@
   function lang(){var l=(document.documentElement.lang||"en").slice(0,2).toLowerCase();return T[l]?l:"en";}
   function init(){
     var s=document.createElement("style");s.textContent=css;document.head.appendChild(s);
-    var a=document.createElement("a");a.className="fof-tg";a.href=URL;a.target="_blank";a.rel="noopener";
+    var a=document.createElement("a");a.className="fof-tg";a.href=URL;a.target="_blank";a.setAttribute("data-goatcounter-click","out-telegram-bot");a.setAttribute("data-goatcounter-title","Telegram bot button");a.rel="noopener";
     a.innerHTML='<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M9.8 15.2l-.4 5.3c.6 0 .8-.3 1.1-.6l2.7-2.5 5.5 4c1 .6 1.7.3 2-.9l3.6-16.9c.3-1.5-.6-2.1-1.6-1.7L1.5 9.9c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L19.1 5.5c.6-.4 1.1-.2.7.2z"/></svg><span></span>';
     function set(){var t=T[lang()];a.querySelector("span").textContent=t;a.setAttribute("aria-label",t);a.title=t;}
     set();document.body.appendChild(a);
