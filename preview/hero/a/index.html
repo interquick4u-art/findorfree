@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FindOrFree - preview A</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>header.top{background:rgba(246,243,238,.85);backdrop-filter:blur(16px)}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit}
+.ser{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,5vw,80px)}
+header.top .logo{font-weight:700;font-size:26px;letter-spacing:-.035em;text-decoration:none;display:inline-flex;align-items:center}
+header.top nav a{font-size:14.5px;font-weight:500;text-decoration:none;margin-left:28px;opacity:.75}header.top nav a:hover{opacity:1}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
+body{background:#f6f3ee;color:#0d1117}
+header.top .logo{color:#0d1117}header.top .logo i{font-style:normal;color:#c8431f}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.25fr .9fr;gap:clamp(32px,5vw,90px);align-items:center;padding:120px clamp(24px,5vw,80px) 60px}
+.eyebrow{font-size:13px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#c8431f;margin-bottom:28px;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:40px;height:1.5px;background:#c8431f}
+h1{margin:0;font-size:clamp(48px,6.1vw,112px);line-height:.94;letter-spacing:-.045em;font-weight:600}
+h1 .ser{display:block;font-size:1.06em;letter-spacing:-.025em;color:#0f6b4f}
+.lead{font-size:clamp(17px,1.4vw,21px);line-height:1.5;max-width:560px;margin:34px 0 38px;color:#3b4350}
+.cta{display:inline-flex;align-items:center;gap:12px;background:#0d1117;color:#fff;text-decoration:none;padding:18px 30px;border-radius:999px;font-weight:600;font-size:17px;transition:transform .25s}.cta:hover{transform:translateY(-2px);background:#c8431f}
+.sub{display:block;margin-top:14px;font-size:14px;color:#6b7482}
+.ticker{height:560px;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.ticker .col{display:flex;flex-direction:column;gap:16px;animation:up 38s linear infinite}
+@keyframes up{to{transform:translateY(-50%)}}
+.card{background:#fff;border-radius:18px;padding:18px 20px;display:flex;gap:16px;align-items:center;box-shadow:0 1px 0 rgba(13,17,23,.06),0 18px 40px -28px rgba(13,17,23,.4)}
+.card img{width:74px;height:74px;border-radius:12px;object-fit:cover}.card b{display:block;font-size:17px;letter-spacing:-.01em}.card span{font-size:14px;color:#6b7482}
+.card em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:#0f6b4f;background:#e4f1ea;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.list{padding:40px clamp(24px,5vw,80px) 120px;max-width:1500px;margin:0 auto}
+.list h2{font-size:14px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:#6b7482;margin:0 0 20px}
+.row{display:grid;grid-template-columns:70px 1.1fr 1.4fr 150px;gap:24px;align-items:baseline;padding:30px 0;border-top:1.5px solid #0d1117;text-decoration:none;transition:padding .3s}
+.row:last-child{border-bottom:1.5px solid #0d1117}.row:hover{padding-left:20px;color:#c8431f}
+.row .n{font-family:"Instrument Serif",serif;font-size:22px;color:#6b7482}.row .t{font-size:clamp(28px,3.4vw,52px);font-weight:600;letter-spacing:-.035em}
+.row .d{font-size:16px;color:#4b5461}.row .p{text-align:right;font-weight:600;font-size:19px}
+#peek{position:fixed;width:300px;height:200px;border-radius:16px;object-fit:cover;pointer-events:none;opacity:0;transform:scale(.92) rotate(-3deg);transition:opacity .25s,transform .25s;z-index:40;box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
+.guar{background:#0d1117;color:#fff;padding:110px clamp(24px,5vw,80px);text-align:center}.guar h2{margin:0 auto;font-size:clamp(40px,5.4vw,84px);letter-spacing:-.04em;line-height:1;max-width:1100px}.guar .ser{color:#7fd1ae}.guar p{color:#aab3bf;font-size:19px;margin:26px auto 0;max-width:620px;line-height:1.5}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.ticker{height:380px}.row{grid-template-columns:40px 1fr 90px}.row .d{display:none}}
+</style></head><body>
+<header class="top"><a class="logo" href="#">Find<i>Or</i>Free</a><nav><a href="#list">What we find</a><a href="#go">Wholesale</a></nav></header>
+<section class="hero"><div><div class="eyebrow rv">No find &middot; no pay</div>
+<h1 class="rv">We find what<span class="ser">you are looking for.</span></h1>
+<p class="lead rv">An apartment, a repairman, a doctor, a rare part, the right person. Tell us what you need. We search in the local language until we find it.</p>
+<div class="rv"><a class="cta" id="go" href="#">What should we find? &rarr;</a><span class="sub">The first search is on us.</span></div></div>
+<div class="ticker"><div class="col" id="col"></div></div></section>
+<section class="list" id="list"><h2 class="rv">Five tasks, each with a clear price</h2><a class="row rv" href="#go" data-img="../../../img/apartment.webp"><span class="n">01</span><span class="t">Apartment abroad</span><span class="d">A home in the city you are moving to, found in the local language.</span><span class="p">from $300 &rarr;</span></a><a class="row rv" href="#go" data-img="../../../img/master.webp"><span class="n">02</span><span class="t">Repairman or service</span><span class="d">A plumber, an electrician, a mover: verified and available.</span><span class="p">$39 &rarr;</span></a><a class="row rv" href="#go" data-img="../../../img/doctor.webp"><span class="n">03</span><span class="t">Doctor or lawyer</span><span class="d">The right specialist who speaks your language.</span><span class="p">$39 &rarr;</span></a><a class="row rv" href="#go" data-img="../../../img/supplier.webp"><span class="n">04</span><span class="t">Rare part or supplier</span><span class="d">The factory or shop that actually has it, with a real price.</span><span class="p">$89 &rarr;</span></a><a class="row rv" href="#go" data-img="../../../img/products.webp"><span class="n">05</span><span class="t">Quick answer</span><span class="d">One precise answer, found for you in a few hours.</span><span class="p">$19 &rarr;</span></a></section>
+<section class="guar"><h2 class="rv">Not found? <span class="ser">You pay nothing.</span></h2><p class="rv">The first find is free. You pay only when it is what you wanted.</p></section>
+<img id="peek" alt="">
+<script>var items=[["apartment","3-room flat, Berlin","found in 2 h"],["master","Plumber, Tokyo","found in 40 min"],["doctor","Dentist, Lisbon","found in 3 h"],["supplier","Factory, Shenzhen","price in 1 day"],["products","Spare part, Prague","found in 5 h"],["apartment","Studio, New York","found in 1 day"]];
+var h="";for(var k=0;k<2;k++)items.forEach(function(x){h+='<div class="card"><img src="../../../img/'+x[0]+'.webp"><div><b>'+x[1]+'</b><span>FindOrFree search</span></div><em>'+x[2]+'</em></div>'});document.getElementById("col").innerHTML=h;
+var pk=document.getElementById("peek");document.querySelectorAll(".row").forEach(function(r){r.addEventListener("mouseenter",function(){pk.src=r.dataset.img;pk.style.opacity=1;pk.style.transform="scale(1) rotate(-3deg)"});r.addEventListener("mouseleave",function(){pk.style.opacity=0;pk.style.transform="scale(.92) rotate(-3deg)"});r.addEventListener("mousemove",function(e){pk.style.left=(e.clientX+30)+"px";pk.style.top=(e.clientY-90)+"px"})});</script><script>var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});document.querySelectorAll('.rv').forEach(function(e){io.observe(e)});</script>
+<script src="../../../social-top.js" defer></script></body></html>
