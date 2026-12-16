@@ -97,4 +97,5 @@ function done(){return sb+'<div class="pad"><div class="ok">✓</div><h2 class="
 const V=[feed,find,paid,done];
 function go(k){st=k;document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('on',i==k));document.getElementById('cap').innerHTML=T[k][1];const s=document.getElementById('scr');s.innerHTML='<div class="sc">'+V[k]()+'</div>';}
 const tb=document.getElementById('tabs');T.forEach((t,i)=>{const b=document.createElement('button');b.className='tab';b.textContent=(i+1)+' '+t[0];b.onclick=()=>go(i);tb.appendChild(b)});go(0);
-</script></body></html>
+</script><script src="/social-top.js" defer></script>
+</body></html>
