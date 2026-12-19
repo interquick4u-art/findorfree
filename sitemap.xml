@@ -3,6 +3,7 @@
   <url><loc>https://findorfree.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://findorfree.com/tasks/apartment.html</loc><priority>0.8</priority></url>
   <url><loc>https://findorfree.com/tasks/repairman.html</loc><priority>0.8</priority></url>
+  <url><loc>https://findorfree.com/tasks/repairman-us.html</loc><priority>0.6</priority></url>
   <url><loc>https://findorfree.com/tasks/doctor.html</loc><priority>0.8</priority></url>
   <url><loc>https://findorfree.com/tasks/part.html</loc><priority>0.8</priority></url>
   <url><loc>https://findorfree.com/tasks/quick.html</loc><priority>0.8</priority></url>
