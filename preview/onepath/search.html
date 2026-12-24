@@ -1,0 +1,487 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your search · FindOrFree</title><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../favicon.png" type="image/png" sizes="192x192"><meta name="theme-color" content="#fbfaf8">
+<link rel="preload" href="../../fonts/inter-opsz-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../../fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(../../fonts/instrument-serif-italic-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Instrument Serif';font-style:italic;font-weight:400;font-display:swap;src:url(../../fonts/instrument-serif-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(../../fonts/instrument-serif-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;src:url(../../fonts/instrument-serif-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:'Inter';font-style:normal;font-weight:300 800;font-display:swap;src:url(../../fonts/inter-opsz-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:'Inter';font-style:normal;font-weight:300 800;font-display:swap;src:url(../../fonts/inter-opsz-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Inter';font-style:normal;font-weight:300 800;font-display:swap;src:url(../../fonts/inter-opsz-greek-ext.woff2) format('woff2');unicode-range:U+1F00-1FFF}@font-face{font-family:'Inter';font-style:normal;font-weight:300 800;font-display:swap;src:url(../../fonts/inter-opsz-greek.woff2) format('woff2');unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}@font-face{font-family:'Inter';font-style:normal;font-weight:300 800;font-display:swap;src:url(../../fonts/inter-opsz-vietnamese.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB}@font-face{font-family:'Inter';font-style:normal;font-weight:300 800;font-display:swap;src:url(../../fonts/inter-opsz-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Inter';font-style:normal;font-weight:300 800;font-display:swap;src:url(../../fonts/inter-opsz-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--b:#0F1D22;--g:#0F766E;--g2:#0B5A54;--btn:#0F766E;--btnh:#0F1D22;--band:#0F1D22;--box:#0B5A54;--tag:#0F766E;--mint:#8FE3D6;--mint2:#AEEDE3;--bandp:#C6D2D4;--boxp:#DCF2EF;--soft:#DFF1EE;--sh:15,29,34;--ov:6,14,17;--ink:#0d1117;--bg:#fbfaf8;--pill1:#0F766E;--pill2:#0B5A54;--line:#e8e4dc;--mut:#4b5461;--pvh:0px}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}html,body{overflow-x:hidden}body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink)}a{color:inherit}
+.ser{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}.ser.g{color:var(--g)}
+header.top{position:fixed;inset:var(--pvh) 0 auto 0;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,5vw,80px);background:rgba(251,250,248,.86);backdrop-filter:blur(16px)}
+header.top .logo{font-weight:700;font-size:26px;letter-spacing:-.035em;text-decoration:none;display:inline-flex;color:var(--b)}header.top .logo i{font-style:normal;color:var(--g)}
+header.top nav a{font-size:14.5px;font-weight:500;text-decoration:none;margin-left:28px;opacity:.75}header.top nav a:hover{opacity:1}
+header.top nav a.biz2{opacity:1;color:var(--b);font-weight:600;border:1.5px solid var(--b);padding:9px 16px;border-radius:999px}
+h1,h2,h3{color:var(--b);letter-spacing:-.035em;margin:0;font-weight:600}
+.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(24px,5vw,80px)}
+footer{border-top:1px solid #e4e0d8;padding:44px 0 56px;color:#4b5461;font-size:15px}footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}footer b{color:var(--b)}footer nav a{margin-right:22px;text-decoration:none}footer nav a:hover{color:var(--g)}
+
+/* preview bar (not part of the site) */
+.pv{position:fixed;inset:0 0 auto 0;z-index:80;background:#FFC83D;color:#1b1400;font:500 13.5px/1.35 Inter,system-ui,sans-serif;padding:8px clamp(14px,2vw,28px) 9px;box-shadow:0 2px 0 rgba(0,0,0,.14)}
+.pv .r1{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pv .lab{font-weight:800;letter-spacing:.08em;font-size:12.5px;background:#1b1400;color:#FFC83D;padding:5px 10px;border-radius:6px;margin-right:6px}
+.pv button,.pv a.pb{border:1.5px solid #1b1400;background:transparent;color:#1b1400;font:600 13px Inter,system-ui,sans-serif;padding:5px 11px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pv button:hover,.pv a.pb:hover{background:rgba(27,20,0,.12)}.pv button.on{background:#1b1400;color:#FFC83D}
+.pv .sep{width:1px;height:20px;background:rgba(27,20,0,.35);margin:0 4px}
+.pv .r2{margin-top:6px;font-size:13.5px;display:flex;gap:14px;align-items:center;justify-content:space-between}.pv .r2 b{font-weight:700}.pv .r2 a.pb{flex:none}
+.pvbtn{display:inline-flex;align-items:center;gap:8px;border:2px dashed #b77900;background:#FFF3CC;color:#3a2a00;font:600 14.5px Inter,system-ui,sans-serif;padding:11px 18px;border-radius:14px;cursor:pointer;text-align:left}
+.pvbtn:hover{background:#FFE9A6}.pvnote{border:2px dashed #b77900;background:#FFF9E6;color:#3a2a00;border-radius:18px;padding:16px 18px;font-size:14.5px;line-height:1.5}
+.pvnote .pvrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+
+/* layout */
+main.page{padding:calc(var(--pvh) + 72px + 30px) 0 90px;min-height:100vh}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:clamp(32px,4vw,60px);align-items:start}
+.side{position:sticky;top:calc(var(--pvh) + 72px + 22px)}
+.st{display:none}.st.on{display:block;animation:in .55s cubic-bezier(.16,1,.3,1)}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.kick{margin:0 0 12px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--g)}
+.flow h1{font-size:clamp(34px,3.3vw,52px);line-height:1.02;text-wrap:balance}.flow,.side{min-width:0}
+.lead{font-size:18.5px;line-height:1.5;color:#39414d;margin:14px 0 0}.lead b{color:var(--ink)}
+.chg{font-size:14px;font-weight:600;color:var(--b);cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.cardx{background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px 30px;margin-top:16px}
+.cardx.cur{border:2px solid var(--b);box-shadow:0 24px 60px -28px rgba(var(--sh),.55)}
+.bigbtn,.askbox button{flex:none;border:0;cursor:pointer;background:var(--btn);color:#fff;font:600 18px Inter,sans-serif;padding:18px 32px;border-radius:999px;transition:background .25s,transform .25s;text-decoration:none;display:inline-block}
+.bigbtn:hover,.askbox button:hover{background:var(--btnh);transform:translateY(-1px)}.bigbtn:disabled{opacity:.65;transform:none;cursor:default}
+.ghost{border:1.5px solid var(--b);background:#fff;color:var(--b);font:600 15px Inter,sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s}.ghost:hover{background:var(--b);color:#fff}
+
+/* 1 write */
+.askbox{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--b);border-radius:999px;padding:9px 9px 9px 30px;box-shadow:0 24px 60px -28px rgba(var(--sh),.55);transition:box-shadow .25s;margin-top:26px}
+.askbox:focus-within{box-shadow:0 0 0 5px rgba(var(--sh),.14),0 24px 60px -28px rgba(var(--sh),.55)}
+.askbox input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 20px Inter,sans-serif;color:var(--ink);padding:14px 0;text-overflow:ellipsis}.askbox input::placeholder{color:#8a93a1;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips button{border:1.5px solid #d9d4c9;background:#fff;color:var(--b);font:600 14.5px Inter,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;transition:all .2s}
+.chips button:hover,.chips button.on{border-color:var(--b);background:var(--b);color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;color:#39414d;font-size:15px;font-weight:500}.trust span::before{content:"\2713";color:var(--g);font-weight:800;margin-right:8px}
+.after{margin:26px 0 0;padding:16px 20px;border-radius:18px;background:var(--soft);color:#12403b;font-size:16px;line-height:1.5;display:flex;gap:12px;align-items:flex-start}
+.after svg{width:22px;height:22px;flex:none;margin-top:1px;color:var(--g)}
+
+/* 2 think */
+.reqpill{position:relative;background:#fff;border:2px solid var(--b);border-radius:28px;padding:20px 30px;font:500 20px/1.35 Inter,sans-serif;box-shadow:0 24px 60px -28px rgba(var(--sh),.55);overflow:hidden;margin-top:24px}
+.reqpill::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:38%;background:linear-gradient(90deg,transparent,var(--g),transparent);animation:sweep 1.15s linear infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(270%)}}
+.proc{list-style:none;margin:26px 0 0;padding:0 0 0 6px;display:grid;gap:14px}
+.proc li{display:flex;align-items:center;gap:14px;font-size:18px;color:#a3a9b3;transition:color .3s}
+.proc li .d{width:24px;height:24px;border-radius:50%;border:2px solid #d9d4c9;flex:none;display:grid;place-items:center}.proc li .d svg{width:14px;height:14px;opacity:0;color:#fff}
+.proc li.run{color:var(--ink)}.proc li.run .d{border-color:var(--g);border-top-color:transparent;animation:sp .7s linear infinite}
+.proc li.ok{color:var(--ink)}.proc li.ok .d{border-color:var(--g);background:var(--g)}.proc li.ok .d svg{opacity:1}
+.proc li b{font-weight:600;color:var(--g)}@keyframes sp{to{transform:rotate(360deg)}}
+
+/* done lines */
+.dls{margin:0 0 14px;border-top:1px solid #ece7dd}
+.dl{display:flex;gap:12px;align-items:baseline;font-size:15.5px;color:var(--mut);padding:9px 0;border-bottom:1px solid #ece7dd}
+.dl .ck{flex:none;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--g);display:grid;place-items:center;font-size:12px;font-weight:800;align-self:center}
+.dl .k{flex:none}.dl .v{flex:1;min-width:0;color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 3 ask */
+.qh{margin:0 0 6px;color:var(--mut);font-size:15.5px}.qq{font-size:clamp(22px,2vw,28px);line-height:1.15}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.opts.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.pills{display:flex;flex-wrap:wrap;gap:10px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;border:1.5px solid #d9d4c9;background:var(--bg);color:var(--b);border-radius:20px;padding:16px 20px;cursor:pointer;font:600 17.5px Inter,sans-serif;transition:all .2s}
+.opt small{font-weight:400;color:var(--mut);font-size:14.5px;line-height:1.4;transition:color .2s}.opt:hover,.opt.on{border-color:var(--b);background:var(--b);color:#fff}.opt:hover small,.opt.on small{color:#c9d3d6}
+.opts.pills .opt{border-radius:999px;padding:11px 20px;font-size:15.5px}
+.qin{display:flex;gap:10px;margin-top:18px}.qin input,.row input[type=email],.add input{flex:1;min-width:0;font:500 17.5px Inter,sans-serif;padding:15px 20px;border:1.5px solid #d9d4c9;border-radius:999px;background:var(--bg);color:var(--ink)}
+.qin input:focus,.row input[type=email]:focus,.add input:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px rgba(var(--sh),.12)}
+.skip{display:inline-block;margin-top:16px;font-size:14.5px;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* 4 offer */
+.heavy{margin-top:18px;padding:16px 20px;border-radius:18px;background:#0F1D22;color:#e8eef0;font-size:16px;line-height:1.5;display:flex;gap:14px;align-items:flex-start}
+.heavy svg{width:24px;height:24px;flex:none;color:var(--mint);margin-top:1px}.heavy b{color:#fff}
+.ogrid{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:0;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.oc{padding:16px 22px 18px;border-right:1px solid #ece7dd}.oc:last-child{border-right:0}
+.ol{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+.ot{display:block;margin-top:6px;font-size:30px;line-height:1.05;letter-spacing:-.03em;color:var(--b);font-weight:600}.ot.pr{color:var(--g)}.ot.sm{font-size:19.5px;line-height:1.18;letter-spacing:-.02em}
+.oc p{margin:8px 0 0;color:#39414d;font-size:14.5px;line-height:1.48}
+.gof{display:block}.gof label.l{display:block;font-weight:700;color:var(--b);font-size:17px;margin-bottom:10px}
+.row{display:flex;gap:10px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);margin-top:14px;line-height:1.45}.agree input{margin-top:2px;width:18px;height:18px;accent-color:var(--g);flex:none}.agree a{color:var(--b)}
+.nocard{margin:12px 0 0;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 22px}.nocard span::before{content:"\2713";color:var(--g);font-weight:800;margin-right:8px}.nocard span:empty{display:none}
+
+/* 5 wait */
+.pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);margin-right:10px;box-shadow:0 0 0 0 rgba(15,118,110,.5);animation:pl 1.8s infinite;vertical-align:middle}
+@keyframes pl{70%{box-shadow:0 0 0 12px rgba(15,118,110,0)}100%{box-shadow:0 0 0 0 rgba(15,118,110,0)}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.two.one{grid-template-columns:minmax(0,1fr)}
+.wc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.wc .ic,.rs .ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--soft);color:var(--g);display:grid;place-items:center}.wc .ic svg,.rs .ic svg{width:21px;height:21px}
+.wc b.t{display:block;font-size:17px;color:var(--b);letter-spacing:-.01em}.wc p b{color:var(--ink)}.wc p{margin:5px 0 0;color:#39414d;font-size:15px;line-height:1.5}
+.plink{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px 22px}
+.plink .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+.plink .lrow{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.plink code{flex:1;min-width:200px;background:var(--soft);color:#0b4f49;border-radius:12px;padding:11px 14px;font:600 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.plink p{margin:10px 0 0;font-size:14.5px;color:var(--mut);line-height:1.5}
+.now3{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}.now3 li{display:flex;gap:12px;font-size:16px;line-height:1.45;color:#39414d}.now3 li i{flex:none;font:400 22px/1 "Instrument Serif",serif;color:var(--g);width:18px}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center}.ex img{display:block;width:100%;height:auto;border-right:1px solid var(--line)}.ex .cap{padding:16px 24px;font-size:15px;color:#39414d;line-height:1.5}.ex .cap b{display:block;color:var(--b);font-size:17px;margin-bottom:5px;letter-spacing:-.01em}
+.add{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center}.add b{display:block;font-size:17px;color:var(--b)}.add p{margin:5px 0 0;color:#39414d;font-size:15px;line-height:1.5}
+.add .arow{display:flex;gap:8px}.add .arow input{flex:1;min-width:0}.add .ok{display:none;margin:10px 0 0;color:var(--g);font-weight:600;font-size:14.5px}
+
+/* 6 find */
+.fcard{display:grid;grid-template-columns:1.42fr 1fr;gap:0;background:#fff;border:2px solid var(--b);border-radius:28px;overflow:hidden;box-shadow:0 30px 70px -40px rgba(var(--sh),.6);margin-top:20px}
+.fcard .im{position:relative;background:#f1f0ec;cursor:zoom-in;display:flex;flex-direction:column;border-right:1px solid var(--line)}.fcard .im img{display:block;width:100%;height:auto}.imc{margin-top:auto;padding:11px 18px;font-size:13px;color:#6b7482}
+.tag{position:absolute;left:14px;top:14px;background:var(--tag);color:#fff;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:8px 13px;border-radius:999px}
+.fcard .fx{padding:22px 24px}.fx h2{font-size:24px;line-height:1.1}.fx .big{margin-top:10px;font-size:30px;font-weight:600;letter-spacing:-.03em;color:var(--g)}.fx .big small{font-size:15px;color:var(--mut);font-weight:500;letter-spacing:0}
+.fx ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px;font-size:15px;color:#39414d;line-height:1.45}.fx li{padding-left:22px;position:relative}.fx li::before{content:"\2713";position:absolute;left:0;color:var(--g);font-weight:800}
+.fx .hid{margin-top:14px;padding:11px 13px;border-radius:14px;background:var(--soft);color:#12403b;font-size:14.5px;line-height:1.45;display:flex;gap:10px}.fx .hid svg{width:18px;height:18px;flex:none;margin-top:2px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.badges span{font-size:13px;font-weight:600;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:#fff}
+.more{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;margin-top:18px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px 26px}
+.more h3{font-size:21px}.more p{margin:6px 0 0;color:#39414d;font-size:15px;line-height:1.5}
+.locks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.lock{position:relative;height:96px;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.lock i{position:absolute;inset:-12px;background-size:cover;background-position:top;filter:blur(11px) saturate(.9)}.lock span{position:absolute;inset:0;display:flex;gap:6px;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--b);background:rgba(251,248,243,.5)}.lock span svg{width:15px;height:15px}
+.cta .bigbtn{width:100%;text-align:center;font-size:18.5px;padding:20px 24px}.cta .n1{margin:12px 0 0;font-weight:600;color:var(--b);font-size:15px;text-align:center}.cta .n2{margin:8px 0 0;font-size:13.5px;color:#6b7482;line-height:1.5;text-align:center}
+.alt{margin:16px 0 0;font-size:15px;color:var(--mut)}
+
+/* 7 pay */
+.sum{margin-top:6px;display:grid;gap:0}.sum div{display:flex;justify-content:space-between;gap:20px;padding:14px 0;border-bottom:1px solid #ece7dd;font-size:16.5px;color:#39414d}.sum div b{color:var(--b);white-space:nowrap}.sum div.tot{font-size:20px;border-bottom:0}.sum div.tot b{font-size:26px;color:var(--g)}
+.fine{font-size:13.5px;color:#6b7482;line-height:1.5;margin:10px 0 0}.sec{display:flex;gap:10px;align-items:flex-start;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--soft);color:#12403b;font-size:14.5px;line-height:1.45}.sec svg{width:18px;height:18px;flex:none;margin-top:2px}
+
+/* 8 paid */
+.okic{width:60px;height:60px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;margin-bottom:16px}.okic svg{width:30px;height:30px}
+.finds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.fo{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column}.fo img{display:block;width:100%;height:170px;object-fit:cover;object-position:top;cursor:zoom-in;background:#eef0ee}
+.fo .in{padding:16px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}.fo .n{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--g)}
+.fo .a{font-size:18px;font-weight:600;color:var(--b);letter-spacing:-.01em;display:flex;gap:8px;align-items:flex-start}.fo .a svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--g)}
+.fo .ch{display:flex;gap:6px;flex-wrap:wrap}.fo .ch i{font-style:normal;font-size:13px;font-weight:600;background:var(--soft);color:#0b4f49;border-radius:999px;padding:5px 10px}
+.fo .d{font-size:14.5px;color:#39414d;line-height:1.45}.fo .lk{margin-top:auto;font-weight:600;color:var(--b);font-size:15px;text-underline-offset:3px}.fo .dt{font-size:12.5px;color:#6b7482}
+.after2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}.after2 .wc{flex-direction:column;gap:6px}.after2 .wc .ghost{margin-top:10px;align-self:flex-start}.after2 .wc small{color:#6b7482;font-size:13px;line-height:1.45}
+.rev{margin-top:16px;padding:18px 22px;border-radius:24px;background:var(--soft);color:#12403b;font-size:15.5px;line-height:1.5}.rev b{color:var(--b)}
+
+/* roadmap */
+.rm{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.rm h2{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mut);padding:20px 24px 4px}
+.rs{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:8px 24px;position:relative;align-items:center;transition:opacity .3s}
+.rs::before{content:"";position:absolute;left:44.5px;top:-9px;height:18px;width:1.5px;background:#dcd7cc}.rs:first-of-type::before{display:none}
+.rs .ic{position:relative;z-index:1;transition:all .3s}.rs .ic .c{display:none}
+.rs b{display:block;font-size:15.5px;color:var(--b);letter-spacing:-.01em;line-height:1.25}.rs span{display:block;font-size:13.5px;color:#5b6472;line-height:1.35;margin-top:2px}
+.rs.next{opacity:.6}.rs.done .ic{background:var(--g);color:#fff}.rs.done .ic .i{display:none}.rs.done .ic .c{display:block}
+.rs.now{background:linear-gradient(90deg,rgba(15,118,110,.09),rgba(15,118,110,0))}.rs.now .ic{background:var(--b);color:#fff;box-shadow:0 0 0 5px rgba(15,118,110,.2)}
+.rs.now::after{content:"now";position:absolute;right:16px;top:9px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#fff;background:var(--g);padding:2px 7px;border-radius:999px}
+.rs.off{opacity:.35}.rs.off b{text-decoration:line-through}
+.gb{margin-top:10px;background:var(--box);color:#fff;padding:18px 24px 20px}.gb b{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.15}.gb b .ser{color:var(--mint2)}.gb p{margin:7px 0 0;color:var(--boxp);font-size:13.5px;line-height:1.5}.gb a{color:#fff}
+.mrm{display:none}
+
+/* lightbox */
+.lbx{position:fixed;inset:0;background:rgba(13,17,23,.88);z-index:200;display:none;overflow:auto;padding:24px;cursor:zoom-out}.lbx.on{display:block}.lbx img{display:block;max-width:min(1348px,100%);height:auto;margin:0 auto;border-radius:12px}
+
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) 340px;gap:28px}.fcard{grid-template-columns:minmax(0,1fr)}.fcard .im{border-right:0;border-bottom:1px solid var(--line)}.more{grid-template-columns:minmax(0,1fr)}.ogrid{grid-template-columns:minmax(0,1fr)}.oc{border-right:0;border-bottom:1px solid #ece7dd}.oc:last-child{border-bottom:0}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.rs.now::after{display:none}.side{position:static;margin-top:34px}.mrm{display:block;margin:0 0 22px}.mrm .seg{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.mrm .seg i{height:5px;border-radius:3px;background:#dcd7cc}.mrm .seg i.d{background:var(--g)}.mrm .seg i.n{background:var(--b)}.mrm p{margin:10px 0 0;font-size:14px;color:var(--mut);line-height:1.4}.mrm p b{color:var(--b)}
+.askbox{flex-direction:column;border-radius:28px;padding:14px}.askbox input{width:100%;text-align:center}.askbox button{width:100%}.row,.qin{flex-direction:column}.opts,.opts.c3,.two,.wgrid,.finds,.after2,.ogrid,.ex,.add{grid-template-columns:minmax(0,1fr)}.ex img{border-right:0;border-bottom:1px solid var(--line)}.add{gap:12px}.oc{border-right:0;border-bottom:1px solid #ece7dd}.oc:last-child{border-bottom:0}
+.cardx{padding:22px 20px}.reqpill{padding:18px 22px;font-size:18px}main.page{padding-top:calc(var(--pvh) + 72px + 18px)}}
+@media(max-width:700px){header.top{padding:0 18px}header.top .logo{font-size:23px}header.top nav a:not(.biz2){display:none}header.top nav a.biz2{margin-left:8px;font-size:13px;padding:7px 12px;white-space:nowrap}.pv .r1{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.pv .r1::-webkit-scrollbar{display:none}.pv .lab{position:sticky;left:0}.wrap{padding:0 18px}.dl .k{display:none}}
+@media(max-width:380px){header.top{padding:0 14px}header.top .logo{font-size:21px}.fof-soc{gap:7px!important;margin-left:8px!important}}@media(max-width:340px){.fof-soc{display:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.st.on{animation:none}.reqpill::after,.pulse{animation:none}}
+</style></head>
+<body>
+<div class="pv" id="pv"><div class="r1"><span class="lab">ПРЕДПРОСМОТР</span><button data-pv="write">1 Запрос</button><button data-pv="think">2 Вопрос</button><button data-pv="offer">3 Цена и срок</button><button data-pv="wait">4 Поиск</button><button data-pv="find">5 Находка</button><button data-pv="pay">6 Оплата</button><button data-pv="paid">7 После оплаты</button><span class="sep"></span><button data-pv="none">Не нашли</button><button data-pv="nopay">Оплата не прошла</button><button data-pv="heavy">Тяжёлый поиск</button></div><div class="r2"><span id="pvx"></span><a class="pb" href="index.html">&larr; Главная</a></div></div>
+<header class="top"><a class="logo" href="index.html">Find<i>Or</i>Free</a><nav><a href="index.html#tasks">What we find</a><a href="index.html#how">How it works</a><a class="biz2" href="../../tasks/bulk.html">For business</a></nav></header>
+<main class="page"><div class="wrap grid">
+<div class="flow" id="flow">
+<div class="mrm" id="mrm"><div class="seg"><i></i><i></i><i></i><i></i><i></i><i></i></div><p><b id="m-now"></b> <span id="m-next"></span></p></div>
+
+<section class="st" id="st-write">
+<p class="kick">Your search</p>
+<h1 id="w-h">What should we find <span class="ser g">for you?</span></h1>
+<form id="wf" novalidate>
+<div class="askbox" id="wbox"><input id="wq" type="text" autocomplete="off" aria-label="What should we find for you?" placeholder="A two-room flat in Berlin under 1,400 euros"><button type="submit">Find it for me&nbsp;&rarr;</button></div>
+<div class="chips" id="wchips"><button type="button" data-t="apartment">Apartment abroad</button><button type="button" data-t="repairman">Repairman or service</button><button type="button" data-t="doctor">Doctor or lawyer</button><button type="button" data-t="part">Rare part or supplier</button><button type="button" data-t="quick">Quick answer</button></div>
+<div class="trust" id="wtrust"><span>The first find is free</span><span>No card needed now</span><span>Not found: you pay nothing</span></div>
+</form>
+<p class="after"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Press the button and we answer at once: one question, then the price and the time. You see the first find before you pay anything.</span></p>
+</section>
+
+<section class="st" id="st-think">
+<p class="kick">Your search</p>
+<h1>One moment. <span class="ser g">We are on it.</span></h1>
+<div class="reqpill" id="t-q"></div>
+<ul class="proc" id="proc"><li><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>Request received</span></li><li><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span id="t-l2">Working out the kind of search</span></li><li><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>Preparing one question for you</span></li></ul>
+</section>
+
+<section class="st" id="st-ask">
+<div class="dls"><div class="dl"><span class="ck">&#10003;</span><span class="k">Your request:</span><span class="v" data-f="q"></span><a class="chg" data-act="edit">change</a></div></div>
+<h1>Got it. <span class="ser g">One question.</span></h1>
+<p class="lead" id="a-kl">Kind of search: <b id="a-kind"></b> &nbsp;<a class="chg" id="a-kchg">not right?</a></p>
+<div class="chips" id="a-kinds" hidden><button type="button" data-t="apartment">Apartment abroad</button><button type="button" data-t="repairman">Repairman or service</button><button type="button" data-t="doctor">Doctor or lawyer</button><button type="button" data-t="part">Rare part or supplier</button><button type="button" data-t="quick">Quick answer</button><button type="button" data-t="custom">Something else</button></div>
+<div class="cardx cur"><p class="qh">So we search for exactly the right thing:</p><h2 class="qq" id="a-qq"></h2><div id="a-body"></div><a class="skip" id="a-skip">Skip this question</a></div>
+</section>
+
+<section class="st" id="st-offer">
+<div class="dls"><div class="dl"><span class="ck">&#10003;</span><span class="k">Your request:</span><span class="v" data-f="q"></span><a class="chg" data-act="edit">change</a></div><div class="dl"><span class="ck">&#10003;</span><span class="k">Kind of search:</span><span class="v" data-f="ka"></span><a class="chg" data-act="reask">change</a></div></div>
+<h1>Here is the plan <span class="ser g">for your search.</span></h1>
+<div class="heavy" id="o-heavy" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="o-heavyt"></span></div>
+<div class="ogrid"><div class="oc"><span class="ol" id="o-l1">First</span><b class="ot" id="o-t1">Free</b><p id="o-free"></p></div><div class="oc"><span class="ol" id="o-l2">Then, only if you want</span><b class="ot pr" id="o-price"></b><p id="o-paid"></p></div><div class="oc"><span class="ol" id="o-l3">First find</span><b class="ot sm" id="o-when"></b><p id="o-whenp"></p></div></div>
+<form class="cardx cur gof" id="of" novalidate><label class="l" for="oem" id="o-lab">Where should we send your first find?</label><div class="row"><input id="oem" type="email" placeholder="Your email" autocomplete="email"><button class="bigbtn" type="submit" id="o-btn">Start my free search&nbsp;&rarr;</button></div>
+<label class="agree"><input id="oag" type="checkbox"><span>I have read and agree to the <a href="../../legal.html#terms-en" target="_blank" rel="noopener">Terms</a> and the <a href="../../legal.html#refund-en" target="_blank" rel="noopener">Refund policy</a>. We use your email only to do this search and reply to you.</span></label><p class="nocard"><span>No card needed now.</span><span id="o-none"></span></p></form>
+</section>
+
+<section class="st" id="st-wait">
+<p class="kick">Search <span data-f="tok"></span> &middot; <span data-f="kn"></span></p>
+<h1>Request received. <span class="ser g">We are searching.</span></h1>
+<p class="lead"><span class="pulse"></span><span id="x-lead"></span></p>
+<div class="two" id="x-two"></div>
+<div class="plink"><span class="lbl">Your search page</span><div class="lrow"><code data-f="link"></code><button class="ghost" type="button" data-copy>Copy</button></div><p>Everything about this search lives at this link: the find, the payment and what you unlock. Save it.</p></div>
+<ol class="now3"><li><i>1</i><span>We search in the local language, in the places a local would look.</span></li><li><i>2</i><span>We check every option: is it still on offer, do the numbers match.</span></li><li><i>3</i><span id="x-n3">We put the best match on this page and email you the link.</span></li></ol>
+<div class="wgrid"><div class="ex"><img src="../../shop/img/find-1100567-m.webp" width="1170" height="832" alt="A real apartment listing we found in Prague: three rooms, 80 square metres" loading="lazy" decoding="async"><div class="cap"><b>While we search: this is what a find looks like</b>A real listing we found and checked, taken December 23. Source and address are hidden.</div></div>
+<div class="add"><div><b>Want to add something?</b><p>A must-have, a deadline, a detail you forgot. It goes straight to the person who searches.</p></div><div><div class="arow"><input id="x-add" type="text" placeholder="For example: ground floor, with a dog" aria-label="Add a detail to your request"><button class="ghost" type="button" id="x-addb">Add</button></div><p class="ok" id="x-addok">Added to your request.</p></div></div></div>
+<div style="margin-top:22px"><button class="pvbtn" type="button" data-pv="find">Предпросмотр: в жизни здесь ждут. Показать, что будет, когда находка готова &rarr;</button></div>
+</section>
+
+<section class="st" id="st-find">
+<p class="kick">Search <span data-f="tok"></span> &middot; your first find, free</p>
+<h1>We found 4 for you. <span class="ser g">Here is the best match.</span></h1>
+<p class="lead">You asked for: <b data-f="fq"></b></p>
+<div class="fcard"><div class="im" data-zoom="../../shop/img/find-1100567.jpg"><span class="tag">Real listing &middot; Prague</span><img src="../../shop/img/find-1100567-m.webp" width="1170" height="832" alt="Screenshot of a real listing: three rooms, 80 square metres, Podolí, Prague"><div class="imc">Taken December 23 &middot; click the picture to enlarge</div></div>
+<div class="fx"><h2>3+kk, 80 m&sup2;, Podolí</h2><div class="big">28 000 Kč <small>per month</small></div><ul><li>+ fees 4 000 Kč, deposit 28 000 Kč</li><li>Furnished, lift, 8 m&sup2; balcony, 5 m&sup2; cellar</li><li>Checked by us: still on offer, the numbers match</li></ul>
+<div class="hid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>You see the whole listing. Only the source and the address open after payment.</span></div>
+</div></div>
+<div class="more"><div><h3>3 more found for your request</h3><p>Shown after payment. You will be the one choosing between them.</p><div class="locks"><div class="lock"><i style="background-image:url(../../shop/img/find-385506-s.webp)"></i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Option 2</span></div><div class="lock"><i style="background-image:url(../../shop/img/find-1092980-s.webp)"></i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Option 3</span></div><div class="lock"><i style="background-image:url(../../shop/img/find-949890-s.webp)"></i><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Option 4</span></div></div></div>
+<div class="cta"><button class="bigbtn" type="button" data-act="pay">Unlock 3 more and addresses &middot; <span data-f="p19"></span></button><p class="n1">They open at once, on this page.<br>Not a fit: we refund <span data-f="p19"></span>.</p><p class="n2">Payment goes through PayPlus over a secure connection. We never see your card details. <span data-f="pn"></span></p></div></div>
+<p class="alt">This one is enough? It is yours, free. You owe us nothing.</p>
+</section>
+
+<section class="st" id="st-pay">
+<p class="kick">Search <span data-f="tok"></span> &middot; payment</p>
+<h1>Unlock 3 more <span class="ser g">and the addresses.</span></h1>
+<div class="cardx cur"><div class="sum"><div><span>All 4 options for your request, with sources and addresses</span><b data-f="p19"></b></div><div><span>If none of them fit</span><b>we refund <span data-f="p19"></span></b></div><div class="tot"><span>To pay now</span><b data-f="p19"></b></div></div>
+<p class="fine" data-f="pn"></p>
+<div class="sec"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span>Payment goes through PayPlus over a secure connection. We never see your card details.</span></div></div>
+<div class="pvnote" style="margin-top:18px"><b>Simulation.</b> In production the secure PayPlus payment page opens here.<div class="pvrow"><button class="pvbtn" type="button" data-pv="paid">Предпросмотр: оплата прошла &rarr;</button><button class="pvbtn" type="button" data-pv="nopay">Предпросмотр: оплата не прошла &rarr;</button></div></div>
+<p class="alt"><a class="chg" data-pv="find">&larr; Back to my find</a></p>
+</section>
+
+<section class="st" id="st-paid">
+<div class="okic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+<p class="kick">Search <span data-f="tok"></span> &middot; paid</p>
+<h1>Paid. <span class="ser g">Everything is open.</span></h1>
+<p class="lead">Unlocked: 4. Addresses and links to the original listings are below. You are the one choosing now.</p>
+<div class="finds" id="p-finds"></div>
+<div class="plink"><span class="lbl">Where your finds are</span><div class="lrow"><code data-f="link"></code><button class="ghost" type="button" data-copy>Copy</button><a class="ghost" id="p-tg" target="_blank" rel="noopener">To Telegram</a><a class="ghost" id="p-ml">By email</a></div><p>They are kept at your personal link. Open it from any phone whenever you need. Save it now.</p></div>
+<div class="after2"><div class="wc"><b class="t">Chosen one? We go with you</b><p>We contact the owner, arrange the viewing, check the contract and the payments, and stay until you get the keys. The full project is from <span data-f="p300"></span>.</p><a class="ghost" href="https://t.me/findorfree_inbox_bot" target="_blank" rel="noopener">Message us to arrange a viewing</a><small>A Telegram chat opens. We contact the owner and go with you.</small></div>
+<div class="wc"><b class="t">Not a fit: we refund <span data-f="p19"></span></b><p>Opened the other options and none fit: we return your money.</p><a class="ghost" href="../../legal.html#refund-en" target="_blank" rel="noopener">How refunds work</a><small>Write to support@findorfree.com with your search number <span data-f="tok"></span>.</small></div></div>
+<div class="rev"><b>Did it all work out?</b> A day later we will ask how it went. Your honest review (even a bad one) appears on our site as it is.</div>
+</section>
+
+<section class="st" id="st-nopay">
+<p class="kick">Search <span data-f="tok"></span> &middot; payment</p>
+<h1>The payment <span class="ser g">was not completed.</span></h1>
+<p class="lead">Nothing has changed. Your first find is still here, and the other options stay closed until you decide.</p>
+<div class="cardx"><div class="row" style="flex-wrap:wrap"><button class="bigbtn" type="button" data-act="pay">Try again &middot; <span data-f="p19"></span></button><button class="ghost" type="button" data-pv="find" style="padding:17px 24px;font-size:16px">Back to my find</button></div><p class="fine" style="margin-top:14px">If money left your card, write to support@findorfree.com with your search number <span data-f="tok"></span>, and we will sort it out.</p></div>
+</section>
+
+<section class="st" id="st-none">
+<p class="kick">Search <span data-f="tok"></span> &middot; result</p>
+<h1>We did not find it. <span class="ser g">You pay nothing.</span></h1>
+<p class="lead">You asked for: <b data-f="q"></b></p>
+<div class="cardx"><p style="margin:0;font-size:17px;line-height:1.55;color:#39414d">We searched in the local language and checked the options we found. None of them matched what you asked for, so we are not showing you a weak one. No card was asked for, and nothing is owed.</p><div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="bigbtn" type="button" data-act="edit">Change my request</button><a class="ghost" href="index.html" style="padding:17px 24px;font-size:16px">Back to the home page</a></div></div>
+</section>
+</div>
+
+<aside class="side"><div class="rm" id="rm"><h2 id="rmh">What happens next</h2>
+<div class="rs" data-n="1"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>You write what you need</b><span>One line is enough.</span></div></div>
+<div class="rs" data-n="2"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M10 9.2a2 2 0 1 1 3 1.6c-.6.4-1 .8-1 1.4"/><path d="M12 14.1v.1"/></svg><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>We ask one question</b><span>So we search for exactly the right thing.</span></div></div>
+<div class="rs" data-n="3"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.6" cy="8.6" r="1.4"/></svg><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>You see the price and the time</b><span>Before you pay or promise anything.</span></div></div>
+<div class="rs" data-n="4"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>We search for you</b><span>In the local language. Wait here or leave.</span></div></div>
+<div class="rs" data-n="5"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9.5" r="1.4"/></svg><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b id="r5b">You see the first find, free</b><span id="r5s">In full, except the source or contact.</span></div></div>
+<div class="rs" data-n="6"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.8"/></svg><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>You pay only if you want the rest</b><span>On this page. Then everything opens.</span></div></div>
+<div class="gb"><b>Not found? <span class="ser">You pay nothing.</span></b><p>The first find is free. Opened the rest and none fit: we refund you. <a href="../../legal.html#refund-en" target="_blank" rel="noopener">Terms and refunds</a></p></div></div></aside>
+</div></main>
+<footer><div class="wrap"><span><b>FindOrFree</b> &middot; No find, no pay. The first search is on us.</span><nav><a href="index.html">Home</a><a href="../../tasks/bulk.html">For business</a><a href="../../legal.html">Terms and refunds</a></nav></div></footer>
+<div class="lbx" id="lbx"><img alt=""></div>
+<script>(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+/* prices: the visitor in Israel sees shekels, like on the current site */
+var IL=false;try{IL=/^(he|iw)/i.test(navigator.language||"")||((Intl.DateTimeFormat().resolvedOptions().timeZone||"")==="Asia/Jerusalem")}catch(e){}
+function P(usd,ils){return IL?"\u20AA"+ils:"$"+usd}
+var P19=P(19,69),P39=P(39,139),P89=P(89,319),P300=IL?"\u20AA1,090":"$300";
+var PN=IL?"":"The payment page will show the amount in shekels (\u20AA69); your bank converts it at its own rate.";
+var EX0="A two-room flat in Berlin under 1,400 euros",EXF="A three-room flat in Prague, up to 36,000 CZK a month";
+var APT_FREE="The best match, opened in full: photos, price, conditions. Only the source and the address stay hidden until you decide.";
+var APT_NONE="Nothing found: you pay nothing. Opened the rest and none fit: we refund you.";
+/* kinds of search: every price and term here already stands on the site */
+var K={
+apartment:{n:"Apartment abroad",ph:"City, budget and number of rooms",
+ q:"What do you need from us?",a:[["opt","Just the options","I will contact the owners myself"],["full","Options and full service","Viewings, the landlord, the contract, until you get the keys"]],
+ o:{opt:{free:APT_FREE,price:P19,paid:"The rest of the options, with sources and addresses.",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."},
+    full:{free:APT_FREE,price:"from "+P300,paid:"Full service with viewings: we contact the owner, arrange the viewing, check the contract and the payments, and stay until you get the keys. Only the options, without the service: "+P19+".",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."}}},
+repairman:{n:"Repairman or service",ph:"What needs fixing, and in which city",
+ q:"When should they come?",a:[["week","This week"],["month","This month"],["norush","No rush"]],
+ o:{def:{free:"The first match: name of the service, what they do, price range and reviews. The contact stays closed until you decide.",price:P39,paid:"The direct contact and what to say to book.",when:"Usually within one working day",sp:"day",none:"If we cannot find a suitable person, you do not pay.",lead:"Your first match usually comes within one working day."}}},
+doctor:{n:"Doctor or lawyer",ph:"Which specialist, which city, which language",
+ q:"Which language should they speak?",pills:true,a:[["en","English"],["es","Spanish"],["fr","French"],["de","German"],["he","Hebrew"],["ru","Russian"],["other","Another language"]],
+ o:{def:{free:"The first match: name, specialty, languages, reviews and price level. The contact stays closed for now.",price:P39,paid:"The direct contact and how to book.",when:"Usually within one to two working days",sp:"days",none:"If we cannot find a suitable specialist, you do not pay.",lead:"Your first match usually comes within one to two working days."}}},
+part:{n:"Rare part or supplier",ph:"The exact part or product, and where you are",
+ q:"How many do you need?",a:[["one","One or a few","For myself or for one repair"],["batch","A batch","For my business, regularly or in volume"]],
+ o:{one:{heavy:"<b>This is a deep search.</b> It takes days, not minutes: we search in the language of the country where the item is made or sold, and ask sellers directly whether they have it.",free:"The first find: the item, the seller type, a real price and delivery options. The seller's contact stays closed for now.",price:P89,paid:"The seller's contact and what to ask.",when:"Usually within one to three working days",sp:"days",none:"If we cannot find it, you do not pay.",lead:"This is a deep search. Your first find usually comes within one to three working days."},
+    batch:{heavy:"<b>For a batch we work as your direct intermediary.</b> We ask the factories, compare price, minimum order and lead time, and bring you the lowest offer. It takes days, not minutes.",free:"A short comparison: the best offers side by side. Factory names stay closed until you decide to go on.",l2:"Our fee",price:"up to 5%",paid:"Included in the price you get. Samples, inspection and shipping are quoted per order.",l3:"First offers",when:"Usually within a few working days",sp:"days",none:"If we cannot beat your current price, you do not pay.",lead:"First offers usually come within a few working days."}}},
+quick:{n:"Quick answer",ph:"Your question, as precisely as you can",
+ q:"Which country or city is it about?",input:"London, New York, Berlin, Tokyo",a:[["any","It does not depend on the place"]],
+ o:{def:{free:"A first look: you see what kind of answer you will get before paying.",price:P19,paid:"The full answer: short, precise, with the sources.",when:"Usually within a few hours",sp:"hours",none:"If we cannot find a reliable answer, you do not pay.",lead:"Your answer usually comes within a few hours."}}},
+custom:{n:"Something else",ph:"Describe it in your own words",
+ o:{def:{heavy:"<b>Your request does not fit one of our usual kinds,</b> so we will not guess a price. A person reads it and answers you.",t1:"We read it ourselves",free:"We email you the price and the time. Nothing is charged for that.",l2:"Our prices, for scale",price:"from "+P19,paid:"Quick find "+P19+", standard search "+P39+", deep research "+P89+", projects from "+P300+" by written quote.",l3:"First find",when:"Free in every case",whenp:"You see it before you pay anything.",sp:"custom",none:"Nothing found: you pay nothing.",lab:"Where should we send the price and the time?",btn:"Send my request",lead:"We are reading your request. We will email you the price and the time before you pay anything."}}}
+};
+var WP={hours:"You can wait on this page or leave. We email you the link either way.",day:"No need to wait on this page. We email you as soon as it is ready.",days:"No need to wait on this page. We write to you as soon as there are results."};
+/* the real finds shown as the example (the same four that stand on the site) */
+var F=[{id:"1100567",slug:"nabidka-pronajem-bytu-jeremenkova-praha",disp:"3+kk",m2:80,rent:28000,fee:4000,dep:28000,loc:"Podol\u00ed",addr:"Jeremenkova, Praha-Podol\u00ed",ex:"Furnished, lift, 8 m\u00b2 balcony, 5 m\u00b2 cellar"},
+{id:"385506",slug:"nabidka-pronajem-bytu-zahrebska-praha-2",disp:"3+kk",m2:96,rent:29000,fee:1500,dep:29000,loc:"Vinohrady",addr:"Z\u00e1h\u0159ebsk\u00e1, Praha-Vinohrady",ex:"Renovated, kitchen with appliances, unfurnished, no lift; electricity and gas go on your own contract"},
+{id:"1092980",slug:"nabidka-pronajem-bytu-sokolovska-praha",disp:"3+kk",m2:71,rent:33400,fee:4000,dep:68000,loc:"Karl\u00edn",addr:"Sokolovsk\u00e1, Praha-Karl\u00edn",ex:"4 m\u00b2 terrace, after renovation"},
+{id:"949890",slug:"nabidka-pronajem-bytu-cernomorska-hlavni-mesto-praha",disp:"3+1",m2:105,rent:36000,fee:6000,dep:40000,loc:"Vr\u0161ovice",addr:"\u010cernomo\u0159sk\u00e1, Praha-Vr\u0161ovice",ex:"Furnished, lift, parking, 5 m\u00b2 balcony"}];
+function kc(n){return n.toLocaleString("en-US").replace(/,/g,"\u00a0")+"\u00a0K\u010d"}
+
+var S={q:"",t:"",k:"",a:"",al:"",em:"",tok:"",st:"write"},timers=[],heavyDemo=false;
+function save(){try{sessionStorage.setItem("fofS",JSON.stringify(S))}catch(e){}}
+function clr(){timers.forEach(clearTimeout);timers=[]}
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function guess(q){q=" "+q.toLowerCase()+" ";
+ var R=[["doctor",/\b(doctors?|dentists?|lawyers?|notar(y|ies)|attorneys?|clinics?|therapists?|pediatricians?|paediatricians?|psychologists?|psychiatrists?|gyn(a)?ecologists?|dermatologists?|accountants?|surgeons?|vets?)\b|врач|стоматолог|юрист|нотариус|адвокат|רופא|עורך/],
+ ["repairman",/\b(plumbers?|electricians?|repairs?|repairman|fix|handyman|mechanics?|cleaners?|cleaning|locksmiths?|movers?|install(er|ation)?|painters?|carpenters?)\b|мастер|сантехник|электрик|ремонт|грузчик|уборк/],
+ ["part",/\b(parts?|spare|seals?|suppliers?|factory|factories|manufacturers?|wholesale|oem|discontinued|gaskets?)\b|запчаст|детал|поставщик|завод/],
+ ["apartment",/\b(flats?|apartments?|studio|rooms?|rent|rental|house|loft|condo|wohnung|piso|alquiler|appartement)\b|квартир|аренд|жиль|комнат|דירה/]];
+ for(var i=0;i<R.length;i++)if(R[i][1].test(q))return R[i][0];return ""}
+function offer(){var k=K[S.k]||K.apartment,o=k.o;return o[S.a]||o.def||o[Object.keys(o)[0]]}
+function tok(){if(!S.tok){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",t="";for(var i=0;i<6;i++)t+=c.charAt(Math.floor(Math.random()*c.length));S.tok="FF-"+t}return S.tok}
+function plink(){return (LIVE?location.origin+"/search/":location.origin+location.pathname)+"#"+tok()}
+var LIVE=/(^|\.)findorfree\.com$/.test(location.hostname);
+function fill(){var kn=(K[S.k]||{}).n||"",ka=kn+(S.al?" \u00b7 "+S.al:"");
+ var m={q:S.q,ka:ka,kn:kn,tok:S.tok||"",link:"findorfree.com/search/#"+(S.tok||""),fq:EXF,p19:P19,p300:P300,pn:PN};
+ $$("[data-f]").forEach(function(e){var v=m[e.dataset.f];if(v!==undefined)e.textContent=v})}
+
+/* roadmap: what happens next */
+var RN={write:1,think:2,ask:2,offer:3,wait:4,find:5,none:5,pay:6,nopay:6,paid:7};
+var RT=["You write what you need","We ask one question","You see the price and the time","We search for you","You see the first find, free","You pay only if you want the rest"];
+function road(st){var n=RN[st]||1;
+ $$("#rm .rs").forEach(function(e){var i=+e.dataset.n;e.className="rs "+(i<n?"done":i===n?"now":"next")});
+ var none=st==="none";$("#r5b").textContent=none?"Nothing found this time":RT[4];$("#r5s").textContent=none?"You pay nothing.":"In full, except the source or contact.";$("#rmh").textContent=n>6?"All six steps are done":"What happens next";
+ if(none)$('#rm .rs[data-n="6"]').className="rs off";
+ $$("#mrm .seg i").forEach(function(e,i){e.className=i+1<n?"d":i+1===n?"n":""});
+ $("#m-now").textContent=n>6?"All six steps are done.":none?"Nothing found this time. You pay nothing.":"Step "+n+" of 6: "+RT[n-1].charAt(0).toLowerCase()+RT[n-1].slice(1)+".";
+ $("#m-next").textContent=n<6&&!none?"Next: "+RT[n].charAt(0).toLowerCase()+RT[n].slice(1)+".":""}
+
+/* preview bar (Russian, for the owner) */
+var PVX={write:"<b>Человек пришёл на поиск без запроса</b> (например, нажал карточку темы на главной). Он пишет запрос. Справа весь путь виден заранее, окошками.",
+think:"<b>Сразу после отправки запроса:</b> две секунды видимой обработки. Человек видит, что ему уже отвечают, и не уходит.",
+ask:"<b>Страница ответила:</b> поняла, что это за поиск, и задаёт один уточняющий вопрос. Ответ в одно нажатие.",
+offer:"<b>Цена и срок до всякой оплаты:</b> что человек получит бесплатно, что и за сколько потом, когда будет готово. Только теперь просим почту.",
+heavy:"<b>Тяжёлый поиск (редкая деталь):</b> страница сразу говорит, что это дни, а не минуты, и называет цену. Ждать на странице не предлагает.",
+wait:"<b>Заявка принята</b> (в предпросмотре ничего не отправляется). Человек видит срок, знает, ждать или уходить, и получает личную ссылку на свой поиск.",
+find:"<b>Находка готова:</b> первая открыта целиком и бесплатно, остальные и адреса закрыты. Пример настоящий: наши четыре квартиры в Праге.",
+pay:"<b>Оплата.</b> На сайте здесь откроется защищённая страница PayPlus. В предпросмотре её заменяют две жёлтые кнопки.",
+paid:"<b>После оплаты:</b> всё открыто, адреса и ссылки на объявления, личная ссылка, что делать дальше и как вернуть деньги.",
+nopay:"<b>Оплата не прошла:</b> человек ничего не потерял, находка на месте, можно попробовать ещё раз.",
+none:"<b>Ничего не нашли:</b> человек не платит и может изменить запрос."};
+var PVB={write:"write",think:"think",ask:"think",offer:"offer",wait:"wait",find:"find",pay:"pay",paid:"paid",none:"none",nopay:"nopay"};
+function pvh(){document.documentElement.style.setProperty("--pvh",$("#pv").offsetHeight+"px")}
+function bar(st){var key=st==="offer"&&heavyDemo?"heavy":st,b=key==="heavy"?"heavy":PVB[st];
+ $$("#pv [data-pv]").forEach(function(e){e.classList.toggle("on",e.dataset.pv===b)});
+ $("#pvx").innerHTML="Сейчас на экране. "+(PVX[key]||"");pvh()}
+
+/* states */
+function go(st,keep){clr();S.st=st;save();
+ $$(".st").forEach(function(e){e.classList.toggle("on",e.id==="st-"+st)});
+ fill();road(st);bar(st);
+ if(st==="write")rWrite(keep);else if(st==="think")rThink();else if(st==="ask")rAsk();else if(st==="offer")rOffer();else if(st==="wait")rWait();else if(st==="paid")rPaid();
+ try{window.scrollTo({top:0,behavior:"instant"})}catch(e){window.scrollTo(0,0)}
+ if(location.search)try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
+
+function rWrite(keep){var k=S.t&&K[S.t]?S.t:"";
+ $$("#wchips button").forEach(function(b){b.classList.toggle("on",b.dataset.t===k)});
+ $("#w-h").innerHTML=k?esc(K[k].n)+'. <span class="ser g">What exactly?</span>':'What should we find <span class="ser g">for you?</span>';
+ $("#wq").placeholder=k?K[k].ph:EX0;$("#wq").value=keep?S.q:"";$("#wbox").style.borderColor="";
+ setTimeout(function(){try{$("#wq").focus({preventScroll:true})}catch(e){}},350)}
+$$("#wchips button").forEach(function(b){b.addEventListener("click",function(){S.t=S.t===b.dataset.t?"":b.dataset.t;var v=$("#wq").value;rWrite(true);$("#wq").value=v;save()})});
+$("#wf").addEventListener("submit",function(e){e.preventDefault();var v=$("#wq").value.trim();if(v.length<3){$("#wq").focus();$("#wbox").style.borderColor="#ff7a59";return}
+ S.q=v;S.k="";S.a="";S.al="";heavyDemo=false;go("think")});
+
+function rThink(){var li=$$("#proc li"),red=false;try{red=matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){}
+ $("#t-q").textContent=S.q;li.forEach(function(x){x.className=""});$("#t-l2").textContent="Working out the kind of search";
+ S.k=(S.t&&K[S.t]?S.t:guess(S.q))||"other";save();
+ function kind(){$("#t-l2").innerHTML=S.k==="other"?"Kind of search: <b>we will ask you</b>":"Kind of search: <b>"+esc(K[S.k].n)+"</b>"}
+ if(red){li.forEach(function(x){x.className="ok"});kind();later(function(){go("ask")},500);return}
+ li[0].className="run";
+ later(function(){li[0].className="ok";li[1].className="run"},520);
+ later(function(){li[1].className="ok";kind();li[2].className="run"},1250);
+ later(function(){li[2].className="ok"},1950);
+ later(function(){go("ask")},2350)}
+
+function pick(key,label){S.a=key;S.al=label;heavyDemo=false;go("offer")}
+function rAsk(){var k=S.k,body=$("#a-body"),h="";$("#a-kinds").hidden=true;$("#a-skip").style.display="";
+ if(k==="other"||!K[k]||k==="custom"){
+  $("#a-kl").innerHTML="We could not tell the kind of search from your words alone.";
+  $("#a-qq").textContent="Which is closest to what you need?";
+  h='<div class="opts pills">'+["apartment","repairman","doctor","part","quick"].map(function(x){return '<button class="opt" type="button" data-k="'+x+'">'+esc(K[x].n)+"</button>"}).join("")+'<button class="opt" type="button" data-k="custom">None of these</button></div>';
+  body.innerHTML=h;$("#a-skip").style.display="none";
+  $$(".opt",body).forEach(function(b){b.addEventListener("click",function(){setKind(b.dataset.k,true)})});return}
+ var d=K[k];
+ $("#a-kl").innerHTML='Kind of search: <b>'+esc(d.n)+'</b> &nbsp;<a class="chg" id="a-kchg">not right?</a>';
+ $("#a-kchg").addEventListener("click",function(){var c=$("#a-kinds");c.hidden=!c.hidden;$$("button",c).forEach(function(b){b.classList.toggle("on",b.dataset.t===S.k)})});
+ $("#a-qq").textContent=d.q;
+ if(d.input){h='<div class="qin"><input id="a-in" type="text" placeholder="'+esc(d.input)+'" aria-label="'+esc(d.q)+'"><button class="bigbtn" type="button" id="a-go">Continue&nbsp;&rarr;</button></div><div class="opts pills" style="margin-top:12px">'+d.a.map(function(x){return '<button class="opt" type="button" data-a="'+x[0]+'">'+esc(x[1])+"</button>"}).join("")+"</div>"}
+ else{h='<div class="opts'+(d.pills?" pills":d.a.length===3?" c3":"")+'">'+d.a.map(function(x){return '<button class="opt" type="button" data-a="'+x[0]+'">'+esc(x[1])+(x[2]?"<small>"+esc(x[2])+"</small>":"")+"</button>"}).join("")+"</div>"}
+ body.innerHTML=h;
+ $$(".opt",body).forEach(function(b){b.addEventListener("click",function(){var x=d.a.filter(function(y){return y[0]===b.dataset.a})[0];b.classList.add("on");pick(x[0],x[1])})});
+ if(d.input){var f=function(){var v=$("#a-in").value.trim();if(!v){$("#a-in").focus();return}pick("def",v)};$("#a-go").addEventListener("click",f);$("#a-in").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();f()}})}}
+function setKind(k,direct){S.k=k;S.a="";S.al="";save();if(k==="custom"){pick("def","");return}if(direct){var d=K[k];pick(d.a&&!d.input&&!d.pills&&d.a[0][2]?d.a[0][0]:"def","");return}rAsk();fill()}
+$$("#a-kinds button").forEach(function(b){b.addEventListener("click",function(){setKind(b.dataset.t,false)})});
+$("#a-skip").addEventListener("click",function(){var d=K[S.k];pick(d&&d.a&&!d.input&&!d.pills&&d.a[0][2]?d.a[0][0]:"def","")});
+
+function rOffer(){var o=offer();
+ $("#o-heavy").hidden=!o.heavy;$("#o-heavyt").innerHTML=o.heavy||"";
+ $("#o-l1").textContent=o.l1||"First";$("#o-t1").textContent=o.t1||"Free";$("#o-t1").className="ot"+(o.t1?" sm":"");$("#o-free").textContent=o.free;
+ $("#o-l2").textContent=o.l2||"Then, only if you want";$("#o-price").textContent=o.price;$("#o-paid").textContent=o.paid;
+ $("#o-l3").textContent=o.l3||"Ready";$("#o-when").textContent=o.when;$("#o-whenp").textContent=o.whenp||WP[o.sp]||"";
+ $("#o-none").textContent=o.none;$("#o-lab").textContent=o.lab||"Where should we send your first find?";
+ var b=$("#o-btn");b.disabled=false;b.innerHTML=esc(o.btn||"Start my free search")+"&nbsp;&rarr;";
+ $("#oem").value=S.em||"";$("#oem").style.borderColor="";$("#oag").closest("label").style.outline=""}
+$("#of").addEventListener("submit",function(e){e.preventDefault();var em=$("#oem"),ag=$("#oag");
+ if(!/\S+@\S+\.\S+/.test(em.value)){em.focus();em.style.borderColor="#ff7a59";return}
+ if(!ag.checked){ag.closest("label").style.outline="2px solid #ff7a59";ag.closest("label").style.outlineOffset="6px";ag.closest("label").style.borderRadius="8px";return}
+ S.em=em.value.trim();var b=$("#o-btn");b.disabled=true;b.textContent="Sending\u2026";tok();save();
+ /* preview: nothing is sent anywhere. On the site the request goes to us by the same two channels as today. */
+ later(function(){go("wait")},900)});
+
+var IC={mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>',
+stay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'};
+function rWait(){var o=offer(),em=S.em?"<b>"+esc(S.em)+"</b>":"your email",two=$("#x-two");
+ $("#x-lead").textContent=o.lead||"";
+ if(o.sp==="hours"){two.className="two";two.innerHTML='<div class="wc"><span class="ic">'+IC.stay+'</span><div><b class="t">Stay if you like</b><p>Keep this page open. Your answer appears here by itself.</p></div></div><div class="wc"><span class="ic">'+IC.mail+'</span><div><b class="t">Or leave</b><p>Close the page. We email the link to '+em+' as soon as it is ready.</p></div></div>'}
+ else{two.className="two one";two.innerHTML='<div class="wc"><span class="ic">'+IC.mail+'</span><div><b class="t">You do not need to wait here</b><p>'+(o.sp==="custom"?"We will write to "+em+" with the price and the time.":"We will write to "+em+" as soon as "+(o.sp==="days"?"there are results":"your first find is ready")+".")+' This page stays yours: open it any time with the link below.</p></div></div>'}
+ $("#x-n3").textContent=o.sp==="custom"?"We email you the price and the time, then put the best match on this page.":"We put the best match on this page and email you the link.";
+ $("#x-addok").style.display="none";$("#x-add").value=""}
+$("#x-addb").addEventListener("click",function(){var i=$("#x-add");if(!i.value.trim()){i.focus();return}i.value="";$("#x-addok").style.display="block"});
+
+function rPaid(){$("#p-finds").innerHTML=F.map(function(o,i){var u="https://www.bezrealitky.cz/nemovitosti-byty-domy/"+o.id+"-"+o.slug;
+ return '<div class="fo"><img src="../../shop/img/find-'+o.id+'-s.webp" width="640" height="455" alt="Screenshot of the listing, option '+(i+1)+'" data-zoom="../../shop/img/find-'+o.id+'.jpg" loading="lazy" decoding="async"><div class="in"><span class="n">Option '+(i+1)+" &middot; "+o.loc+'</span><div class="a">'+IC.pin+"<span>"+o.addr+'</span></div><div class="ch"><i>'+kc(o.rent)+" per month</i><i>+ fees "+kc(o.fee)+"</i><i>deposit "+kc(o.dep)+'</i></div><div class="d">'+o.disp+", "+o.m2+" m\u00b2. "+o.ex+'.</div><a class="lk" href="'+u+'" target="_blank" rel="noopener">Open the listing on the site &rarr;</a><span class="dt">Listing data as of December 23</span></div></div>'}).join("");
+ var u=plink();$("#p-tg").href="https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent("My FindOrFree find");$("#p-ml").href="mailto:?subject="+encodeURIComponent("My FindOrFree find")+"&body="+encodeURIComponent(u)}
+
+/* shared actions */
+document.addEventListener("click",function(e){var t=e.target.closest("[data-act],[data-copy],[data-zoom],[data-pv]");if(!t)return;
+ if(t.dataset.act==="edit"){go("write",true);return}
+ if(t.dataset.act==="reask"){S.a="";S.al="";go("ask");return}
+ if(t.dataset.act==="pay"){go("pay");return}
+ if(t.hasAttribute("data-copy")){var u=plink(),done=function(){t.textContent="Copied"};
+  (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(function(){var a=document.createElement("textarea");a.value=u;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}a.remove()}).then(done,done);return}
+ if(t.dataset.zoom){var l=$("#lbx");l.querySelector("img").src=t.dataset.zoom;l.classList.add("on");return}
+ if(t.dataset.pv){pv(t.dataset.pv)}});
+$("#lbx").addEventListener("click",function(){this.classList.remove("on")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("#lbx").classList.remove("on")});
+
+/* preview jumps */
+function ensure(){if(!S.q)S.q=EX0;if(!S.k||S.k==="other"||!K[S.k])S.k=(S.t&&K[S.t]?S.t:guess(S.q))||"apartment";
+ if(!S.a){var d=K[S.k];if(d.a&&!d.input&&!d.pills&&d.a[0][2]){S.a=d.a[0][0];S.al=d.a[0][1]}else S.a="def"}}
+function pv(n){clr();heavyDemo=false;
+ if(n==="write"){S.q="";S.t="";S.k="";S.a="";S.al="";go("write");return}
+ if(n==="think"){if(!S.q)S.q=EX0;S.k="";S.a="";S.al="";go("think");return}
+ if(n==="heavy"){S.q="A door seal for a 1987 Mercedes W124";S.t="";S.k="part";S.a="one";S.al="One or a few";heavyDemo=true;go("offer");return}
+ ensure();if(n!=="offer")tok();go(n)}
+
+/* start */
+(function(){var hq=null,sv=null,sp=new URLSearchParams(location.search),h=location.hash;
+ try{hq=JSON.parse(sessionStorage.getItem("fofQ")||"null");sessionStorage.removeItem("fofQ")}catch(e){}
+ try{sv=JSON.parse(sessionStorage.getItem("fofS")||"null")}catch(e){}
+ if(!hq&&/^#q=/.test(h)){try{var hp=new URLSearchParams(h.slice(1));hq={q:hp.get("q")||"",t:hp.get("t")||""};history.replaceState(null,"",location.pathname)}catch(e){}}
+ pvh();window.addEventListener("resize",pvh);
+ if(hq&&hq.q){S.q=String(hq.q).slice(0,400);S.t=K[hq.t]?hq.t:"";go("think");return}
+ if(sp.get("s")&&(PVX[sp.get("s")]||sp.get("s")==="heavy")){if(sv&&sv.q)S=sv;pv(sp.get("s"));return}
+ if(sp.get("t")&&K[sp.get("t")]&&sp.get("t")!=="custom"){S.t=sp.get("t");go("write");return}
+ if(sv&&sv.st&&document.getElementById("st-"+sv.st)){S=sv;go(S.st==="think"?"ask":S.st,true);return}
+ if(/^#FF-[A-Z0-9]{6}$/.test(h)){S.tok=h.slice(1);ensure();go("wait");return}
+ go("write")})();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(pvh);
+})();
+</script>
+<script src="../../social-top.js" defer></script>
+</body></html>
