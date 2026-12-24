@@ -322,7 +322,7 @@ var F=[{id:"1100567",slug:"nabidka-pronajem-bytu-jeremenkova-praha",disp:"3+kk",
 function kc(n){return n.toLocaleString("en-US").replace(/,/g,"\u00a0")+"\u00a0K\u010d"}
 
 var S={q:"",t:"",k:"",a:"",al:"",em:"",tok:"",st:"write"},timers=[],heavyDemo=false;
-function save(){try{sessionStorage.setItem("fofS",JSON.stringify(S))}catch(e){}}
+function save(){try{sessionStorage.setItem("fofS",JSON.stringify(S))}catch(e){}try{history.replaceState({fof:1,S:S,h:heavyDemo},"",location.pathname+location.hash)}catch(e){}}
 function clr(){timers.forEach(clearTimeout);timers=[]}
 function later(f,ms){timers.push(setTimeout(f,ms))}
 function guess(q){q=" "+q.toLowerCase()+" ";
@@ -369,12 +369,17 @@ function bar(st){var key=st==="offer"&&heavyDemo?"heavy":st,b=key==="heavy"?"hea
  $("#pvx").innerHTML="Сейчас на экране. "+(PVX[key]||"");pvh()}
 
 /* states */
-function go(st,keep){clr();S.st=st;save();
+/* the browser's Back and Forward buttons walk the steps of this page */
+var first=true;
+function hist(prev,st,mode){if(!mode)mode=first||prev===st||(prev==="think"&&st==="ask")||(prev==="pay"&&(st==="paid"||st==="nopay"))?"replace":"push";
+ first=false;if(mode==="push")try{history.pushState({fof:1,S:S,h:heavyDemo},"",location.pathname+location.hash)}catch(e){}}
+function go(st,keep,mode){clr();var prev=S.st;S.st=st;hist(prev,st,mode);save();
  $$(".st").forEach(function(e){e.classList.toggle("on",e.id==="st-"+st)});
  fill();road(st);bar(st);
  if(st==="write")rWrite(keep);else if(st==="think")rThink();else if(st==="ask")rAsk();else if(st==="offer")rOffer();else if(st==="wait")rWait();else if(st==="paid")rPaid();
- try{window.scrollTo({top:0,behavior:"instant"})}catch(e){window.scrollTo(0,0)}
- if(location.search)try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}}
+ try{window.scrollTo({top:0,behavior:"instant"})}catch(e){window.scrollTo(0,0)}}
+window.addEventListener("popstate",function(e){var d=e.state;if(!d||!d.fof||!d.S)return;S=d.S;heavyDemo=!!d.h;go(S.st==="think"?"ask":S.st,true,"pop")});
+try{history.scrollRestoration="manual"}catch(e){}
 
 function rWrite(keep){var k=S.t&&K[S.t]?S.t:"";
  $$("#wchips button").forEach(function(b){b.classList.toggle("on",b.dataset.t===k)});
@@ -383,7 +388,7 @@ function rWrite(keep){var k=S.t&&K[S.t]?S.t:"";
  setTimeout(function(){try{$("#wq").focus({preventScroll:true})}catch(e){}},350)}
 $$("#wchips button").forEach(function(b){b.addEventListener("click",function(){S.t=S.t===b.dataset.t?"":b.dataset.t;var v=$("#wq").value;rWrite(true);$("#wq").value=v;save()})});
 $("#wf").addEventListener("submit",function(e){e.preventDefault();var v=$("#wq").value.trim();if(v.length<3){$("#wq").focus();$("#wbox").style.borderColor="#ff7a59";return}
- S.q=v;S.k="";S.a="";S.al="";heavyDemo=false;go("think")});
+ S.q=v;save();S.k="";S.a="";S.al="";heavyDemo=false;go("think")});
 
 function rThink(){var li=$$("#proc li"),red=false;try{red=matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){}
  $("#t-q").textContent=S.q;li.forEach(function(x){x.className=""});$("#t-l2").textContent="Working out the kind of search";
