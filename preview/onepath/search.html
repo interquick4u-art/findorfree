@@ -54,7 +54,7 @@ main.page{padding:calc(var(--pvh) + 72px + 30px) 0 90px;min-height:100vh}
 
 /* 2 think */
 .reqpill{position:relative;background:#fff;border:2px solid var(--b);border-radius:28px;padding:20px 30px;font:500 20px/1.35 Inter,sans-serif;box-shadow:0 24px 60px -28px rgba(var(--sh),.55);overflow:hidden;margin-top:24px}
-.reqpill span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere}.reqpill::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:38%;background:linear-gradient(90deg,transparent,var(--g),transparent);animation:sweep 1.15s linear infinite}
+.reqpill span{text-align:left;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere}.reqpill::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:38%;background:linear-gradient(90deg,transparent,var(--g),transparent);animation:sweep 1.15s linear infinite}
 @keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(270%)}}
 .proc{list-style:none;margin:26px 0 0;padding:0 0 0 6px;display:grid;gap:14px}
 .proc li{display:flex;align-items:center;gap:14px;font-size:18px;color:#a3a9b3;transition:color .3s}
@@ -67,7 +67,7 @@ main.page{padding:calc(var(--pvh) + 72px + 30px) 0 90px;min-height:100vh}
 .dls{margin:0 0 14px;border-top:1px solid #ece7dd}
 .dl{display:flex;gap:12px;align-items:baseline;font-size:15.5px;color:var(--mut);padding:9px 0;border-bottom:1px solid #ece7dd}
 .dl .ck{flex:none;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--g);display:grid;place-items:center;font-size:12px;font-weight:800;align-self:center}
-.dl .k{flex:none}.dl .v{flex:1;min-width:0;color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl .k{flex:none}.dl .v{flex:1;min-width:0;text-align:left;color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 /* 3 ask */
 .qh{margin:0 0 6px;color:var(--mut);font-size:15.5px}.qq{font-size:clamp(22px,2vw,28px);line-height:1.15}
@@ -78,7 +78,7 @@ main.page{padding:calc(var(--pvh) + 72px + 30px) 0 90px;min-height:100vh}
 .qin{display:flex;gap:10px;margin-top:18px}.qin input,.row input[type=email],.add input{flex:1;min-width:0;font:500 17.5px Inter,sans-serif;padding:15px 20px;border:1.5px solid #d9d4c9;border-radius:999px;background:var(--bg);color:var(--ink)}
 .qin input:focus,.row input[type=email]:focus,.add input:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px rgba(var(--sh),.12)}
 .skip{display:inline-block;margin-top:12px;border:0;background:none;padding:4px 0;font:400 14.5px Inter,sans-serif;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.told{display:inline-block;background:var(--soft);color:#12403b;border-radius:999px;padding:5px 13px;margin:0 8px 4px 0;font-size:14.5px}.om{display:inline-block;white-space:nowrap}.told b{color:#0b4f49}.err{margin:10px 0 0;color:#b3401c;font-weight:600;font-size:14.5px}.err:empty{display:none}.agree.miss{outline:2px solid #ff7a59;outline-offset:6px;border-radius:8px}
+.nar{display:none}.told{display:inline-block;background:var(--soft);color:#12403b;border-radius:999px;padding:5px 13px;margin:0 8px 4px 0;font-size:14.5px}.om{display:inline-block;white-space:nowrap}.told b{color:#0b4f49}.err{margin:10px 0 0;color:#b3401c;font-weight:600;font-size:14.5px}.err:empty{display:none}.agree.miss{outline:2px solid #ff7a59;outline-offset:6px;border-radius:8px}
 
 /* 4 offer */
 .heavy{margin-top:18px;padding:16px 20px;border-radius:18px;background:#0F1D22;color:#e8eef0;font-size:16px;line-height:1.5;display:flex;gap:14px;align-items:flex-start}
@@ -178,7 +178,7 @@ main.page{padding:calc(var(--pvh) + 72px + 30px) 0 90px;min-height:100vh}
 @media(max-width:700px){header.top{padding:0 18px}header.top .logo{font-size:23px}header.top nav a:not(.biz2){display:none}header.top nav a.biz2{margin-left:8px;font-size:13px;padding:7px 12px;white-space:nowrap}.pv .r1{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.pv .r1::-webkit-scrollbar{display:none}.pv .lab{position:sticky;left:0}.wrap{padding:0 18px}.dl .k{display:none}
 /* on a phone: the question with its answers, then the plan with the email line and the button, each on the first screen */
 #st-ask .dls{margin-bottom:10px}#st-ask .dl{padding:5px 0;font-size:15px}#st-ask h1{font-size:min(7.6vw,34px)}#st-ask .lead{font-size:16px;margin-top:6px}#st-ask .cardx{margin-top:12px;padding:16px 16px 14px;border-radius:24px}#st-ask .opts{margin-top:14px;gap:10px}#st-ask .opts.pills{gap:8px}#st-ask .opts.pills .opt{padding:10px 15px;font-size:15px}
-main.page{padding-top:calc(var(--pvh) + 72px + 12px)}.mrm{margin-bottom:14px}.mrm p{margin-top:8px;font-size:13.5px}.flow:has(#st-offer.on) #m-next{display:none}.lg{display:none}
+main.page{padding-top:calc(var(--pvh) + 72px + 12px)}.mrm{margin-bottom:14px}.mrm p{margin-top:8px;font-size:13.5px}.flow:has(#st-offer.on) #m-next{display:none}.lg{display:none}.nar{display:inline}
 #st-offer .dls{margin-bottom:10px}#st-offer .dl{padding:5px 0;font-size:15px}#st-offer h1{font-size:min(6.35vw,32px);white-space:nowrap}
 #st-offer .heavy{margin-top:10px;padding:10px 14px;font-size:14px;line-height:1.4;gap:10px;border-radius:16px}#st-offer .heavy svg{width:19px;height:19px}
 #st-offer .ogrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:12px;border-radius:22px}#st-offer .oc{padding:11px 14px 12px;border-bottom:0}#st-offer .oc:first-child{border-right:1px solid #ece7dd}
@@ -200,7 +200,7 @@ main.page{padding-top:calc(var(--pvh) + 72px + 12px)}.mrm{margin-bottom:14px}.mr
 <p class="kick">Your search</p>
 <h1 id="w-h">What should we find <span class="ser g">for you?</span></h1>
 <form id="wf" novalidate>
-<div class="askbox" id="wbox"><input id="wq" type="text" autocomplete="off" aria-label="What should we find for you?" placeholder="A two-room flat in Berlin under 1,400 euros"><button type="submit">Find it for me&nbsp;&rarr;</button></div>
+<div class="askbox" id="wbox"><input id="wq" type="text" dir="auto" autocomplete="off" aria-label="What should we find for you?" placeholder="A two-room flat in Berlin under 1,400 euros"><button type="submit">Find it for me&nbsp;&rarr;</button></div>
 <div class="chips" id="wchips"><button type="button" data-t="apartment">Apartment abroad</button><button type="button" data-t="repairman">Repairman or service</button><button type="button" data-t="doctor">Doctor or lawyer</button><button type="button" data-t="part">Rare part or supplier</button><button type="button" data-t="quick">Quick answer</button></div>
 <div class="trust" id="wtrust"><span>The first find is free</span><span>No card needed now</span><span>Not found: you pay nothing</span></div>
 </form>
@@ -210,12 +210,12 @@ main.page{padding-top:calc(var(--pvh) + 72px + 12px)}.mrm{margin-bottom:14px}.mr
 <section class="st" id="st-think">
 <p class="kick">Your search</p>
 <h1>One moment. <span class="ser g">We are on it.</span></h1>
-<div class="reqpill"><span id="t-q"></span></div>
+<div class="reqpill"><span id="t-q" dir="auto"></span></div>
 <ul class="proc" id="proc"><li><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>Reading your request</span></li><li><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span id="t-l2">Working out the kind of search</span></li><li><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>Preparing one question for you</span></li></ul>
 </section>
 
 <section class="st" id="st-ask">
-<div class="dls"><div class="dl"><span class="ck">&#10003;</span><span class="k">Your request:</span><span class="v" data-f="q"></span><button type="button" class="chg" data-act="edit" aria-label="Change your request">change</button></div></div>
+<div class="dls"><div class="dl"><span class="ck">&#10003;</span><span class="k">Your request:</span><span class="v" dir="auto" data-f="q"></span><button type="button" class="chg" data-act="edit" aria-label="Change your request">change</button></div></div>
 <h1>Got it. <span class="ser g">One question.</span></h1>
 <p class="lead" id="a-kl"></p>
 <div class="chips" id="a-kinds" hidden><button type="button" data-t="apartment">Apartment abroad</button><button type="button" data-t="repairman">Repairman or service</button><button type="button" data-t="doctor">Doctor or lawyer</button><button type="button" data-t="part">Rare part or supplier</button><button type="button" data-t="quick">Quick answer</button><button type="button" data-t="custom">Something else</button></div>
@@ -223,7 +223,7 @@ main.page{padding-top:calc(var(--pvh) + 72px + 12px)}.mrm{margin-bottom:14px}.mr
 </section>
 
 <section class="st" id="st-offer">
-<div class="dls"><div class="dl"><span class="ck">&#10003;</span><span class="k">Your request:</span><span class="v" data-f="q"></span><button type="button" class="chg" data-act="edit" aria-label="Change your request">change</button></div><div class="dl"><span class="ck">&#10003;</span><span class="k">Kind of search:</span><span class="v" data-f="ka"></span><button type="button" class="chg" data-act="reask" aria-label="Change the kind of search">change</button></div></div>
+<div class="dls"><div class="dl"><span class="ck">&#10003;</span><span class="k">Your request:</span><span class="v" dir="auto" data-f="q"></span><button type="button" class="chg" data-act="edit" aria-label="Change your request">change</button></div><div class="dl"><span class="ck">&#10003;</span><span class="k">Kind of search:</span><span class="v" data-f="ka"></span><button type="button" class="chg" data-act="reask" aria-label="Change the kind of search">change</button></div></div>
 <h1>Here is the plan <span class="ser g">for your search.</span></h1>
 <div class="heavy" id="o-heavy" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="o-heavyt"></span></div>
 <div class="ogrid"><div class="oc"><span class="ol" id="o-l1">First</span><b class="ot" id="o-t1">Free</b><p id="o-free"></p></div><div class="oc"><span class="ol" id="o-l2">Then, only if you want</span><b class="ot pr" id="o-price"></b><p id="o-paid"></p></div><div class="oc"><span class="ol" id="o-l3">First find</span><b class="ot sm" id="o-when"></b><p id="o-whenp"></p></div></div>
@@ -290,7 +290,7 @@ main.page{padding-top:calc(var(--pvh) + 72px + 12px)}.mrm{margin-bottom:14px}.mr
 <section class="st" id="st-none">
 <p class="kick">Search <span data-f="tok"></span> &middot; result</p>
 <h1>We did not find it. <span class="ser g">You pay nothing.</span></h1>
-<p class="lead">You asked for: <b data-f="q"></b></p>
+<p class="lead">You asked for: <b dir="auto" data-f="q"></b></p>
 <div class="cardx"><p style="margin:0;font-size:17px;line-height:1.55;color:#39414d">We searched in the local language and checked the options we found. None of them matched what you asked for, so we are not showing you a weak one. No card was asked for, and nothing is owed.</p><div class="row" style="margin-top:18px;flex-wrap:wrap"><button class="bigbtn" type="button" data-act="edit">Change my request</button><a class="ghost" href="index.html" style="padding:17px 24px;font-size:16px">Back to the home page</a></div></div>
 </section>
 
@@ -311,7 +311,7 @@ main.page{padding-top:calc(var(--pvh) + 72px + 12px)}.mrm{margin-bottom:14px}.mr
 "use strict";
 /* The page "Your search". This part is the same in the preview and on the site: the request, one question, the price and
    the time. What comes after (sending, or the pictures of the later steps) is in the part that follows it.
-   Built by make.py from search.core.js and search.live.js or search.preview.js. */
+   Built by make.py: search.words.js goes in at the mark below, search.live.js or search.preview.js after the end. */
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 /* prices: the visitor in Israel sees shekels, like on the current site */
@@ -320,34 +320,45 @@ function P(usd,ils){return IL?"\u20AA"+ils:"$"+usd}
 var P19=P(19,69),P39=P(39,139),P89=P(89,319),P300=IL?"\u20AA1,090":"$300";
 var LIVE=/(^|\.)findorfree\.com$/.test(location.hostname);
 var EX0="A two-room flat in Berlin under 1,400 euros";
-var LANGS=[["en","English"],["es","Spanish"],["fr","French"],["de","German"],["he","Hebrew"],["ru","Russian"]];
+var LANGS=[["en","English"],["es","Spanish"],["fr","French"],["de","German"],["he","Hebrew"],["ru","Russian"]],NO=[["no","No, that is all"]];
 var APT_FREE="The best match, opened in full: photos, price, conditions. Only the source and the address stay hidden until you decide.";
 var APT_NONE="Nothing found: you pay nothing. Opened the rest and none fit: we refund you.";
-/* kinds of search: every price and term here already stands on the site */
+/* kinds of search: every price and term here already stands on the site. ask: the questions of this kind, in order; the visitor gets
+   the first one that the request does not answer itself. must: the price depends on the answer, so it is always asked */
 var K={
 apartment:{n:"Apartment abroad",ph:"City, budget and number of rooms",
- q:"What do you need from us?",a:[["opt","Just the options","I will contact the owners myself"],["full","Options and full service","Viewings, the landlord, the contract, until you get the keys"]],
+ ask:[{k:"service",q:"What do you need from us?",a:[["opt","Just the options","I will contact the owners myself"],["full","Options and full service","Viewings, the landlord, the contract, until you get the keys"]]}],
  must:true,
  o:{def:{free:APT_FREE,price:P19,paid:"The rest of the options, with sources and addresses. Full service with viewings, until you get the keys: from "+P300+".",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."},
     opt:{free:APT_FREE,price:P19,paid:"The rest of the options, with sources and addresses.",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."},
     full:{free:APT_FREE,price:"from "+P300,paid:"Full service with viewings: we contact the owner, arrange the viewing, check the contract and the payments, and stay until you get the keys. Only the options, without the service: "+P19+".",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."}}},
 repairman:{n:"Repairman or service",ph:"What needs fixing, and in which city",
- q:"When should they come?",a:[["week","This week"],["month","This month"],["norush","No rush"]],
- alt:{q:"Which language should they speak?",pills:true,a:LANGS.concat([["any","The local language is fine"]])},
+ ask:[{k:"time",q:"When should they come?",a:[["week","This week"],["month","This month"],["norush","No rush"]]},
+  {k:"lang",q:"Which language should they speak?",pills:true,a:LANGS.concat([["any","The local language is fine"]])},
+  {k:"more",q:"Anything else we should know?",input:"Nearest station, floor, model",a:NO}],
+ /* somebody who translates: the languages come first; papers to be translated can be done anywhere */
+ talk:{k:"lang",q:"Which languages do you need?",input:"Japanese and English",a:[]},
+ paper:[{k:"time",q:"When do you need it?",a:[["soon","As soon as possible"],["week","This week"],["norush","No rush"]]},
+  {k:"more",q:"How many pages is it?",input:"Two pages",a:[["any","I do not know yet"]]}],
  o:{def:{free:"The first match: name of the service, what they do, price range and reviews. The contact stays closed until you decide.",price:P39,paid:"The direct contact and what to say to book.",when:"Usually within one working day",sp:"day",none:"If we cannot find a suitable person, you do not pay.",lead:"Your first match usually comes within one working day."}}},
 doctor:{n:"Doctor or lawyer",ph:"Which specialist, which city, which language",
- q:"Which language should they speak?",pills:true,a:LANGS.concat([["other","Another language"]]),
- alt:{q:"When do you need the appointment?",a:[["week","This week"],["month","This month"],["norush","No rush"]]},
+ ask:[{k:"lang",q:"Which language should they speak?",pills:true,a:LANGS.concat([["other","Another language"]])},
+  {k:"time",q:"When do you need the appointment?",a:[["week","This week"],["month","This month"],["norush","No rush"]]},
+  {k:"more",q:"Anything else we should know?",input:"Nearest station, your insurance",a:NO}],
  o:{def:{free:"The first match: name, specialty, languages, reviews and price level. The contact stays closed for now.",price:P39,paid:"The direct contact and how to book.",when:"Usually within one to two working days",sp:"days",none:"If we cannot find a suitable specialist, you do not pay.",lead:"Your first match usually comes within one to two working days."}}},
 part:{n:"Rare part or supplier",ph:"The exact part or product, and where you are",
- q:"How many do you need?",a:[["one","One or a few","For myself or for one repair"],["batch","A batch","For my business, regularly or in volume"]],
- alt:{q:"Where should it be delivered?",input:"Germany, United States, Japan",a:[["later","I will say it later"]]},
+ ask:[{k:"qty",q:"How many do you need?",a:[["one","One or a few","For myself or for one repair"],["batch","A batch","For my business, regularly or in volume"]]}],
+ /* the request itself says that it is a batch */
+ batch:[{k:"dest",q:"Where should it be delivered?",input:"Germany, United States, Japan",a:[["later","I will say it later"]]},
+  {k:"time",q:"When do you need it?",a:[["soon","As soon as possible"],["month","This month"],["norush","No rush"]]},
+  {k:"more",q:"What do you pay per piece now?",input:"2.40 euros",a:[["none","We do not buy it yet"]]}],
  must:true,
  o:{one:{heavy:"<b>This is a deep search.</b> It takes days, not minutes<span class=\"lg\">: we search in the language of the country where the item is made or sold, and ask sellers directly whether they have it</span>.",free:"The first find: the item, the seller type, a real price and delivery options. The seller's contact stays closed for now.",price:P89,paid:"The seller's contact and what to ask.",when:"Usually within one to three working days",sp:"days",none:"If we cannot find it, you do not pay.",lead:"This is a deep search. Your first find usually comes within one to three working days."},
     batch:{heavy:"<b>For a batch we work as your direct intermediary.</b> <span class=\"lg\">We ask the factories, compare price, minimum order and lead time, and bring you the lowest offer. </span>It takes days, not minutes.",free:"A short comparison: the best offers side by side. Factory names stay closed until you decide to go on.",l2:"Our fee",price:"up to 5%",paid:"Included in the price you get. Samples, inspection and shipping are quoted per order.",l3:"First offers",when:"Usually within a few working days",sp:"days",none:"If we cannot beat your current price, you do not pay.",lead:"First offers usually come within a few working days."}}},
 quick:{n:"Quick answer",ph:"Your question, as precisely as you can",
- q:"Which country or city is it about?",input:"London, New York, Berlin, Tokyo",a:[["any","It does not depend on the place"]],
- alt:{q:"When do you need the answer?",a:[["now","As soon as you can"],["week","This week"],["norush","No rush"]]},
+ ask:[{k:"place",q:"Which country or city is it about?",input:"London, New York, Berlin, Tokyo",a:[["any","It does not depend on the place"]]},
+  {k:"time",q:"When do you need the answer?",a:[["now","As soon as you can"],["week","This week"],["norush","No rush"]]},
+  {k:"more",q:"Anything else we should know?",input:"Dates, citizenship, budget",a:NO}],
  o:{def:{free:"A first look: you see what kind of answer you will get before paying.",price:P19,paid:"The full answer: short, precise, with the sources.",when:"Usually within a few hours",sp:"hours",none:"If we cannot find a reliable answer, you do not pay.",lead:"Your answer usually comes within a few hours."}}},
 custom:{n:"Something else",ph:"Describe it in your own words",
  o:{def:{heavy:"<b>Your request does not fit one of our usual kinds,</b> so we will not guess a price.<span class=\"lg\"> We read it ourselves and answer you by email.</span>",t1:"We read it",free:"We email you the price and the time. Nothing is charged for that.",l2:"Our prices, for scale",price:"from "+P19,paid:"Quick find "+P19+", standard search "+P39+", deep research "+P89+", projects from "+P300+" by written quote.",l3:"First find",when:"Free in every case",whenp:"You see it before you pay anything.",sp:"custom",none:"Nothing found: you pay nothing.",lab:"Where should we send the price and the time?",btn:"Send my request",lead:"We are reading your request. We will email you the price and the time before you pay anything."}}}
@@ -363,37 +374,185 @@ function save(){try{sessionStorage.setItem("fofS",JSON.stringify(S))}catch(e){}t
 function clr(){timers.forEach(clearTimeout);timers=[]}
 function later(f,ms){timers.push(setTimeout(f,ms))}
 function fresh(){S.a="";S.tl="";S.qq="";S.an=""}
-/* a batch: the word itself, or a quantity in pieces */
-var LOT=/\b(wholesale|bulk|batch|pallets?|containers?|moq)\b|\b[1-9][\d,.]{2,}\s*(pcs|pieces|units|sets|pairs)\b/i;
-function guess(q){q=" "+q.toLowerCase()+" ";
- var R=[["doctor",/\b(doctors?|dentists?|lawyers?|notar(y|ies)|attorneys?|clinics?|therapists?|pediatricians?|paediatricians?|psychologists?|psychiatrists?|gyn(a)?ecologists?|dermatologists?|accountants?|surgeons?|vets?)\b|врач|стоматолог|юрист|нотариус|адвокат|רופא|עורך/],
- ["repairman",/\b(plumbers?|electricians?|repairs?|repairman|fix|handyman|mechanics?|cleaners?|cleaning|locksmiths?|movers?|install(er|ation)?|painters?|carpenters?|translators?|interpreters?|tutors?|nann(y|ies)|babysitters?|photographers?|leak(s|ing|y)?|sinks?|locked|broken)\b|мастер|сантехник|электрик|ремонт|грузчик|уборк/],
- ["part",/\b(parts?|spare|seals?|suppliers?|factory|factories|manufacturers?|wholesale|oem|discontinued|gaskets?)\b|запчаст|детал|поставщик|завод/],
- ["apartment",/\b(flats?|apartments?|studio|rooms?|rent|rental|house|loft|condo|wohnung|piso|alquiler|appartement)\b|квартир|аренд|жиль|комнат|דירה/]];
- for(var i=0;i<R.length;i++)if(R[i][1].test(q))return R[i][0];return LOT.test(q)?"part":""}
-/* what the request already says, so that we do not ask it again */
-var LW="english|spanish|french|german|hebrew|russian|italian|portuguese|arabic|chinese|japanese|polish|ukrainian|dutch|turkish|czech";
-var CT="london|new york|nyc|berlin|tokyo|paris|madrid|barcelona|valencia|rome|milan|prague|vienna|lisbon|porto|amsterdam|brussels|munich|hamburg|frankfurt|zurich|geneva|warsaw|budapest|athens|dublin|copenhagen|stockholm|oslo|helsinki|istanbul|dubai|singapore|hong kong|bangkok|seoul|osaka|kyoto|sydney|melbourne|toronto|montreal|vancouver|chicago|boston|miami|houston|los angeles|san francisco|seattle|washington|limassol|tel aviv|jerusalem|haifa|germany|spain|portugal|france|italy|greece|cyprus|israel|japan|usa|uk|england|scotland|czechia|poland|austria|switzerland|netherlands|belgium|ireland|canada|australia|thailand|china|turkey|georgia|serbia|croatia|hungary";
-function cut(q){return q.replace(new RegExp("\\b("+LW+"|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b","gi")," ")}
+/* What a request says by itself: the kind of search, the place, the language, the time, a batch.
+   Visitors write in nine languages (the languages of the site), the page answers in English.
+   Every kind has up to four lists: w  whole words in Latin letters; g  parts of words (German compounds, words that begin with an
+   accented letter); c  beginnings of Cyrillic words; h  beginnings of Hebrew words (the letters that join on in front are allowed).
+   When a real request is understood wrongly: add it to the test (words.js), then the word here. No lookbehind and no \p{L}: older
+   iPhones stop the whole script on them. */
+var KW={
+/* the person who speaks for you comes first: "an interpreter for a doctor's visit" is not a doctor */
+talk:{w:"translators?|interpreters?|"+
+  "traductor(?:es|as?)?|int[eé]rpretes?|traducteurs?|traductrices?|interpr[eè]tes?|dolmetscher(?:in)?|traduttor[ei]|traduttrice|tradutor(?:es|as?)?",
+ g:"übersetzer",c:"переводчи|перекладач",h:"מתרגם|מתרגמ|מתורגמ"},
+/* papers to be translated: the languages matter, the city does not */
+paper:{w:"translate|translating|translations?|traducci[oó]n(?:es)?|traducir|traduire|traductions?|traduzion[ei]|tradurre|tradu[cç][aã]o|traduzir",
+ g:"übersetzung|übersetzen",
+ c:"(?:перевести|перевод|перевода|переклад|перекласти) (?:\\S+ )?(?:документ|диплом|свидетельств|свідоцтв|текст|справк|довідк|договор|паспорт|письм|сайт|с [а-яіїє]+ськ|с [а-я]+ск|на [а-яіїє]+ськ|на [а-я]+ск)",
+ h:"תרגום|לתרגם|תרגומי"},
+doctor:{w:"doctors?|dentists?|dental|orthodontists?|implants?|root canal|toothache|surgery|surgeons?|hospitals?|clinics?|mri|ultrasound|physiotherap(?:y|ists?)|therapists?|pa?ediatricians?|psychiatrists?|(?:dermat|gyna?ec|cardi|neur|ur|onc|psych|ophthalm|endocrin|rheumat)olog(?:ists?|y|ues?|e|o|a|os|as)?|optometrists?|midwi(?:fe|ves)|vets?|veterinar(?:y|ians?)|lawyers?|solicitors?|barristers?|attorneys?|legal advice|notar(?:y|ies)|accountants?|bookkeepers?|tax (?:advis[eo]rs?|consultants?)|immigration (?:advis[eo]rs?|consultants?|agents?)|"+
+  "m[eé]dic[oai]s?|dentistas?|odont[oó]log[oa]s?|psic[oó]log[oa]s?|psiquiatras?|ginec[oó]log[oa]s?|pediatras?|dermat[oó]log[oa]s?|fisioterapeutas?|veterinari[oa]s?|abogad[oa]s?|notari[oa]s?|notar[ií]as?|gestor(?:es|[ií]a)?|asesor(?:es)? fiscal(?:es)?|cl[ií]nicas?|"+
+  "m[eé]decins?|dentistes?|psychiatres?|gyn[eé]cologues?|p[eé]diatres?|v[eé]t[eé]rinaires?|avocate?s?|notaires?|comptables?|cliniques?|"+
+  "notar(?:e|en|in)?|steuerberater(?:in)?|psychologin|hebamme|"+
+  "avvocat[oi]|notaio|notai|commercialist[ai]|"+
+  "advogad[oa]s?|not[aá]rios?|contabilistas?",
+ g:"arzt|ärzt|anwalt|anwält|klinik",
+ c:"врач|доктор|стоматолог|зубн(?:ой|ого|ому) |ортодонт|гинеколог|гінеколог|педиатр|педіатр|дерматолог|психолог|психиатр|психотерапевт|терапевт|хирург|ветеринар|ветклиник|клиник|юрист|адвокат|нотариус|нотаріус|бухгалтер|лікар",
+ h:"רופא|שיניים|אורתודונט|גינקולוג|פסיכולוג|פסיכיאטר|וטרינר|מרפאה|מרפאת|קליניקה|עורך[ -]דין|עורכת[ -]דין|עורכי[ -]דין|עו[\"״]ד|נוטריון|רואה[ -]חשבון|רואת[ -]חשבון|רו[\"״]ח|יועץ מס"},
+/* words that mean a part whatever else the request says: "a seal for a broken washing machine" is a part, not a repair */
+spare:{w:"spare parts?|replacement parts?|parts? (?:for|number)|discontinued|oem|gaskets?|(?:seal|handle|knob|hinge|filter|belt|lid|battery|charger|bulb|pump|motor|screen|mirror|headlight|bumper)s? for|"+
+  "repuestos?|recambios?|pi[eè]ces? (?:d[eé]tach[eé]es?|de rechange)|ersatzteile?n?|ricambi?o?|pe[cç]as? (?:para|de|do|da)|sobressalentes?",
+ c:"запчаст|запасн\\S+ част|запасн\\S+ детал|детал(?:ь(?!н)|и (?:для|от|на|к) )|снят\\S* с производств",
+ h:"חלפים|חלקי? חילוף|חלק חלופי|חלק(?:ים)? ל"},
+repairman:{w:"plumbers?|plumbing|electricians?|repairs?|repairm[ae]n|repairing|fix|fixing|handym[ae]n|mechanics?|technicians?|cleaners?|cleaning|locksmiths?|movers?|moving company|removals?|install(?:er|ers|ation|ing)?|assembl(?:e|ing|y)|painters?|carpenters?|joiners?|roofers?|builders?|tilers?|plasterers?|welders?|gardeners?|contractors?|renovat(?:e|ing|ions?)|drywall|tutors?|teachers?|lessons?|nann(?:y|ies)|babysitters?|photographers?|videographers?|hairdressers?|barbers?|tailors?|drivers?|personal trainers?|tour guides?|(?:tattoo|make-?up) artists?|djs?|chefs?|catering|caterers?|carers?|caregivers?|(?:dog|pet|cat) ?(?:sitters?|walkers?)|moving (?:an?|my|our|the|furniture|help)|paint (?:an?|my|our|the)|(?:screen|battery|glass|window|lock|door|boiler|t[iy]re|tap) (?:replacement|change)|leak(?:s|ed|ing|y)?|sinks?|drains?|clogged|unblock|blocked (?:drain|toilet|sink|pipe)s?|(?:drain|toilet|sink|pipe)s? (?:is |are )?blocked|locked|broken|broke down|breakdown|not (?:working|cooling|heating|starting|charging|closing|turning on)|stopped working|doesn'?t work|no hot water|flat t[iy]res?|tow truck|towing|(?:lost|forgot|broke|broken|snapped|stuck) (?:my |the |a )?(?:car |house |flat )?keys?|keys? (?:is |are |got )?(?:inside|stuck|broken|in the lock)|without (?:my |the )?keys?|stuck outside|"+
+  "fontaner[oa]s?|electricistas?|cerrajer[oa]s?|albañil(?:es)?|pintor(?:es)?|carpinter[oa]s?|limpiador(?:as?|es)?|limpieza|mudanzas?|niñeras?|reformas?|reparar|reparaci[oó]n(?:es)?|arreglar|t[eé]cnic[oa]s?|manitas|(?:perd[ií]|sin|olvid[eé]) (?:las |mis )?llaves|llave (?:rota|en la cerradura)|fot[oó]graf[oa]s?|peluquer[oa]s?|gr[uú]a|"+
+  "plombiers?|[eé]lectriciens?|serruriers?|m[eé]nage|d[eé]m[eé]nageurs?|d[eé]m[eé]nagement|ma[cç]ons?|menuisiers?|peintres?|r[eé]par(?:er|ations?|ateurs?)|d[eé]pann(?:age|eurs?)|nounous?|(?:perdu|oubli[eé]) (?:mes|les) cl[eé]s|cl[eé] cass[eé]e|photographes?|coiffeu(?:r|se)s?|jardiniers?|installateurs?|"+
+  "klempner(?:in)?|elektriker(?:in)?|handwerker(?:in)?|schl[uü]sseldienst|umzug|umzugs\\w*|reinigung(?:skraft)?|putz(?:frau|hilfe|kraft)|maler|fliesenleger|schreiner|tischler|monteur|dachdecker|g[aä]rtner|reparatur(?:en)?|reparieren|nachhilfe|friseur(?:in)?|fotograf(?:in)?|kaputt|undicht|ausgesperrt|schl[uü]ssel (?:verloren|vergessen)|"+
+  "idraulic[oi]|elettricist[ai]|fabbr[oi]|imbianchin[oi]|murator[ei]|falegnam[ei]|trasloc(?:o|hi)|pulizie|riparare|riparazion[ei]|tecnic[oi]|parrucchier[ei]|giardinier[ei]|(?:perso|dimenticato) le chiavi|"+
+  "encanador(?:es)?|canalizador(?:es)?|eletricistas?|chaveiros?|serralheiros?|pedreiros?|faxineiras?|limpeza|mudan[cç]as?|repara[cç](?:[aã]o|[oõ]es)|conserto|consertar|perdi as chaves",
+ c:"мастер(?!-класс)|майст|сантехн|электрик|електрик|электромонт|ремонт|почин|полагод|слесар|столяр|плотник|маляр|плиточник|плитков|грузчик|вантажник|грузоперевоз|перевезти|уборк|уборщ|клининг|прибиран|прибира[тл]|нян[яюие]|репетитор|фотограф(?!и)|видеограф|парикмахер|перукар|садовник|тренер|эвакуатор|протек|теч[её]т|засор|раковин|не работает|не працює|слом(?:ал|ан)|зламал|захлопнул|(?:потерял|забыл|загубив|забув)\\S* ключ|без ключ|ключ\\S* (?:в машин|внутри|от машин)|вскры(?:ть|ти)|собрать (?:шкаф|мебел|кухн|кроват)|сборк\\S+ мебел|учител",
+ h:"שרברב|אינסטל|חשמלאי|מנעולן|פורץ|פריצת|נעול|ננעל|נעלתי|(?:איבדתי|שכחתי) (?:את )?ה?מפתח|בלי מפתח|מחוץ ל(?:דירה|בית)|הנדימן|הנדי מן|טכנאי|מתקין|התקנ[הת]|הרכבת (?:רהיט|ארון|מיטה|מטבח)|הרכבה|להרכיב|שירכיב|שיפוץ|שיפוצ|תיקון|לתקן|מקולקל|נשבר|לא עובד|הובל|מובילים|ניקיון|נקיון|ניקוי|מנקה|מנקי|צבעי(?![א-ת])|נגר(?![א-ת])|ריצוף|גבס|מסגר(?![א-ת])|גנן(?![א-ת])|צלם|צלמת|בייביסיטר|מורה|שיעורי|מאמן כושר|מאמנת כושר|נזיל|סתימ|כיור"},
+part:{w:"parts?|spares?|replacement (?!in |at |near |cost|service|price)[a-z]+|seals?|suppliers?|factory|factories|manufacturers?|wholesale(?:rs?)?|distributors?|gearbox(?:es)?|headlights?|bumpers?|mirrors?|hinges?|batter(?:y|ies)|chargers?|remote control|for (?:an? |my |the |our |old )*(?:\\d{4} )?(?:toyota|subaru|honda|yamaha|suzuki|mazda|nissan|mitsubishi|hyundai|kia|bmw|mercedes|audi|vw|volkswagen|volvo|ford|opel|fiat|renault|peugeot|citro[eë]n|skoda|seat|jeep|bosch|miele|siemens|lg|samsung|whirlpool|electrolux|aeg|braun|philips|delonghi|dyson|makita|iphone|ipad|macbook|galaxy|playstation|xbox|dell|lenovo|asus|nokia)|"+
+  "piezas?|proveedor(?:es)?|f[aá]bricas?|fabricantes?|mayoristas?|fournisseurs?|usines?|fabricants?|grossistes?|lieferant(?:en)?|fabrik(?:en)?|hersteller|fornitor[ei]|fabbrica|produttor[ei]|grossist[ai]|fornecedor(?:es)?|atacado",
+ g:"gro(?:ß|ss)h[aä]nd",
+ c:"(?:для|на|к) (?:\\S+ )?(?:айфон|iphone|тойот|субару|мазд|хонд|хюнда|мерседес|бмв|ауди|фольксваген|опел|форд|рено|пежо|шкод|бош|самсунг)|фар[аыу](?![а-я])|бампер|аккумулятор|акумулятор|зарядк|пульт|уплотнител|поставщик|постачальник|завод(?!чик|ит|ил)|фабрик|производител|виробник|оптом|оптов|гурт(?!ож)",
+ h:"ל(?:אייפון|טויוטה|סובארו|מאזדה|יונדאי|קיה|מרצדס|פולקסווגן|סקודה|רנו|פיאט|הונדה|ימאהה|בוש|סמסונג)(?![א-ת])|פנס|פגוש|סוללה ל|מטען ל|שלט ל|ספק(?:ים|ית)?(?![א-ת])|מפעל|יצרן|יצרנ|סיטונ"},
+apartment:{w:"flats?|app?artments?|apts?|bedrooms?|bedsits?|condos?|lofts?|duplex|penthouse|townhouse|flat ?shares?|flat ?mates?|room ?mates?|sublets?|accomm?odations?|place to (?:live|stay|rent)|somewhere to (?:live|stay)|short lets?|"+
+  "apartamentos?|pisos?|departamentos?|appartements?|logements?|coloc(?:ation)?|(?:[2-6]|deux|trois|quatre) pi[eè]ces|wg|appartament[oi]|monolocal[ei]|bilocal[ei]|trilocal[ei]|t[0-5] (?:em|no|na)|[1-6] ?br",
+ g:"wohnung",
+ c:"квартир|жиль[еёя]|житл|апартамент|однушк|двушк|тр[её]шк|(?:снять|сниму|зняти|зніму) (?:\\S+ )?(?:дом|будинок|комнат|кімнат|студи|студі|койк)",
+ h:"דיר(?:ה|ת|ות)(?![א-ת])|סאבלט|סבלט|יחידת דיור|פנטהאוז|מקום (?:לינה|מגורים)"},
+/* these name a home only when nothing in the request says otherwise: a car for rent, a hotel room, a yoga studio */
+rent:{w:"studio|rooms?|rent|rental|renting|house|housing|villa|"+
+  "alquiler(?:es)?|alquilar|habitaci[oó]n(?:es)?|estudio|casas?|louer|chambres?|maisons?|zimmer|mieten|haus|unterkunft|affitt[oi]|affittare|stanz[ae]|aluguel|aluguer|alugar|arrendar|quartos?",
+ c:"аренд|оренд|комнат|кімнат|студи[юяи]|студі[юя]",
+ h:"להשכרה|שכירות|לשכור|להשכיר|חדר(?:ים)?(?![א-ת])|וילה|סטודיו"},
+nothome:{w:"cars?|vans?|bikes?|bicycles?|scooters?|motorbikes?|motorcycles?|boats?|yachts?|trucks?|campers?|campervans?|motorhomes?|equipment|tools?|cameras?|dress|dresses|suits?|costumes?|hotels?|hostels?|meeting|conference|wedding|venue|party|recording|photo|yoga|dance|tattoo|escape|office|warehouse|furniture|parking|garage|storage|land|shop|desk|co-?working|headphones?|microphones?|speakers?|"+
+  "coches?|carros?|motos?|voitures?|bureaux?|autos?|wagen|transporter|macchina|oficinas?|ufficio|escrit[oó]rio|h[oô]tel(?:es)?",
+ g:"hotelzimmer|büro",
+ c:"авто(?!бус|ном|мат)|машин|гостиниц|отел|готел|хостел|офис|офіс|склад|велосипед|скутер|яхт|парков|паркинг|гараж|помещени|приміщен|участ[ок]|бан[яию](?![а-яё])",
+ h:"רכב(?![א-ת])|אוטו(?![א-ת])|מכונית|אופנוע|אופניים|קורקינט|מלון|משרד|אולם|חדר כושר|חדר ישיבות|יאכטה|חני[יה]|מחסן|מגרש|חנות"}
+};
+KW.rules={w:"visas?|residence permits?|citizenship|driving licen[cs]es?|vaccin(?:es?|ations?)|customs|opening hours|timetable|visado|nacionalidad|carte de s[eé]jour|nationalit[eé]|visum|aufenthalts\\w*|einb[uü]rgerung|visto|permesso di soggiorno|cittadinanza|cidadania",
+ c:"виз[аыу](?![а-яё])|внж(?![а-яё])|гражданств|громадянств|вид на жительство|пошлин|растамож",h:"ויזה|אשרה|אזרחות|מכס(?![א-ת])|שעות פתיחה"};
+/* the border of a word, written out: \b knows neither accents nor Cyrillic and Hebrew */
+var LA="(?:^|[^a-zà-ɏ])(?:",LZ=")(?![a-zà-ɏ])",CY="(?:^|[^а-яёіїєґ])(?:",HE="(?:^|[^א-ת])[ובלהמשכ]{0,3}(?:";
+function words(w,g,c,h){return new RegExp([w&&LA+w+LZ,g,c&&CY+c+")",h&&HE+h+")"].filter(Boolean).join("|"),"i")}
+function has(k,q){var t=KW[k];if(!t.re)t.re=words(t.w,t.g,t.c,t.h);return t.re.test(q)}
+/* a batch: the word itself, a quantity in pieces, or a number of things next to a factory or a supplier */
+var LOT=words("wholesale|bulk|batch|pallets?|containers?|moq|al por mayor|en gros|all'ingrosso|por atacado|[1-9][\\d,.]{2,}\\s*(?:pcs|pieces|units|sets|pairs|unidades|piezas|pares|unit[eé]s|pi[eè]ces|paires|st[uü]ck|paar|pezzi|paia|pe[cç]as)",
+ "gro(?:ß|ss)h[aä]nd|[1-9][\\d,.]{2,}\\s*(?:шт|пар(?![а-яё])|יחידות|יח'|זוגות)","оптом|оптов|гурт(?!ож)|парти[яюи] товар","סיטונ|בכמות"),
+ MAKER=words("suppliers?|factory|factories|manufacturers?|producers?|proveedor(?:es)?|f[aá]bricas?|fabricantes?|fournisseurs?|usines?|lieferant(?:en)?|fabrik(?:en)?|hersteller|fornitor[ei]|fornecedor(?:es)?","","поставщик|постачальник|завод|фабрик|производител|виробник","ספק|מפעל|יצרן|יצרנ");
+function lot(q){return LOT.test(q)||MAKER.test(q)&&/(^|[^\d.,])(?!(?:19|20)\d\d\s)[1-9][\d,.]{2,}\s+(?!(?:euros?|dollars?|pounds?|usd|eur|gbp|km|kg|mm|cm|ml|gb|series|model|people|employees)\b)[^\d\s€$£₪]{3,}/i.test(q)}
+/* turns of speech that hold one of the words above and mean something else */
+function clean(q){return (" "+q.toLowerCase()+" ").replace(/[’`]/g,"'")
+ .replace(/\bpart[- ]time\b|\bparts? of\b|\bspare (?=(?:bed)?rooms?\b)|\bflat[- ](?:screen|rate|pack|shoes?|iron|bed)\b|\bblocked account\b|\bfactory (?:reset|outlets?|settings)\b|\bdoctor who\b|\bhouse (?:music|party|warming|plants?)\b|\b(?:living|dining|class|show)[- ]?room\b|\b(?:bed)?room (?:dividers?|sets?|sofa|furniture|doors?|curtains?|lamps?|decor|design)\b|\b(?:in|at|for|of|sublet|rent out|renting out|sell|selling|insure) (?:my|our) (?:\w+ )?(?:flat|apartment|house|home|room|bedroom|studio)\b|\b(?:with|and|has|have|including|near) (?:an? |free |private )*parking(?: space| spot| place)?(?: for (?:an?|my|the|our|one|two) (?:cars?|motorbikes?|bikes?))?|\blocked out of [^.,]{0,30}\b(?:account|phone|iphone|laptop|email|instagram|facebook)\b/g," ")
+ .replace(/\b(?:after|with|since|recent|recently|full|no)(?: an?| the| full| recent| new| complete)* renovat(?:ions?|ed)\b/g," ")
+ .replace(/\b(?:near|next to|close to|opposite|beside|far from|distance (?:to|from)|walk (?:to|from))(?: \S+){0,2}? (?:hospitals?|clinics?|factory|hotels?|lawyers?|doctors?)\b/g," ")
+ .replace(/(^|\s)(?:с|со|после|без|із|з|після)\s+(?:\S+\s+)?(?:евро)?ремонт\S*|(?:стиральн|посудомоечн|пральн)\S*\s+машин\S*/g," ")
+ .replace(/אחרי שיפוץ|לאחר שיפוץ|מכונת כביסה|(?:ספקים|יצרנים|מפעלים|מותגים|חברות) מובילים/g,function(x){return x.replace(/\S+$/," ")})}
+/* a request that begins like a question to be answered. sure: it stays a question even with a flat or a lawyer in it */
+var FIND=words("find|buy|hire|book|looking for|get (?:me )?an?|how (?:can|do) i (?:rent|get)|encontrar|comprar|contratar|trouver|acheter|finden|kaufen|trovare|comprare|achar","","найти|купить|заказать|снять|знайти|купити|зняти","למצוא|לקנות|להזמין|לשכור"),
+ SURE=/^\s*(?:(?:do (?:i|we|you|foreigners|tourists) (?:need|have to|pay)|is it (?:legal|safe|possible|allowed|worth|true|ok|hard|expensive)|am i|must i|should i|what (?:documents|papers|paperwork|happens|does|do|are the (?:rules|requirements|documents))|how (?:long|often)|when (?:is|does|do)|why|(?:what(?:'s| is| are)|how much is) the (?:average |typical |usual )?(?:salary|salaries|rent|rules?|laws?|difference|tax(?:es)?))\b|how much (?:do|does) .{2,40} (?:earn|make)\b|сколько (?:зарабатыва|получа)|כמה מרוויח)|\bwhat (?:can|should) (?:i|we) do\b/,
+ MAYBE=/^\s*(?:(?:can|may) (?:i|we|foreigners|tourists)|how (?:do i|can i|do you|to))\b/,
+ ASK=/^[\s¿¡]*(?:(?:how|what|when|why|does|cu[aá]nt[oa]s?|cu[aá]ndo|c[oó]mo|puedo|combien|comment|quand|pourquoi|puis-je|faut-il|quel(?:le)?s?|est-ce|qu'est-ce|wie|was|wann|warum|darf ich|kann ich|muss ich|brauche ich|necesito (?:un )?(?:visad[oa]|visa|permiso)|is|are|which|ho bisogno del? visto|serve il visto|preciso de visto|welche[rs]?|quanto|quanta|quando|come|cosa|posso|devo|quali|como|quais|o que|por que)(?![a-zà-ɏ])|qu[eé]\s|(?:сколько|как|какой|какая|какие|когда|почему|зачем|что|можно ли|нужн[аоы]? ли|нужна виза|скільки|коли|чому|чи|який|які)(?![а-яёіїєґ])|(?:כמה|מתי|למה|מדוע|מה|איך|האם|איזה|אילו|צריכ?[ךה]? ויזה)(?![א-ת]))/;
+/* somebody who looks for work names a trade as well: we do not search for work */
+var JOB=words("(?:job|jobs|work|vacanc(?:y|ies)) (?:as|in|for|at)|looking for (?:a )?(?:job|work)|trabajo (?:de|en|como)|busco trabajo|emploi|arbeit als|job als|lavoro come|cerco lavoro|emprego","","(?:ищу|нужна|шукаю|найти) робот|(?:ищу|нужна|найти) работ|работ[ау] (?:\\S+ )?(?:в|на)(?![а-я])|ваканси","(?:מחפש|מחפשת) עבודה|עבודה כ|משרת");
+function translate(q){return has("paper",q)||has("talk",q)&&!/\b(?:with|without|no)(?: an?)? (?:translator|interpreter)/.test(q)}
+function guess(req){var q=clean(req),find=FIND.test(q),i,R=["doctor","spare","repairman","part","apartment"];
+ if(JOB.test(q))return "";
+ if(SURE.test(q)||MAYBE.test(q)&&!find)return "quick";
+ if(translate(q))return "repairman";
+ for(i=0;i<R.length;i++)if(has(R[i],q))return R[i]==="spare"?"part":R[i];
+ if(has("rent",q)&&!has("nothome",q))return "apartment";
+ if(lot(q))return "part";
+ if(/\b(?:some(?:one|body)|anyone|a person) (?:who|that) (?:speaks|can speak)\b|(?:человек\S*|кого-то|кто-то|кто-нибудь),? (?:котор\S+ )?(?:говорит|знает|владеет)|מישהו ש(?:מדבר|יודע)/.test(q))return "repairman";
+ return !find&&(ASK.test(q)||has("rules",q))?"quick":""}
+
+/* ---- what the request already says, so that we do not ask it again ---- */
+
+/* languages, the way a visitor may write them */
+var LN={English:"english|ingl[eéê]s|anglais|englisch|inglese|anglophone|английск|англомовн|англоговор|англоязыч|англійськ|אנגלית",
+ Spanish:"spanish|español|espanol|espagnol|spanisch|spagnol|espanhol|hispanohabl|испанск|испаноязыч|испаноговор|іспанськ|ספרדית",
+ French:"french|franc[eéê]s|français|francais|francophone|französisch|французск|франкоязыч|французьк|צרפתית",
+ German:"german(?![iy])|alem[aáã]n|alemão|allemand|deutsch|tedesc|немецк|німецьк|גרמנית",
+ Hebrew:"hebrew|hebreo|h[eé]breu|hebräisch|ebraico|hebraico|иврит|іврит|עברית",
+ Russian:"russian|russisch|russophone|russe(?![a-z])|russo(?![a-z])|ruso(?![a-z])|русск|російськ|רוסית",
+ Italian:"italian(?!s)|italien|итальянск|італійськ|איטלקית",
+ Portuguese:"portugu[eéê]s|portugais|portugiesisch|portoghese|португальск|португальськ|פורטוגזית",
+ Arabic:"arabic|[aá]rabe(?![a-z])|arabisch|арабск|арабськ|ערבית",
+ Chinese:"chinese|mandarin|chinois|chinesisch|cinese|chinês|китайск|китайськ|סינית",
+ Japanese:"japanese|japon[eé]s|japonais|japanisch|giapponese|japonês|японск|японськ|יפנית",
+ Polish:"polish|polonais|polnisch|polacco|польск|польськ|פולנית",
+ Ukrainian:"ukrainian|ucranian|ukrainien|ukrainisch|украинск|українськ|אוקראינית",
+ Dutch:"dutch|neerland[eé]s|néerlandais|niederländisch|olandese|голландск|нидерландск|הולנדית",
+ Turkish:"turkish|türkisch|турецк|турецьк|טורקית",
+ Czech:"czech(?!ia)|tchèque|tschechisch|чешск|чеськ|צ'כית"};
+/* a sign that somebody should speak a language. The language nearest to it counts: "a Spanish lawyer who speaks English" */
+var SPEAK=/speak|знани|знающ|знает|יודע|habl[aeo]|parl[aeo]|fal[ae](?![a-z])|sprach|sprech|spricht|(?:anglo|franco|russo)phone|говор|язычн|мовн|розмовля|דובר|מדבר/;
+function tongue(q,all){var l=[],m=SPEAK.exec(q),best="",min=30;
+ Object.keys(LN).forEach(function(n){var x=new RegExp(LN[n]).exec(q);if(x)l.push({n:n,from:x.index,to:x.index+x[0].length})});
+ l.sort(function(a,b){return a.from-b.from});
+ if(all)return l.slice(0,3).map(function(x){return x.n}).join(", ");
+ if(m)l.forEach(function(x){var d=Math.max(x.from-m.index-m[0].length,m.index-x.to,0);if(d<min){min=d;best=x.n}});
+ return best}
+
+/* the time: our own words for the usual ones, a date as the visitor wrote it */
+var NOW=words("today|tonight|tomorrow|this (?:morning|afternoon|evening)|asap|as soon as possible|urgent(?:ly)?|right now|immediately|emergency|hoy|mañana|esta (?:noche|tarde)|urgente(?:mente)?|cuanto antes|aujourd'hui|demain|ce soir|tout de suite|(?:en |d')urgence|au plus vite|heute|morgen|dringend|sofort|notfall|oggi|domani|stasera|subito|hoje|amanhã|agora","",
+  "сегодня|завтра|срочн|сейчас|немедленн|как можно (?:быстрее|скорее)|сьогодні|терміново|зараз|негайно","היום|מחר(?![א-ת])|דחוף|דחופ|דחיפות|עכשיו|מיידי|בהקדם"),
+ WEEK=words("this (?:week|weekend)|esta semana|este (?:fin|fim) de semana|cette semaine|ce week-?end|diese woche|dieses wochenende|questa settimana|questo (?:fine settimana|weekend)","","на этой неделе|(?:в эти|на) выходн|цього тижня","השבוע(?! הבא)|סוף השבוע|סופ[\"״]ש"),
+ NEXT=words("next week|(?:la |na )?pr[oó]xima semana|la semana que viene|la semaine prochaine|nächste woche|la prossima settimana","","на следующей неделе|наступного тижня","שבוע הבא"),
+ MONTH=words("this month|este mes|este mês|ce mois(?:-ci)?|diesen monat|questo mese","","в этом месяце|цього місяця","החודש(?! הבא)"),
+ MN="january|february|march|april|may|june|july|august|september|october|november|december|enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre|januar|februar|märz|juni|juli|oktober|dezember|gennaio|febbraio|aprile|maggio|giugno|luglio|settembre|ottobre|dicembre|janeiro|fevereiro|março|maio|junho|julho|setembro|outubro|novembro|dezembro",
+ WD="monday|tuesday|wednesday|thursday|friday|saturday|sunday",DN="\\d{1,2}(?:st|nd|rd|th|\\.|er)?\\s+(?:(?:of|de)\\s+)?",
+ CM="(?:январ|феврал|март|апрел|июн|июл|август|сентябр|октябр|ноябр|декабр|січн|лютог|лютом|березн|квітн|травн|червн|липн|серпн|вересн|жовтн|листопад|грудн)[а-яіїє]*|ма[йея](?![а-яё])",
+ DATE=new RegExp("(?:^|[\\s,(])((?:(?:on|by|from|in|before|until|till|after|for|mid|end of|early|late|en|para|desde|hasta|dès|pour|à partir de|a partir de|ab|bis|im|am|da|entro|per|em|até)\\s+(?:(?:the|el|le|du|dem|al)\\s+)?(?:"+DN+")?|"+DN+")(?:"+MN+")(?:\\s+\\d{1,2}(?:st|nd|rd|th)?(?![\\d,.]))?(?![a-zà-ɏ])|(?:(?:on|by|before|from|next|this)\\s+)?(?:"+WD+")(?![a-z])|next month|(?:in|within) \\d+ (?:days|weeks|months)|\\d{1,2}[./]\\d{1,2}[./]\\d{2,4}|(?:в|к|с|до|от|у|з|на)\\s+(?:конце |начале |середине )?(?:\\d{1,2}(?:-го)? )?(?:"+CM+")|\\d{1,2} (?:"+CM+")|[בלמ]?-?(?:\\d{1,2} ב)?(?:ינואר|פברואר|מרץ|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר)(?![א-ת]))","i");
+function urgent(q){return NOW.test(q.replace(/la mañana|am morgen|jeden morgen/g," "))}
+function time(req){var q=req.toLowerCase(),m;
+ return urgent(q)?"As soon as possible":WEEK.test(q)?"This week":NEXT.test(q)?"Next week":MONTH.test(q)?"This month":(m=DATE.exec(req))?m[1].charAt(0).toUpperCase()+m[1].slice(1):""}
+
+/* the place. Known names first (cities and countries people ask us about), then what looks like a place */
+var CT=new RegExp(LA+"london|londres|new york|nyc|brooklyn|manhattan|berl[ií]n|tokyo|tokio|par[ií]s|madrid|barcelona|valencia|sevilla|seville|m[aá]laga|alicante|bilbao|rome|roma|mil[aá]n|milano|florence|firenze|venice|venezia|naples|napoli|turin|torino|bologna|prague|praga|brno|vienna|viena|wien|lisbon|lisboa|porto|amsterdam|rotterdam|the hague|brussels|bruxelles|munich|münchen|hamburg|frankfurt|cologne|köln|stuttgart|dresden|leipzig|zurich|zürich|geneva|genève|basel|lyon|marseille|toulouse|warsaw|krakow|budapest|athens|atenas|thessaloniki|limassol|larnaca|paphos|nicosia|dublin|edinburgh|glasgow|manchester|birmingham|liverpool|bristol|copenhagen|stockholm|oslo|helsinki|istanbul|antalya|dubai|abu dhabi|singapore|hong kong|bangkok|phuket|bali|seoul|osaka|kyoto|shanghai|beijing|shenzhen|guangzhou|sydney|melbourne|toronto|montreal|vancouver|chicago|boston|miami|houston|dallas|austin|denver|atlanta|philadelphia|los angeles|san francisco|san diego|las vegas|seattle|washington|california|florida|texas|new jersey|belgrade|zagreb|sofia|bucharest|bratislava|riga|vilnius|tallinn|tbilisi|batumi|yerevan|tel[ -]?aviv|jerusalem|haifa|be'?er ?sheva|ashdod|ashkelon|netanya|eilat|ramat gan|herzliya|rishon|petah tikva|holon|rehovot|"+
+  "germany|deutschland|spain|españa|portugal|france|italy|italia|greece|cyprus|israel|japan|japón|usa|united states|america|uk|united kingdom|england|scotland|wales|ireland|czechia|czech republic|slovakia|slovenia|poland|austria|switzerland|netherlands|belgium|luxembourg|denmark|norway|sweden|finland|iceland|estonia|latvia|lithuania|canada|mexico|brazil|argentina|australia|new zealand|thailand|vietnam|indonesia|malaysia|philippines|india|china|taiwan|south korea|turkey|georgia|armenia|serbia|croatia|montenegro|albania|hungary|romania|bulgaria|ukraine|egypt|morocco|south africa|uae|europe"+LZ,"i"),
+ CTC=new RegExp(CY+"лондон|нью-йорк|нью йорк|берлин|берлін|токио|токіо|париж|мадрид|барселон|валенси|рим(?![а-яё])|рим[еуа]|милан|праг[аеуі]|вен[аеу](?![а-яё])|відн|лиссабон|амстердам|брюссел|мюнхен|гамбург|франкфурт|цюрих|женев|варшав|краков|будапешт|афин|дублин|копенгаген|стокгольм|осло|хельсинк|стамбул|дуба[йеяю]|бангкок|сеул|сидне|торонто|чикаго|бостон|майами|хьюстон|лос-анджелес|сан-франциско|сиэтл|вашингтон|лимассол|ларнак|пафос|никоси|тель[ -]авив|иерусалим|хайф|беэр|ашдод|ашкелон|нетани|эйлат|рамат|герцли|ришон|холон|реховот|белград|загреб|софи[яию]|бухарест|братислав|риг[аеу]|вильнюс|таллин|тбилиси|батуми|ереван|москв|петербург|питер|киев|київ|києв|одесс|львов|львів|харьков|минск|"+
+  "германи|німеччин|испани|іспані|португали|франци|итали|італі|греци|греці|кипр|кіпр|чехи|чехі|польш|польщ|австри|швейцари|нидерланд|голланди|бельги|ирланди|англи[яию]|британи|шотланди|сша|америк(?!анск)|канад(?!ск)|австрали|таиланд|япони|японі|кита(?:й(?!ськ|ск)|[еяю])|турци|грузи[яию]|серби|хорвати|венгри|болгари|румыни|израил|ізраїл|европ|эмират|египет|египте|росси)"),
+ CTH=new RegExp(HE+"לונדון|ניו[ -]יורק|ברלין|טוקיו|פריז|מדריד|ברצלונה|ולנסיה|רומא|מילאנו|פראג|וינה|ליסבון|פורטו|אמסטרדם|בריסל|מינכן|המבורג|פרנקפורט|ציריך|ז'נבה|ורשה|קרקוב|בודפשט|אתונה|סלוניקי|לימסול|לרנקה|פאפוס|ניקוסיה|דבלין|קופנהגן|סטוקהולם|איסטנבול|דובאי|בנגקוק|סיאול|סידני|טורונטו|שיקגו|בוסטון|מיאמי|לוס אנג'לס|סן פרנסיסקו|וושינגטון|תל[ -]אביב|ירושלים|חיפה|באר[ -]שבע|אשדוד|אשקלון|נתניה|רמת|גבעת|חולון|בת[ -]ים|ראשון לציון|ראשלצ|פתח[ -]תקו|רחובות|הרצליה|רעננה|כפר|הוד השרון|מודיעין|לוד(?![א-ת])|רמלה|נס ציונה|קרי[יי]?ת|עכו|נהריה|טבריה|עפולה|נצרת|אילת|דימונה|ערד(?![א-ת])|נתיבות|אופקים|שדרות|בית שמש|יבנה|חדרה(?![א-ת])|כרמיאל|צפת|מרכז הארץ|אזור המרכז|"+
+  "גרמניה|ספרד(?!י)|פורטוגל|צרפת(?!י)|איטליה|יוון(?!י)|קפריסין|צ'?כיה|פולין|אוסטריה|שוו?יי?ץ|הולנד(?!י)|בלגיה|אירלנד|אנגליה|בריטניה|ארה[\"״]ב|ארצות הברית|אמריקה|קנדה|אוסטרליה|תאילנד|יפן(?!י)|סין(?!י)|טורקיה|גאורגיה|סרביה|קרואטיה|הונגריה|בולגריה|רומניה|ישראל(?!י)|אירופה|רוסיה|אוקראינה)");
+/* names of languages, months and days start with a capital letter too and are no places */
+var CUT=new RegExp(LA+"english|spanish|french|german|hebrew|russian|italian|portuguese|arabic|chinese|japanese|polish|ukrainian|dutch|turkish|czech(?! republic)|"+MN.split("|").slice(0,12).join("|")+"|"+WD+LZ,"gi");
+function cut(q){return (" "+q).replace(/ /g,"  ").replace(CUT," ").replace(/ +/g," ")}
 /* "in Berlin", "in New York": the place as the visitor wrote it */
-function place(q){var m=/\b[Ii]n\s+(?:the\s+)?([A-Z\u00c0-\u00de][\w\u00c0-\u024f'-]+(?:\s+[A-Z\u00c0-\u00de][\w\u00c0-\u024f'-]+){0,2})/.exec(cut(q));return m?m[1]:""}
-/* is there any sign of a place? Only when there is none at all do we spend our one question on it */
-function placed(q){var c=cut(q);return /[^\u0000-\u024f\u2000-\u20cf]/.test(q)||place(q)!==""||new RegExp("\\b("+CT+")\\b","i").test(c)||
- /\b(in|near|around|at)\s+(?!(a|an|the|my|our|your|his|her|their|this|that|these|it|me|us|one|two|three|a?bout|good|great|new|stock|need|time|home|work|night|least|most|once|person|advance|cash|order|full|general|total|months?|weeks?|days?|hours?|minutes?)\b)[a-z\u00e0-\u024f]{3,}/i.test(c)||/[a-z0-9,)]\s+[A-Z\u00c0-\u00de][a-z\u00e0-\u024f]{2,}/.test(c)}
-function told(k,q){var m;
- if(k==="doctor"){m=new RegExp("\\b("+LW+")[- ]speaking\\b","i").exec(q)||new RegExp("\\b(?:speaks?|speaking)\\s+(?:good\\s+|fluent\\s+)?("+LW+")\\b","i").exec(q);
-  return m?{al:m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase()}:null}
- if(k==="repairman"){if(/\b(today|tonight|tomorrow|asap|urgent(ly)?|right now|immediately|emergency)\b/i.test(q))return {al:"As soon as possible"};
-  if(/\bthis (week|weekend)\b/i.test(q))return {al:"This week"};if(/\b(next week|this month)\b/i.test(q))return {al:"This month"}}
- if(k==="part"&&(S.t==="bulk"||LOT.test(q)))return {a:"batch",al:"A batch"};
- if(k==="quick"){m=place(q);return m?{al:m}:null}
- return null}
+function place(q){var m=/(?:^|\s)[Ii]n\s+(?:the\s+)?([A-ZÀ-Þ][\wÀ-ɏ'-]+(?:\s+[A-ZÀ-Þ][\wÀ-ɏ'-]+){0,2})/.exec(cut(q));return m?m[1]:""}
+function named(q){var m,r=[],c=cut(q);while(r.length<3&&(m=CT.exec(c))){var n=m[0].replace(/^[^a-zà-ɏ]+/i,"");c=c.slice(m.index+m[0].length);
+  if(n===n.toLowerCase())n=n.length<4?n.toUpperCase():n.replace(/(^|[\s-])([a-zà-ɏ])/g,function(x,a,b){return a+b.toUpperCase()});if(r.indexOf(n)<0)r.push(n)}return r.join(", ")}
+/* is there any sign of a place? Only when there is none at all do we spend our one question on it: to ask for what is already
+   written is worse than not to ask. So every doubt means yes */
+function placed(req){var c=cut(req),q=c.toLowerCase();
+ if(/\bonline\b|\bzoom\b|онлайн|אונליין|בזום|en l[ií]nea|en ligne/.test(q))return true;
+ if(place(req)||named(req)||CTC.test(q)||CTH.test(q))return true;
+ if(/[א-ת]/.test(q))return /(?:^|\s)ב-?(?!(?:דחיפות|בקשה|בית|מחיר|עברית|אנגלית|רוסית|זול|טוח|סלון|מטבח|חדר|שבוע|מהירות|ערב|בוקר|סוף|יום|שבת|תחילת|רכב|מכונית|אמבטיה|שירותים|יותר|ערך|דירה|תוך|לי|על|עלת|שביל|תקציב|סביבות|ין|תשלום|הקדם|אמצע|חתונה|אופן|אמת)(?![א-ת]))[א-ת]{2,}/.test(q);
+ if(/[а-яёіїєґ]/.test(q))return /(?:^|\s)(?:во?|у|около|возле|под|біля|на)\s+(?!(?:меня|нас|мене|эт|цьо|течени|месяц|день|недел|год|час|суббот|воскресень|понедельник|вторник|сред|четверг|пятниц|выходн|ближайш|машин|квартир|ванн|туалет|кухн|дом|комнат|подар|аренд|оренд|хорош|порядк|конц|начал|серед|январ|феврал|март|апрел|ма[йея]|июн|июл|август|сентябр|октябр|ноябр|декабр|цвет|размер|количеств|наличи|рассрочк|интернет|русск|английск|иврит|немецк|завтра|сегодня|вечер|утр|ключ|двер|замк|раковин|кран|мой|мо[её]|наш|сво|дв[ае]|тр[иё]|одн))[а-яёіїєґ]{3,}/.test(q)||/[а-яёіїє0-9,]\s+[А-ЯЁІЇЄ][а-яёіїє]{2,}/.test(c);
+ if(/[^\u0000-\u024f\u2000-\u20cf]/.test(q))return true;
+ return /(?:^|[\s,(])(?:in|near|around|at|en|em|à|dans|bei|nahe|cerca de|près de|vicino a)\s+(?!(?:an?|the|my|our|your|his|her|their|this|that|these|it|me|us|one|two|three|about|good|great|new|stock|need|time|home|work|night|least|most|once|person|advance|cash|order|full|general|total|months?|weeks?|days?|hours?|minutes?|el|la|los|las|mi|mis|su|sus|una?|casa|le|les|mon|ma|mes|deux|moins|der|die|das|dem|den|einem|einer|meine[mr]?|mir|uns|uma?|meu|minha|as|os|al|english|spanish|french|german)(?![a-zà-ɏ]))[a-zà-ɏ]{3,}/i.test(c)||
+  /* a capital letter inside the sentence; German writes every noun with one */
+  !/(?:^|\s)(?:ich|suche|suchen|brauche|einen?|für|und|der|die|das|meine?)(?=\s)/i.test(c)&&/[a-zà-ɏ0-9,)]\s+[A-ZÀ-Þ][a-zà-ɏ]{2,}/.test(c)}
+
+/* what is known already: a the variant of the plan, al the words we show, has the questions that are answered */
+function told(k,req){var q=req.toLowerCase(),h={},al=[],b=k==="part"&&(S.t==="bulk"||lot(q)),talk=k==="repairman"&&translate(clean(q));
+ function add(n,v){if(v){h[n]=1;if(v!==true)al.push(v)}}
+ if(b)al.push("A batch");
+ if(k==="doctor"||k==="repairman")add("lang",tongue(q,talk));
+ if(k==="quick"){add("place",place(req)||named(req)||placed(req));if(urgent(q))add("time","As soon as possible")}
+ else if(b){add("dest",named(req)||/(?:^|\s)(?:to|into)\s+(?:the\s+)?[A-ZÀ-Þ]/.test(cut(req)));add("time",time(req))}
+ else if(k==="doctor"||k==="repairman")add("time",time(req));
+ return {a:b?"batch":"",al:al.join(" · "),has:h,talk:talk,anywhere:talk&&has("paper",clean(q))}}
+
 var WHERE={apartment:"In which city?",repairman:"In which city do you need them?",doctor:"In which city do you need them?"};
-/* the one question of this search: the city, if a search in a city has none; then the question of the kind; then its second question, if the request already answers the first */
-function question(){var d=K[S.k],t=told(S.k,S.q);
- if(WHERE[S.k]&&!placed(S.q))return {q:WHERE[S.k],a:[],input:"London, New York, Berlin, Tokyo",told:t};
- if(t&&t.a==="batch"&&/\b(to|in|into)\s+(the\s+)?[A-Z\u00c0-\u00de]/.test(cut(S.q)))return {q:"When do you need it?",a:[["soon","As soon as possible"],["month","This month"],["norush","No rush"]],told:t};
- return t&&d.alt?{q:d.alt.q,a:d.alt.a,input:d.alt.input,pills:d.alt.pills,told:t}:{q:d.q,a:d.a,input:d.input,pills:d.pills,told:null}}
+/* the one question of this search. The city, if a search in a city has none; then the first question of the kind that the request
+   does not answer. told: what we show as read from the request */
+function question(){var d=K[S.k],t=told(S.k,S.q),l=t.a?d.batch:t.talk?[d.talk].concat((t.anywhere?d.paper:d.ask).filter(function(x){return x.k!=="lang"})):d.ask,
+  x=WHERE[S.k]&&!t.anywhere&&!placed(S.q)?{q:WHERE[S.k],a:[],input:"London, New York, Berlin, Tokyo"}:l.filter(function(y){return !t.has[y.k]})[0]||l[l.length-1];
+ return {q:x.q,a:x.a,input:x.input,pills:x.pills,told:t.al?t:null}}
 function offer(){var k=K[S.k]||K.apartment,o=k.o;return o[S.a]||o.def||o[Object.keys(o)[0]]}
 function label(){return [S.tl,S.an].filter(Boolean).join(" \u00b7 ")}
 
@@ -457,13 +616,13 @@ function rAsk(){var k=S.k,body=$("#a-body"),kl=$("#a-kl"),h="";$("#a-kinds").hid
  var Q=question();
  kl.innerHTML="Kind<span class=\"lg\"> of search</span>: <b>"+esc(K[k].n)+'</b> &nbsp;<button class="chg" type="button" id="a-kchg" aria-expanded="false" aria-controls="a-kinds">not right?</button>';
  $("#a-kchg").addEventListener("click",function(){var c=$("#a-kinds");c.hidden=!c.hidden;this.setAttribute("aria-expanded",String(!c.hidden));$$("button",c).forEach(function(b){b.classList.toggle("on",b.dataset.t===S.k)})});
- if(Q.told)$("#a-why").innerHTML='<span class="told">&#10003; From your request: <b>'+esc(Q.told.al)+'</b></span> <span class="om">One more thing:</span>';
+ if(Q.told)$("#a-why").innerHTML='<span class="told">&#10003; <span class="lg">From your request:</span><span class="nar">Noted:</span> <b dir="auto">'+esc(Q.told.al)+'</b></span> <span class="om">One more thing:</span>';
  $("#a-qq").textContent=Q.q;
  function btn(x){return '<button class="opt" type="button" data-a="'+x[0]+'">'+esc(x[1])+(x[2]?"<small>"+esc(x[2])+"</small>":"")+"</button>"}
- if(Q.input)h='<div class="qin"><input id="a-in" type="text" maxlength="120" placeholder="'+esc(Q.input)+'" aria-label="'+esc(Q.q)+'"><button class="bigbtn" type="button" id="a-go">Continue&nbsp;&rarr;</button></div>'+(Q.a.length?'<div class="opts pills after-in">'+Q.a.map(btn).join("")+"</div>":"");
+ if(Q.input)h='<div class="qin"><input id="a-in" type="text" dir="auto" maxlength="120" placeholder="'+esc(Q.input)+'" aria-label="'+esc(Q.q)+'"><button class="bigbtn" type="button" id="a-go">Continue&nbsp;&rarr;</button></div>'+(Q.a.length?'<div class="opts pills after-in">'+Q.a.map(btn).join("")+"</div>":"");
  else h='<div class="opts'+(Q.pills?" pills":Q.a.length===3?" c3":"")+'">'+Q.a.map(btn).join("")+"</div>";
  body.innerHTML=h;
- $$(".opt",body).forEach(function(b){b.addEventListener("click",function(){var x=Q.a.filter(function(y){return y[0]===b.dataset.a})[0];b.classList.add("on");pick(Q,x[0],x[1])})});
+ $$(".opt",body).forEach(function(b){b.addEventListener("click",function(){var x=Q.a.filter(function(y){return y[0]===b.dataset.a})[0];b.classList.add("on");pick(Q,x[0],x[0]==="no"?"":x[1])})});
  if(Q.input){var f=function(){var v=$("#a-in").value.trim();if(!v){$("#a-in").focus();return}pick(Q,usual(),v)};$("#a-go").addEventListener("click",f);$("#a-in").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();f()}})}}
 /* the visitor names the kind: straight to the plan when we could not tell it ourselves, back to the question of that kind when we were wrong */
 function setKind(k,direct){S.k=k;fresh();save();if(k==="custom"){pick(null,"def","");return}
@@ -573,7 +732,7 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")$("#lbx").cl
 
 /* preview jumps */
 function ensure(){if(!S.q)S.q=EX0;if(!S.k||S.k==="other"||!K[S.k])S.k=(S.t&&K[S.t]?S.t:guess(S.q))||"apartment";
- if(!S.a){var d=K[S.k];if(d.must){S.a=d.a[0][0];S.an=d.a[0][1]}else S.a="def"}}
+ if(!S.a){var d=K[S.k];if(d.must){var x=d.ask[0].a[0];S.a=x[0];S.an=x[1]}else S.a="def"}}
 function pv(n){clr();
  if(n==="write"){S.q="";S.t="";S.k="";fresh();go("write");return}
  if(n==="think"){if(!S.q)S.q=EX0;S.k="";fresh();go("think");return}
