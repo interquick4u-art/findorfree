@@ -1,0 +1,473 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Your search · FindOrFree</title><meta name="robots" content="noindex"><link rel="canonical" href="https://findorfree.com/search/"><meta name="description" content="Write what you need. We answer at once: one question, then the price and the time. The first find is free.">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml"><link rel="icon" href="../../../favicon.png" type="image/png" sizes="192x192"><meta name="theme-color" content="#fbfaf8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Instrument+Serif:ital@0;1&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..800&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
+<style>
+:root{--b:#0F1D22;--g:#0F766E;--g2:#0B5A54;--btn:#0F766E;--btnh:#0F1D22;--band:#0F1D22;--box:#0B5A54;--tag:#0F766E;--mint:#8FE3D6;--mint2:#AEEDE3;--bandp:#C6D2D4;--boxp:#DCF2EF;--soft:#DFF1EE;--sh:15,29,34;--ov:6,14,17;--ink:#0d1117;--bg:#fbfaf8;--pill1:#0F766E;--pill2:#0B5A54;--line:#e8e4dc;--mut:#4b5461;--pvh:0px}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}html,body{overflow-x:hidden}body{margin:0;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;background:var(--bg);color:var(--ink)}a{color:inherit}
+.ser{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400}.ser.g{color:var(--g)}
+header.top{position:fixed;inset:var(--pvh) 0 auto 0;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(24px,5vw,80px);background:rgba(251,250,248,.86);backdrop-filter:blur(16px)}
+header.top .logo{font-weight:700;font-size:26px;letter-spacing:-.035em;text-decoration:none;display:inline-flex;color:var(--b)}header.top .logo i{font-style:normal;color:var(--g)}
+header.top nav a{font-size:14.5px;font-weight:500;text-decoration:none;margin-left:28px;opacity:.75}header.top nav a:hover{opacity:1}
+header.top nav a.biz2{opacity:1;color:var(--b);font-weight:600;border:1.5px solid var(--b);padding:9px 16px;border-radius:999px}
+h1,h2,h3{color:var(--b);letter-spacing:-.035em;margin:0;font-weight:600}
+.wrap{max-width:1400px;margin:0 auto;padding:0 clamp(24px,5vw,80px)}
+footer{border-top:1px solid #e4e0d8;padding:44px 0 56px;color:#4b5461;font-size:15px}footer .wrap{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:center}footer b{color:var(--b)}footer nav a{margin-right:22px;text-decoration:none}footer nav a:hover{color:var(--g)}
+
+
+
+.pvs{position:fixed;inset:0 0 auto 0;z-index:80;background:#FFC83D;color:#1b1400;font:500 13.5px/1.35 Inter,system-ui,sans-serif;padding:8px clamp(14px,2vw,28px)}.pvs b{font-weight:800}
+/* layout */
+main.page{padding:calc(var(--pvh) + 72px + 30px) 0 90px;min-height:100vh}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:clamp(32px,4vw,60px);align-items:start}
+.side{position:sticky;top:calc(var(--pvh) + 72px + 22px)}
+.st{display:none}.st.on{display:block;animation:in .55s cubic-bezier(.16,1,.3,1)}@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.kick{margin:0 0 12px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--g)}
+.flow h1{font-size:clamp(34px,3.3vw,52px);line-height:1.02;text-wrap:balance}.flow,.side{min-width:0}
+.lead{font-size:18.5px;line-height:1.5;color:#39414d;margin:14px 0 0}.lead b{color:var(--ink)}
+.chg{border:0;background:none;padding:4px 2px;margin:-4px -2px;font:600 14px Inter,sans-serif;color:var(--b);cursor:pointer;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}.st h1:focus{outline:none}.frow{flex-wrap:wrap}.frow .ghost{padding:17px 24px;font-size:16px}.wc .ghost{margin-top:12px}.fine{font-size:13.5px;color:#6b7482;line-height:1.5;margin:14px 0 0}
+.cardx{background:#fff;border:1px solid var(--line);border-radius:28px;padding:24px 30px;margin-top:16px}
+.cardx.cur{border:2px solid var(--b);box-shadow:0 24px 60px -28px rgba(var(--sh),.55)}
+.bigbtn,.askbox button{flex:none;border:0;cursor:pointer;background:var(--btn);color:#fff;font:600 18px Inter,sans-serif;padding:18px 32px;border-radius:999px;transition:background .25s,transform .25s;text-decoration:none;display:inline-block}
+.bigbtn:hover,.askbox button:hover{background:var(--btnh);transform:translateY(-1px)}.bigbtn:disabled{opacity:.65;transform:none;cursor:default}
+.ghost{border:1.5px solid var(--b);background:#fff;color:var(--b);font:600 15px Inter,sans-serif;padding:11px 18px;border-radius:999px;cursor:pointer;text-decoration:none;display:inline-block;transition:all .2s}.ghost:hover{background:var(--b);color:#fff}
+
+/* 1 write */
+.askbox{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--b);border-radius:999px;padding:9px 9px 9px 30px;box-shadow:0 24px 60px -28px rgba(var(--sh),.55);transition:box-shadow .25s;margin-top:26px}
+.askbox:focus-within{box-shadow:0 0 0 5px rgba(var(--sh),.14),0 24px 60px -28px rgba(var(--sh),.55)}
+.askbox input{flex:1;min-width:0;border:0;outline:0;background:none;font:500 20px Inter,sans-serif;color:var(--ink);padding:14px 0;text-overflow:ellipsis}.askbox input::placeholder{color:#8a93a1;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chips button{border:1.5px solid #d9d4c9;background:#fff;color:var(--b);font:600 14.5px Inter,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;transition:all .2s}
+.chips button:hover,.chips button.on{border-color:var(--b);background:var(--b);color:#fff}
+.trust{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px;color:#39414d;font-size:15px;font-weight:500}.trust span::before{content:"\2713";color:var(--g);font-weight:800;margin-right:8px}
+.after{margin:26px 0 0;padding:16px 20px;border-radius:18px;background:var(--soft);color:#12403b;font-size:16px;line-height:1.5;display:flex;gap:12px;align-items:flex-start}
+.after svg{width:22px;height:22px;flex:none;margin-top:1px;color:var(--g)}
+
+/* 2 think */
+.reqpill{position:relative;background:#fff;border:2px solid var(--b);border-radius:28px;padding:20px 30px;font:500 20px/1.35 Inter,sans-serif;box-shadow:0 24px 60px -28px rgba(var(--sh),.55);overflow:hidden;margin-top:24px}
+.reqpill span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;overflow-wrap:anywhere}.reqpill::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:38%;background:linear-gradient(90deg,transparent,var(--g),transparent);animation:sweep 1.15s linear infinite}
+@keyframes sweep{from{transform:translateX(-100%)}to{transform:translateX(270%)}}
+.proc{list-style:none;margin:26px 0 0;padding:0 0 0 6px;display:grid;gap:14px}
+.proc li{display:flex;align-items:center;gap:14px;font-size:18px;color:#a3a9b3;transition:color .3s}
+.proc li .d{width:24px;height:24px;border-radius:50%;border:2px solid #d9d4c9;flex:none;display:grid;place-items:center}.proc li .d svg{width:14px;height:14px;opacity:0;color:#fff}
+.proc li.run{color:var(--ink)}.proc li.run .d{border-color:var(--g);border-top-color:transparent;animation:sp .7s linear infinite}
+.proc li.ok{color:var(--ink)}.proc li.ok .d{border-color:var(--g);background:var(--g)}.proc li.ok .d svg{opacity:1}
+.proc li b{font-weight:600;color:var(--g)}@keyframes sp{to{transform:rotate(360deg)}}
+
+/* done lines */
+.dls{margin:0 0 14px;border-top:1px solid #ece7dd}
+.dl{display:flex;gap:12px;align-items:baseline;font-size:15.5px;color:var(--mut);padding:9px 0;border-bottom:1px solid #ece7dd}
+.dl .ck{flex:none;width:20px;height:20px;border-radius:50%;background:var(--soft);color:var(--g);display:grid;place-items:center;font-size:12px;font-weight:800;align-self:center}
+.dl .k{flex:none}.dl .v{flex:1;min-width:0;color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 3 ask */
+.qh{margin:0 0 6px;color:var(--mut);font-size:15.5px}.qq{font-size:clamp(22px,2vw,28px);line-height:1.15}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.opts.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.opts.pills{display:flex;flex-wrap:wrap;gap:10px}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;border:1.5px solid #d9d4c9;background:var(--bg);color:var(--b);border-radius:20px;padding:16px 20px;cursor:pointer;font:600 17.5px Inter,sans-serif;transition:all .2s}
+.opt small{font-weight:400;color:var(--mut);font-size:14.5px;line-height:1.4;transition:color .2s}.opt:hover,.opt.on{border-color:var(--b);background:var(--b);color:#fff}.opt:hover small,.opt.on small{color:#c9d3d6}
+.opts.pills .opt{border-radius:999px;padding:11px 20px;font-size:15.5px}
+.qin{display:flex;gap:10px;margin-top:18px}.qin input,.row input[type=email],.add input{flex:1;min-width:0;font:500 17.5px Inter,sans-serif;padding:15px 20px;border:1.5px solid #d9d4c9;border-radius:999px;background:var(--bg);color:var(--ink)}
+.qin input:focus,.row input[type=email]:focus,.add input:focus{outline:none;border-color:var(--b);box-shadow:0 0 0 3px rgba(var(--sh),.12)}
+.skip{display:inline-block;margin-top:12px;border:0;background:none;padding:4px 0;font:400 14.5px Inter,sans-serif;color:var(--mut);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.told{display:inline-block;background:var(--soft);color:#12403b;border-radius:999px;padding:5px 13px;margin:0 8px 4px 0;font-size:14.5px}.om{display:inline-block;white-space:nowrap}.told b{color:#0b4f49}.err{margin:10px 0 0;color:#b3401c;font-weight:600;font-size:14.5px}.err:empty{display:none}.agree.miss{outline:2px solid #ff7a59;outline-offset:6px;border-radius:8px}
+
+/* 4 offer */
+.heavy{margin-top:18px;padding:16px 20px;border-radius:18px;background:#0F1D22;color:#e8eef0;font-size:16px;line-height:1.5;display:flex;gap:14px;align-items:flex-start}
+.heavy svg{width:24px;height:24px;flex:none;color:var(--mint);margin-top:1px}.heavy b{color:#fff}
+.ogrid{display:grid;grid-template-columns:1.12fr 1fr 1fr;gap:0;margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.oc{padding:16px 22px 18px;border-right:1px solid #ece7dd}.oc:last-child{border-right:0}
+.ol{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+.ot{display:block;margin-top:6px;font-size:30px;line-height:1.05;letter-spacing:-.03em;color:var(--b);font-weight:600}.ot.pr{color:var(--g)}.ot.sm{font-size:19.5px;line-height:1.18;letter-spacing:-.02em}
+.oc p{margin:8px 0 0;color:#39414d;font-size:14.5px;line-height:1.48}
+.gof{display:block}.gof label.l{display:block;font-weight:700;color:var(--b);font-size:17px;margin-bottom:10px}
+.row{display:flex;gap:10px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mut);margin-top:14px;line-height:1.45}.agree input{margin-top:2px;width:18px;height:18px;accent-color:var(--g);flex:none}.agree a{color:var(--b)}
+.nocard{margin:12px 0 0;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 22px}.nocard span::before{content:"\2713";color:var(--g);font-weight:800;margin-right:8px}.nocard span:empty{display:none}
+
+/* 5 wait */
+.pulse{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--g);margin-right:10px;box-shadow:0 0 0 0 rgba(15,118,110,.5);animation:pl 1.8s infinite;vertical-align:middle}
+@keyframes pl{70%{box-shadow:0 0 0 12px rgba(15,118,110,0)}100%{box-shadow:0 0 0 0 rgba(15,118,110,0)}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}.two.one{grid-template-columns:minmax(0,1fr)}
+.wc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start}
+.wc .ic,.rs .ic{flex:none;width:42px;height:42px;border-radius:50%;background:var(--soft);color:var(--g);display:grid;place-items:center}.wc .ic svg,.rs .ic svg{width:21px;height:21px}
+.wc b.t{display:block;font-size:17px;color:var(--b);letter-spacing:-.01em}.wc p b{color:var(--ink)}.wc p{margin:5px 0 0;color:#39414d;font-size:15px;line-height:1.5}
+.plink{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px 22px}
+.plink .lbl{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+.plink .lrow{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.plink code{flex:1;min-width:200px;background:var(--soft);color:#0b4f49;border-radius:12px;padding:11px 14px;font:600 15px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;word-break:break-all}
+.plink p{margin:10px 0 0;font-size:14.5px;color:var(--mut);line-height:1.5}
+.now3{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}.now3 li{display:flex;gap:12px;font-size:16px;line-height:1.45;color:#39414d}.now3 li i{flex:none;font:400 22px/1 "Instrument Serif",serif;color:var(--g);width:18px}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:22px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);align-items:center}.ex img{display:block;width:100%;height:auto;border-right:1px solid var(--line)}.ex .cap{padding:16px 24px;font-size:15px;color:#39414d;line-height:1.5}.ex .cap b{display:block;color:var(--b);font-size:17px;margin-bottom:5px;letter-spacing:-.01em}
+.add{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:center}.add b{display:block;font-size:17px;color:var(--b)}.add p{margin:5px 0 0;color:#39414d;font-size:15px;line-height:1.5}
+.add .arow{display:flex;gap:8px}.add .arow input{flex:1;min-width:0}.add .ok{display:none;margin:10px 0 0;color:var(--g);font-weight:600;font-size:14.5px}
+
+
+
+/* roadmap */
+.rm{background:#fff;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.rm h2{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mut);padding:20px 24px 4px}
+.rs{display:grid;grid-template-columns:42px 1fr;gap:14px;padding:8px 24px;position:relative;align-items:center;transition:opacity .3s}
+.rs::before{content:"";position:absolute;left:44.5px;top:-9px;height:18px;width:1.5px;background:#dcd7cc}.rs:first-of-type::before{display:none}
+.rs .ic{position:relative;z-index:1;transition:all .3s}.rs .ic .c{display:none}
+.rs b{display:block;font-size:15.5px;color:var(--b);letter-spacing:-.01em;line-height:1.25}.rs span{display:block;font-size:13.5px;color:#5b6472;line-height:1.35;margin-top:2px}
+.rs.next{opacity:.6}.rs.done .ic{background:var(--g);color:#fff}.rs.done .ic .i{display:none}.rs.done .ic .c{display:block}
+.rs.now{background:linear-gradient(90deg,rgba(15,118,110,.09),rgba(15,118,110,0))}.rs.now .ic{background:var(--b);color:#fff;box-shadow:0 0 0 5px rgba(15,118,110,.2)}
+.rs.now::after{content:"now";position:absolute;right:16px;top:9px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#fff;background:var(--g);padding:2px 7px;border-radius:999px}
+.rs.off{opacity:.35}.rs.off b{text-decoration:line-through}
+.gb{margin-top:10px;background:var(--box);color:#fff;padding:18px 24px 20px}.gb b{display:block;font-size:19px;letter-spacing:-.02em;line-height:1.15}.gb b .ser{color:var(--mint2)}.gb p{margin:7px 0 0;color:var(--boxp);font-size:13.5px;line-height:1.5}.gb a{color:#fff}
+.mrm{display:none}
+
+
+
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr) 340px;gap:28px}.fcard{grid-template-columns:minmax(0,1fr)}.fcard .im{border-right:0;border-bottom:1px solid var(--line)}.more{grid-template-columns:minmax(0,1fr)}.ogrid{grid-template-columns:minmax(0,1fr)}.oc{border-right:0;border-bottom:1px solid #ece7dd}.oc:last-child{border-bottom:0}}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.rs.now::after{display:none}.side{position:static;margin-top:34px}.mrm{display:block;margin:0 0 22px}.mrm .seg{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}.mrm .seg i{height:5px;border-radius:3px;background:#dcd7cc}.mrm .seg i.d{background:var(--g)}.mrm .seg i.n{background:var(--b)}.mrm p{margin:10px 0 0;font-size:14px;color:var(--mut);line-height:1.4}.mrm p b{color:var(--b)}
+.askbox{flex-direction:column;border-radius:28px;padding:14px}.askbox input{width:100%;text-align:center}.askbox button{width:100%}.row,.qin{flex-direction:column}.opts,.opts.c3,.two,.wgrid,.finds,.after2,.ogrid,.ex,.add,.psteps{grid-template-columns:minmax(0,1fr)}.ex img{border-right:0;border-bottom:1px solid var(--line)}.add{gap:12px}.oc{border-right:0;border-bottom:1px solid #ece7dd}.oc:last-child{border-bottom:0}
+.cardx{padding:22px 20px}.paybtn{font-size:17px;padding:18px 12px;margin-top:14px}.reqpill{padding:18px 22px;font-size:18px}main.page{padding-top:calc(var(--pvh) + 72px + 18px)}}
+@media(max-width:700px){header.top{padding:0 18px}header.top .logo{font-size:23px}header.top nav a:not(.biz2){display:none}header.top nav a.biz2{margin-left:8px;font-size:13px;padding:7px 12px;white-space:nowrap}.pv .r1{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.pv .r1::-webkit-scrollbar{display:none}.pv .lab{position:sticky;left:0}.wrap{padding:0 18px}.dl .k{display:none}}
+@media(min-width:1101px) and (max-height:720px){main.page{padding-top:calc(var(--pvh) + 72px + 14px)}.side{top:calc(var(--pvh) + 72px + 14px)}.flow h1{font-size:clamp(32px,2.9vw,44px)}.dls{margin-bottom:10px}#st-offer .dls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:28px}#st-offer .dls .k{display:none}.heavy{margin-top:12px;padding:11px 18px;font-size:15px;line-height:1.42}.ogrid{margin-top:12px}.oc{padding:12px 20px 13px}.oc p{margin-top:5px;font-size:14px;line-height:1.42}.ot{font-size:26px;margin-top:4px}.ot.sm{font-size:18px}#st-offer .cardx{margin-top:12px;padding:16px 26px 18px}.gof label.l{margin-bottom:8px}}
+@media(max-width:380px){header.top{padding:0 14px}header.top .logo{font-size:21px}.fof-soc{gap:7px!important;margin-left:8px!important}}@media(max-width:340px){.fof-soc{display:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.st.on{animation:none}.reqpill::after,.pulse{animation:none}}
+</style></head>
+<body>
+<div class="pvs" id="pv"><b>ПРОСМОТР.</b> Рабочая версия страницы «Ваш поиск», на сайт не положена. Заявки отсюда никуда не отправляются.</div><script>(function(){function f(){document.documentElement.style.setProperty('--pvh',document.getElementById('pv').offsetHeight+'px')}f();window.addEventListener('resize',f);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(f)})();</script>
+<header class="top"><a class="logo" href="../index.html">Find<i>Or</i>Free</a><nav><a href="../index.html#tasks">What we find</a><a href="../index.html#how">How it works</a><a class="biz2" href="../../../tasks/bulk.html">For business</a></nav></header>
+<main class="page"><div class="wrap grid">
+<div class="flow" id="flow">
+<div class="mrm" id="mrm"><div class="seg"><i></i><i></i><i></i><i></i><i></i><i></i></div><p><b id="m-now"></b> <span id="m-next"></span></p></div>
+
+<section class="st" id="st-write">
+<p class="kick">Your search</p>
+<h1 id="w-h">What should we find <span class="ser g">for you?</span></h1>
+<form id="wf" novalidate>
+<div class="askbox" id="wbox"><input id="wq" type="text" autocomplete="off" aria-label="What should we find for you?" placeholder="A two-room flat in Berlin under 1,400 euros"><button type="submit">Find it for me&nbsp;&rarr;</button></div>
+<div class="chips" id="wchips"><button type="button" data-t="apartment">Apartment abroad</button><button type="button" data-t="repairman">Repairman or service</button><button type="button" data-t="doctor">Doctor or lawyer</button><button type="button" data-t="part">Rare part or supplier</button><button type="button" data-t="quick">Quick answer</button></div>
+<div class="trust" id="wtrust"><span>The first find is free</span><span>No card needed now</span><span>Not found: you pay nothing</span></div>
+</form>
+<p class="after"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span>Press the button and we answer at once: one question, then the price and the time. You see the first find before you pay anything.</span></p>
+</section>
+
+<section class="st" id="st-think">
+<p class="kick">Your search</p>
+<h1>One moment. <span class="ser g">We are on it.</span></h1>
+<div class="reqpill"><span id="t-q"></span></div>
+<ul class="proc" id="proc"><li><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>Reading your request</span></li><li><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span id="t-l2">Working out the kind of search</span></li><li><span class="d"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><span>Preparing one question for you</span></li></ul>
+</section>
+
+<section class="st" id="st-ask">
+<div class="dls"><div class="dl"><span class="ck">&#10003;</span><span class="k">Your request:</span><span class="v" data-f="q"></span><button type="button" class="chg" data-act="edit" aria-label="Change your request">change</button></div></div>
+<h1>Got it. <span class="ser g">One question.</span></h1>
+<p class="lead" id="a-kl"></p>
+<div class="chips" id="a-kinds" hidden><button type="button" data-t="apartment">Apartment abroad</button><button type="button" data-t="repairman">Repairman or service</button><button type="button" data-t="doctor">Doctor or lawyer</button><button type="button" data-t="part">Rare part or supplier</button><button type="button" data-t="quick">Quick answer</button><button type="button" data-t="custom">Something else</button></div>
+<div class="cardx cur"><p class="qh" id="a-why"></p><h2 class="qq" id="a-qq"></h2><div id="a-body"></div><button class="skip" type="button" id="a-skip">Skip this question</button></div>
+</section>
+
+<section class="st" id="st-offer">
+<div class="dls"><div class="dl"><span class="ck">&#10003;</span><span class="k">Your request:</span><span class="v" data-f="q"></span><button type="button" class="chg" data-act="edit" aria-label="Change your request">change</button></div><div class="dl"><span class="ck">&#10003;</span><span class="k">Kind of search:</span><span class="v" data-f="ka"></span><button type="button" class="chg" data-act="reask" aria-label="Change the kind of search">change</button></div></div>
+<h1>Here is the plan <span class="ser g">for your search.</span></h1>
+<div class="heavy" id="o-heavy" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span id="o-heavyt"></span></div>
+<div class="ogrid"><div class="oc"><span class="ol" id="o-l1">First</span><b class="ot" id="o-t1">Free</b><p id="o-free"></p></div><div class="oc"><span class="ol" id="o-l2">Then, only if you want</span><b class="ot pr" id="o-price"></b><p id="o-paid"></p></div><div class="oc"><span class="ol" id="o-l3">First find</span><b class="ot sm" id="o-when"></b><p id="o-whenp"></p></div></div>
+<form class="cardx cur gof" id="of" novalidate><label class="l" for="oem" id="o-lab">Where should we send your first find?</label><div class="row"><input id="oem" type="email" placeholder="Your email" autocomplete="email"><button class="bigbtn" type="submit" id="o-btn">Start my free search&nbsp;&rarr;</button></div>
+<p class="err" id="o-err" role="alert"></p><label class="agree"><input id="oag" type="checkbox"><span>I have read and agree to the <a href="../../../legal.html#terms-en" target="_blank" rel="noopener">Terms</a> and the <a href="../../../legal.html#refund-en" target="_blank" rel="noopener">Refund policy</a>. We use your email only to do this search and reply to you.</span></label><p class="nocard"><span>No card needed now.</span><span id="o-none"></span></p></form>
+</section>
+
+
+<section class="st" id="st-wait">
+<p class="kick">Search <span data-f="tok"></span> &middot; <span data-f="kn"></span></p>
+<h1>Request received. <span class="ser g" id="x-h">We are searching.</span></h1>
+<p class="lead"><span class="pulse"></span><span id="x-lead"></span></p><p class="err" id="x-pv" hidden>Preview: nothing was actually sent.</p>
+<div class="two"><div class="wc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><div><b class="t">You do not need to wait here</b><p>We write to <b id="x-em"></b> <span id="x-what"></span>. <span id="x-free"></span> No letter? Look in the spam folder too.</p></div></div>
+<div class="wc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2.4L11.5 20 21 4z"/><path d="m9 13.4 5-4"/></svg></span><div><b class="t">Prefer Telegram?</b><p>Get your find there and ask us anything.</p><a class="ghost" id="x-tg" href="https://t.me/findorfree_inbox_bot?start=site" target="_blank" rel="noopener">Get my find in Telegram</a></div></div></div>
+<div class="plink"><span class="lbl">Your search number</span><div class="lrow"><code data-f="tok"></code><button class="ghost" type="button" id="x-copy">Copy</button><a class="ghost" id="x-ml" href="mailto:support@findorfree.com">Forgot a detail? Write to us</a></div><p>Name this number when you write to us about this search: support@findorfree.com.</p></div>
+<ol class="now3"><li><i>1</i><span>We search in the local language, in the places a local would look.</span></li><li><i>2</i><span>We check every option: is it still on offer, do the numbers match.</span></li><li><i>3</i><span id="x-n3"></span></li></ol>
+<div class="wgrid"><div class="ex"><img src="../../../../shop/img/find-1100567-m.webp" width="1170" height="832" alt="A real apartment listing we found in Prague: three rooms, 80 square metres, 28,000 CZK a month" loading="lazy" decoding="async"><div class="cap"><b>While we search: this is what a find looks like</b>A real listing we found and checked, taken December 25. Source and address are hidden.</div></div></div>
+<p class="alt"><button type="button" class="chg" id="x-new">Start another search</button></p>
+</section>
+
+<section class="st" id="st-fail">
+<p class="kick">Your search</p>
+<h1>It was not sent. <span class="ser g">Nothing is lost.</span></h1>
+<p class="lead">The connection did not let your request through. Your words are still here, you do not have to write them again.</p>
+<div class="dls" style="margin-top:20px"><div class="dl"><span class="k">Your request:</span><span class="v" data-f="q"></span></div></div>
+<div class="cardx cur"><div class="row frow"><button class="bigbtn" type="button" id="f-again">Try once more</button><a class="ghost" id="f-ml" href="mailto:support@findorfree.com">Send it by email instead</a></div><p class="fine">The email opens already written, addressed to support@findorfree.com. You only press Send.</p></div>
+</section>
+</div>
+
+<aside class="side"><div class="rm" id="rm"><h2 id="rmh">What happens next</h2>
+<div class="rs" data-n="1"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>You write what you need</b><span>One line is enough.</span></div></div>
+<div class="rs" data-n="2"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M10 9.2a2 2 0 1 1 3 1.6c-.6.4-1 .8-1 1.4"/><path d="M12 14.1v.1"/></svg><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>We ask one question</b><span>So we search for exactly the right thing.</span></div></div>
+<div class="rs" data-n="3"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.6" cy="8.6" r="1.4"/></svg><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>You see the price and the time</b><span>Before you pay or promise anything.</span></div></div>
+<div class="rs" data-n="4"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>We search for you</b><span>In the local language. No need to wait here.</span></div></div>
+<div class="rs" data-n="5"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3 16 5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="9.5" r="1.4"/></svg><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b id="r5b">You see the first find, free</b><span id="r5s">By email. In full, except the source or contact.</span></div></div>
+<div class="rs" data-n="6"><span class="ic"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.6-1.8"/></svg><svg class="c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span><div><b>You pay only if you want the rest</b><span>On a secure payment page. Then we open the rest.</span></div></div>
+<div class="gb"><b>Not found? <span class="ser">You pay nothing.</span></b><p>The first find is free. Opened the rest and none fit: we refund you. <a href="../../../legal.html#refund-en" target="_blank" rel="noopener">Terms and refunds</a></p></div></div></aside>
+</div></main>
+<footer><div class="wrap"><span><b>FindOrFree</b> &middot; No find, no pay. The first search is on us.</span><nav><a href="../index.html">Home</a><a href="../../../tasks/bulk.html">For business</a><a href="../../../legal.html">Terms and refunds</a></nav></div></footer>
+<noscript><p style="position:fixed;inset:auto 0 0 0;margin:0;padding:16px;background:#0F1D22;color:#fff;text-align:center">This page needs JavaScript. You can also write to support@findorfree.com what you need.</p></noscript>
+<script>(function(){
+"use strict";
+/* The page "Your search". This part is the same in the preview and on the site: the request, one question, the price and
+   the time. What comes after (sending, or the pictures of the later steps) is in the part that follows it.
+   Built by make.py from search.core.js and search.live.js or search.preview.js. */
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+/* prices: the visitor in Israel sees shekels, like on the current site */
+var IL=false;try{IL=/^(he|iw)/i.test(navigator.language||"")||((Intl.DateTimeFormat().resolvedOptions().timeZone||"")==="Asia/Jerusalem")}catch(e){}
+function P(usd,ils){return IL?"\u20AA"+ils:"$"+usd}
+var P19=P(19,69),P39=P(39,139),P89=P(89,319),P300=IL?"\u20AA1,090":"$300";
+var LIVE=/(^|\.)findorfree\.com$/.test(location.hostname);
+var EX0="A two-room flat in Berlin under 1,400 euros";
+var LANGS=[["en","English"],["es","Spanish"],["fr","French"],["de","German"],["he","Hebrew"],["ru","Russian"]];
+var APT_FREE="The best match, opened in full: photos, price, conditions. Only the source and the address stay hidden until you decide.";
+var APT_NONE="Nothing found: you pay nothing. Opened the rest and none fit: we refund you.";
+/* kinds of search: every price and term here already stands on the site */
+var K={
+apartment:{n:"Apartment abroad",ph:"City, budget and number of rooms",
+ q:"What do you need from us?",a:[["opt","Just the options","I will contact the owners myself"],["full","Options and full service","Viewings, the landlord, the contract, until you get the keys"]],
+ must:true,
+ o:{def:{free:APT_FREE,price:P19,paid:"The rest of the options, with sources and addresses. Full service with viewings, until you get the keys: from "+P300+".",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."},
+    opt:{free:APT_FREE,price:P19,paid:"The rest of the options, with sources and addresses.",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."},
+    full:{free:APT_FREE,price:"from "+P300,paid:"Full service with viewings: we contact the owner, arrange the viewing, check the contract and the payments, and stay until you get the keys. Only the options, without the service: "+P19+".",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."}}},
+repairman:{n:"Repairman or service",ph:"What needs fixing, and in which city",
+ q:"When should they come?",a:[["week","This week"],["month","This month"],["norush","No rush"]],
+ alt:{q:"Which language should they speak?",pills:true,a:LANGS.concat([["any","The local language is fine"]])},
+ o:{def:{free:"The first match: name of the service, what they do, price range and reviews. The contact stays closed until you decide.",price:P39,paid:"The direct contact and what to say to book.",when:"Usually within one working day",sp:"day",none:"If we cannot find a suitable person, you do not pay.",lead:"Your first match usually comes within one working day."}}},
+doctor:{n:"Doctor or lawyer",ph:"Which specialist, which city, which language",
+ q:"Which language should they speak?",pills:true,a:LANGS.concat([["other","Another language"]]),
+ alt:{q:"When do you need the appointment?",a:[["week","This week"],["month","This month"],["norush","No rush"]]},
+ o:{def:{free:"The first match: name, specialty, languages, reviews and price level. The contact stays closed for now.",price:P39,paid:"The direct contact and how to book.",when:"Usually within one to two working days",sp:"days",none:"If we cannot find a suitable specialist, you do not pay.",lead:"Your first match usually comes within one to two working days."}}},
+part:{n:"Rare part or supplier",ph:"The exact part or product, and where you are",
+ q:"How many do you need?",a:[["one","One or a few","For myself or for one repair"],["batch","A batch","For my business, regularly or in volume"]],
+ alt:{q:"Where should it be delivered?",input:"Germany, United States, Japan",a:[["later","I will say it later"]]},
+ must:true,
+ o:{one:{heavy:"<b>This is a deep search.</b> It takes days, not minutes: we search in the language of the country where the item is made or sold, and ask sellers directly whether they have it.",free:"The first find: the item, the seller type, a real price and delivery options. The seller's contact stays closed for now.",price:P89,paid:"The seller's contact and what to ask.",when:"Usually within one to three working days",sp:"days",none:"If we cannot find it, you do not pay.",lead:"This is a deep search. Your first find usually comes within one to three working days."},
+    batch:{heavy:"<b>For a batch we work as your direct intermediary.</b> We ask the factories, compare price, minimum order and lead time, and bring you the lowest offer. It takes days, not minutes.",free:"A short comparison: the best offers side by side. Factory names stay closed until you decide to go on.",l2:"Our fee",price:"up to 5%",paid:"Included in the price you get. Samples, inspection and shipping are quoted per order.",l3:"First offers",when:"Usually within a few working days",sp:"days",none:"If we cannot beat your current price, you do not pay.",lead:"First offers usually come within a few working days."}}},
+quick:{n:"Quick answer",ph:"Your question, as precisely as you can",
+ q:"Which country or city is it about?",input:"London, New York, Berlin, Tokyo",a:[["any","It does not depend on the place"]],
+ alt:{q:"When do you need the answer?",a:[["now","As soon as you can"],["week","This week"],["norush","No rush"]]},
+ o:{def:{free:"A first look: you see what kind of answer you will get before paying.",price:P19,paid:"The full answer: short, precise, with the sources.",when:"Usually within a few hours",sp:"hours",none:"If we cannot find a reliable answer, you do not pay.",lead:"Your answer usually comes within a few hours."}}},
+custom:{n:"Something else",ph:"Describe it in your own words",
+ o:{def:{heavy:"<b>Your request does not fit one of our usual kinds,</b> so we will not guess a price. We read it ourselves and answer you by email.",t1:"We read it",free:"We email you the price and the time. Nothing is charged for that.",l2:"Our prices, for scale",price:"from "+P19,paid:"Quick find "+P19+", standard search "+P39+", deep research "+P89+", projects from "+P300+" by written quote.",l3:"First find",when:"Free in every case",whenp:"You see it before you pay anything.",sp:"custom",none:"Nothing found: you pay nothing.",lab:"Where should we send the price and the time?",btn:"Send my request",lead:"We are reading your request. We will email you the price and the time before you pay anything."}}}
+};
+/* a line under the time: do I have to wait here? */
+var WP={hours:"No need to wait on this page. We email you as soon as it is ready.",day:"No need to wait on this page. We email you as soon as it is ready.",days:"No need to wait on this page. We write to you as soon as there are results."};
+
+/* S is what this tab knows about the search: the request, the theme chosen on the home (t), the kind (k), the variant of the
+   plan (a), what the request already told us (tl), the question and its answer (qq, an), the email, the number.
+   V changes when these fields change: an older saved search is not taken over */
+var V=2,S={v:V,q:"",t:"",k:"",a:"",tl:"",qq:"",an:"",em:"",tok:"",st:"write"},timers=[];
+function save(){try{sessionStorage.setItem("fofS",JSON.stringify(S))}catch(e){}try{history.replaceState({fof:1,S:S},"",location.pathname+location.search+location.hash)}catch(e){}}
+function clr(){timers.forEach(clearTimeout);timers=[]}
+function later(f,ms){timers.push(setTimeout(f,ms))}
+function fresh(){S.a="";S.tl="";S.qq="";S.an=""}
+/* a batch: the word itself, or a quantity in pieces */
+var LOT=/\b(wholesale|bulk|batch|pallets?|containers?|moq)\b|\b[1-9][\d,.]{2,}\s*(pcs|pieces|units|sets|pairs)\b/i;
+function guess(q){q=" "+q.toLowerCase()+" ";
+ var R=[["doctor",/\b(doctors?|dentists?|lawyers?|notar(y|ies)|attorneys?|clinics?|therapists?|pediatricians?|paediatricians?|psychologists?|psychiatrists?|gyn(a)?ecologists?|dermatologists?|accountants?|surgeons?|vets?)\b|врач|стоматолог|юрист|нотариус|адвокат|רופא|עורך/],
+ ["repairman",/\b(plumbers?|electricians?|repairs?|repairman|fix|handyman|mechanics?|cleaners?|cleaning|locksmiths?|movers?|install(er|ation)?|painters?|carpenters?|translators?|interpreters?|tutors?|nann(y|ies)|babysitters?|photographers?|leak(s|ing|y)?|sinks?|locked|broken)\b|мастер|сантехник|электрик|ремонт|грузчик|уборк/],
+ ["part",/\b(parts?|spare|seals?|suppliers?|factory|factories|manufacturers?|wholesale|oem|discontinued|gaskets?)\b|запчаст|детал|поставщик|завод/],
+ ["apartment",/\b(flats?|apartments?|studio|rooms?|rent|rental|house|loft|condo|wohnung|piso|alquiler|appartement)\b|квартир|аренд|жиль|комнат|דירה/]];
+ for(var i=0;i<R.length;i++)if(R[i][1].test(q))return R[i][0];return LOT.test(q)?"part":""}
+/* what the request already says, so that we do not ask it again */
+var LW="english|spanish|french|german|hebrew|russian|italian|portuguese|arabic|chinese|japanese|polish|ukrainian|dutch|turkish|czech";
+var CT="london|new york|nyc|berlin|tokyo|paris|madrid|barcelona|valencia|rome|milan|prague|vienna|lisbon|porto|amsterdam|brussels|munich|hamburg|frankfurt|zurich|geneva|warsaw|budapest|athens|dublin|copenhagen|stockholm|oslo|helsinki|istanbul|dubai|singapore|hong kong|bangkok|seoul|osaka|kyoto|sydney|melbourne|toronto|montreal|vancouver|chicago|boston|miami|houston|los angeles|san francisco|seattle|washington|limassol|tel aviv|jerusalem|haifa|germany|spain|portugal|france|italy|greece|cyprus|israel|japan|usa|uk|england|scotland|czechia|poland|austria|switzerland|netherlands|belgium|ireland|canada|australia|thailand|china|turkey|georgia|serbia|croatia|hungary";
+function cut(q){return q.replace(new RegExp("\\b("+LW+"|january|february|march|april|may|june|july|august|september|october|november|december|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\\b","gi")," ")}
+/* "in Berlin", "in New York": the place as the visitor wrote it */
+function place(q){var m=/\b[Ii]n\s+(?:the\s+)?([A-Z\u00c0-\u00de][\w\u00c0-\u024f'-]+(?:\s+[A-Z\u00c0-\u00de][\w\u00c0-\u024f'-]+){0,2})/.exec(cut(q));return m?m[1]:""}
+/* is there any sign of a place? Only when there is none at all do we spend our one question on it */
+function placed(q){var c=cut(q);return /[^\u0000-\u024f\u2000-\u20cf]/.test(q)||place(q)!==""||new RegExp("\\b("+CT+")\\b","i").test(c)||
+ /\b(in|near|around|at)\s+(?!(a|an|the|my|our|your|his|her|their|this|that|these|it|me|us|one|two|three|a?bout|good|great|new|stock|need|time|home|work|night|least|most|once|person|advance|cash|order|full|general|total|months?|weeks?|days?|hours?|minutes?)\b)[a-z\u00e0-\u024f]{3,}/i.test(c)||/[a-z0-9,)]\s+[A-Z\u00c0-\u00de][a-z\u00e0-\u024f]{2,}/.test(c)}
+function told(k,q){var m;
+ if(k==="doctor"){m=new RegExp("\\b("+LW+")[- ]speaking\\b","i").exec(q)||new RegExp("\\b(?:speaks?|speaking)\\s+(?:good\\s+|fluent\\s+)?("+LW+")\\b","i").exec(q);
+  return m?{al:m[1].charAt(0).toUpperCase()+m[1].slice(1).toLowerCase()}:null}
+ if(k==="repairman"){if(/\b(today|tonight|tomorrow|asap|urgent(ly)?|right now|immediately|emergency)\b/i.test(q))return {al:"As soon as possible"};
+  if(/\bthis (week|weekend)\b/i.test(q))return {al:"This week"};if(/\b(next week|this month)\b/i.test(q))return {al:"This month"}}
+ if(k==="part"&&(S.t==="bulk"||LOT.test(q)))return {a:"batch",al:"A batch"};
+ if(k==="quick"){m=place(q);return m?{al:m}:null}
+ return null}
+var WHERE={apartment:"In which city?",repairman:"In which city do you need them?",doctor:"In which city do you need them?"};
+/* the one question of this search: the city, if a search in a city has none; then the question of the kind; then its second question, if the request already answers the first */
+function question(){var d=K[S.k],t=told(S.k,S.q);
+ if(WHERE[S.k]&&!placed(S.q))return {q:WHERE[S.k],a:[],input:"London, New York, Berlin, Tokyo",told:t};
+ if(t&&t.a==="batch"&&/\b(to|in|into)\s+(the\s+)?[A-Z\u00c0-\u00de]/.test(cut(S.q)))return {q:"When do you need it?",a:[["soon","As soon as possible"],["month","This month"],["norush","No rush"]],told:t};
+ return t&&d.alt?{q:d.alt.q,a:d.alt.a,input:d.alt.input,pills:d.alt.pills,told:t}:{q:d.q,a:d.a,input:d.input,pills:d.pills,told:null}}
+function offer(){var k=K[S.k]||K.apartment,o=k.o;return o[S.a]||o.def||o[Object.keys(o)[0]]}
+function label(){return [S.tl,S.an].filter(Boolean).join(" \u00b7 ")}
+
+/* roadmap: what happens next */
+var RN={write:1,think:2,ask:2,offer:3,wait:4};
+var RT=["You write what you need","We ask one question","You see the price and the time","We search for you","You see the first find, free","You pay only if you want the rest"];
+function low(s){return s.charAt(0).toLowerCase()+s.slice(1)}
+function road(st){var n=RN[st]||1;
+ $$("#rm .rs").forEach(function(e){var i=+e.dataset.n;e.className="rs "+(i<n?"done":i===n?"now":"next")});
+ $$("#mrm .seg i").forEach(function(e,i){e.className=i+1<n?"d":i+1===n?"n":""});
+ $("#m-now").textContent="Step "+Math.min(n,6)+" of 6: "+low(RT[Math.min(n,6)-1])+".";
+ $("#m-next").textContent=n<6?"Next: "+low(RT[n])+".":""}
+function fill(){var kn=(K[S.k]||{}).n||"",lb=label(),m=facts({q:S.q,kn:kn,ka:kn+(lb?" \u00b7 "+lb:""),tok:S.tok});
+ $$("[data-f]").forEach(function(e){var v=m[e.dataset.f];if(v!==undefined)e.textContent=v})}
+
+/* steps. The browser's Back and Forward buttons walk them */
+var first=true,SWAP={"think>ask":1},R={write:rWrite,think:rThink,ask:rAsk,offer:rOffer,wait:rWait};
+function hist(prev,st,mode){if(!mode)mode=first||prev===st||SWAP[prev+">"+st]?"replace":"push";
+ first=false;if(mode==="push")try{history.pushState({fof:1,S:S},"",location.pathname+location.search+location.hash)}catch(e){}}
+function go(st,keep,mode){clr();var prev=S.st;S.st=st;hist(prev,st,mode);save();
+ $$(".st").forEach(function(e){e.classList.toggle("on",e.id==="st-"+st)});
+ fill();road(st);if(R[st])R[st](keep);shown(st);
+ try{window.scrollTo({top:0,behavior:"instant"})}catch(e){window.scrollTo(0,0)}
+ /* a screen reader hears the new step: the headline takes the focus, except where the visitor is about to type */
+ if(st!=="write"&&!(mode==="pop"&&first)){var h=$("#st-"+st+" h1");if(h){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){}}}}
+window.addEventListener("popstate",function(e){var d=e.state;if(!d||!d.fof||!d.S||d.S.v!==V)return;S=d.S;go(S.st==="think"?"ask":S.st,true,"pop")});
+try{history.scrollRestoration="manual"}catch(e){}
+/* the step this tab was at: after a reload, or on the way back from another page */
+function kept(){try{return history.state&&history.state.fof&&history.state.S}catch(e){return null}}
+function resume(x){if(!x||x.v!==V||!x.st||!$("#st-"+x.st))return false;S=x;go(S.st==="think"?"ask":S.st==="fail"?"offer":S.st,true);return true}
+
+function rWrite(keep){var k=S.t&&K[S.t]?S.t:"";
+ $$("#wchips button").forEach(function(b){b.classList.toggle("on",b.dataset.t===k)});
+ $("#w-h").innerHTML=k?esc(K[k].n)+'. <span class="ser g">What exactly?</span>':'What should we find <span class="ser g">for you?</span>';
+ $("#wq").placeholder=k?K[k].ph:EX0;$("#wq").value=keep?S.q:"";$("#wbox").style.borderColor="";
+ setTimeout(function(){try{$("#wq").focus({preventScroll:true})}catch(e){}},350)}
+$$("#wchips button").forEach(function(b){b.addEventListener("click",function(){S.t=S.t===b.dataset.t?"":b.dataset.t;var v=$("#wq").value;rWrite(true);$("#wq").value=v;save()})});
+$("#wf").addEventListener("submit",function(e){e.preventDefault();var v=$("#wq").value.trim();if(v.length<3){$("#wq").focus();$("#wbox").style.borderColor="#ff7a59";return}
+ if(S.t==="bulk"&&v!==S.q)S.t="";S.q=v;S.k="";fresh();save();go("think")});
+
+function rThink(){var li=$$("#proc li"),red=false;try{red=matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){}
+ $("#t-q").textContent=S.q;li.forEach(function(x){x.className=""});$("#t-l2").textContent="Working out the kind of search";
+ S.k=(S.t==="bulk"?"part":S.t&&K[S.t]?S.t:guess(S.q))||"other";save();
+ function kind(){$("#t-l2").innerHTML=S.k==="other"?"Kind of search: <b>we will ask you</b>":"Kind of search: <b>"+esc(K[S.k].n)+"</b>"}
+ if(red){li.forEach(function(x){x.className="ok"});kind();later(function(){go("ask")},500);return}
+ li[0].className="run";
+ later(function(){li[0].className="ok";li[1].className="run"},520);
+ later(function(){li[1].className="ok";kind();li[2].className="run"},1250);
+ later(function(){li[2].className="ok"},1950);
+ later(function(){go("ask")},2350)}
+
+/* the answer: a is the variant of the plan ("" keeps the usual one), an is what we show and send */
+function pick(Q,a,an){S.a=(Q&&Q.told&&Q.told.a)||a||"def";S.tl=Q&&Q.told?Q.told.al:"";S.qq=Q?Q.q:"";S.an=an||"";go("offer")}
+function usual(){var o=K[S.k].o;return o.def?"def":Object.keys(o)[0]}
+function rAsk(){var k=S.k,body=$("#a-body"),kl=$("#a-kl"),h="";$("#a-kinds").hidden=true;$("#a-skip").hidden=false;$("#a-why").textContent="So we search for exactly the right thing:";
+ if(!K[k]||k==="custom"){
+  kl.textContent="We could not tell the kind of search from your words alone.";
+  $("#a-qq").textContent="Which is closest to what you need?";$("#a-skip").hidden=true;
+  body.innerHTML='<div class="opts pills">'+["apartment","repairman","doctor","part","quick","custom"].map(function(x){return '<button class="opt" type="button" data-k="'+x+'">'+esc(x==="custom"?"None of these":K[x].n)+"</button>"}).join("")+"</div>";
+  $$(".opt",body).forEach(function(b){b.addEventListener("click",function(){setKind(b.dataset.k,true)})});return}
+ var Q=question();
+ kl.innerHTML="Kind of search: <b>"+esc(K[k].n)+'</b> &nbsp;<button class="chg" type="button" id="a-kchg" aria-expanded="false" aria-controls="a-kinds">not right?</button>';
+ $("#a-kchg").addEventListener("click",function(){var c=$("#a-kinds");c.hidden=!c.hidden;this.setAttribute("aria-expanded",String(!c.hidden));$$("button",c).forEach(function(b){b.classList.toggle("on",b.dataset.t===S.k)})});
+ if(Q.told)$("#a-why").innerHTML='<span class="told">&#10003; From your request: <b>'+esc(Q.told.al)+'</b></span> <span class="om">One more thing:</span>';
+ $("#a-qq").textContent=Q.q;
+ function btn(x){return '<button class="opt" type="button" data-a="'+x[0]+'">'+esc(x[1])+(x[2]?"<small>"+esc(x[2])+"</small>":"")+"</button>"}
+ if(Q.input)h='<div class="qin"><input id="a-in" type="text" maxlength="120" placeholder="'+esc(Q.input)+'" aria-label="'+esc(Q.q)+'"><button class="bigbtn" type="button" id="a-go">Continue&nbsp;&rarr;</button></div>'+(Q.a.length?'<div class="opts pills after-in">'+Q.a.map(btn).join("")+"</div>":"");
+ else h='<div class="opts'+(Q.pills?" pills":Q.a.length===3?" c3":"")+'">'+Q.a.map(btn).join("")+"</div>";
+ body.innerHTML=h;
+ $$(".opt",body).forEach(function(b){b.addEventListener("click",function(){var x=Q.a.filter(function(y){return y[0]===b.dataset.a})[0];b.classList.add("on");pick(Q,x[0],x[1])})});
+ if(Q.input){var f=function(){var v=$("#a-in").value.trim();if(!v){$("#a-in").focus();return}pick(Q,usual(),v)};$("#a-go").addEventListener("click",f);$("#a-in").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();f()}})}}
+/* the visitor names the kind: straight to the plan when we could not tell it ourselves, back to the question of that kind when we were wrong */
+function setKind(k,direct){S.k=k;fresh();save();if(k==="custom"){pick(null,"def","");return}
+ if(direct&&(K[k].must||question().q===WHERE[k])){go("ask",false,"replace");return}
+ if(direct){pick(null,"def","");return}
+ rAsk();fill()}
+$$("#a-kinds button").forEach(function(b){b.addEventListener("click",function(){setKind(b.dataset.t,false)})});
+$("#a-skip").addEventListener("click",function(){var Q=question();pick(Q,usual(),"")});
+
+function rOffer(){var o=offer();
+ $("#o-heavy").hidden=!o.heavy;$("#o-heavyt").innerHTML=o.heavy||"";
+ $("#o-l1").textContent=o.l1||"First";$("#o-t1").textContent=o.t1||"Free";$("#o-t1").className="ot"+(o.t1?" sm":"");$("#o-free").textContent=o.free;
+ $("#o-l2").textContent=o.l2||"Then, only if you want";$("#o-price").textContent=o.price;$("#o-paid").textContent=o.paid;
+ $("#o-l3").textContent=o.l3||"Ready";$("#o-when").textContent=o.when;$("#o-whenp").textContent=o.whenp||WP[o.sp]||"";
+ $("#o-none").textContent=o.none;$("#o-lab").textContent=o.lab||"Where should we send your first find?";
+ var b=$("#o-btn");b.disabled=false;b.innerHTML=esc(o.btn||"Start my free search")+"&nbsp;&rarr;";
+ $("#oem").value=S.em||"";$("#oem").style.borderColor="";$("#oag").closest("label").classList.remove("miss");$("#o-err").textContent=""}
+$("#of").addEventListener("submit",function(e){e.preventDefault();var em=$("#oem"),ag=$("#oag"),er=$("#o-err");
+ em.style.borderColor="";ag.closest("label").classList.remove("miss");er.textContent="";
+ if(!/^\S+@\S+\.\S+$/.test(em.value.trim())){em.style.borderColor="#ff7a59";er.textContent="Please check the email address: we send your find there.";em.focus();return}
+ if(!ag.checked){ag.closest("label").classList.add("miss");er.textContent="Please tick the box: we need your agreement to start.";ag.focus();return}
+ S.em=em.value.trim();var b=$("#o-btn");b.disabled=true;b.textContent="Sending\u2026";save();send()});
+document.addEventListener("click",function(e){var t=e.target.closest("[data-act]");if(!t)return;
+ if(t.dataset.act==="edit")go("write",true);else if(t.dataset.act==="reask"){fresh();go("ask")}});
+var IC={mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>',
+chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2.4L11.5 20 21 4z"/><path d="m9 13.4 5-4"/></svg>',
+stay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>',
+pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'};
+function esq(){/* six characters that are easy to read aloud: the number of the request, "FF-" in front of it on the page */
+ var c="abcdefghjkmnpqrstuvwxyz23456789",t="",a=null;try{a=crypto.getRandomValues(new Uint8Array(6))}catch(e){}
+ for(var i=0;i<6;i++)t+=c.charAt((a?a[i]:Math.floor(Math.random()*256))%c.length);return t}
+function tok(){if(!S.tok)S.tok="FF-"+esq().toUpperCase();return S.tok}
+
+/* ==== the site: the request is really sent, and the page says what happens now ==== */
+/* the two channels a request already uses on the home: make.py copies both addresses from the home, they are not kept in the kit */
+var CFG={key:"0ad34af6-e6b2-4814-a5aa-7f0a5641ce1d",form:"https://formsubmit.co/ajax/eefc74a729e16c47c95d939a6747411e"};
+var LANG="en";(function(){try{var l=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();if(/^(ru|uk|he|es|de|fr|it|pt)$/.test(l))LANG=l}catch(e){}})();
+function facts(m){return m}
+function gc(n,i){if(!LIVE)return;try{if(window.goatcounter&&window.goatcounter.count){window.goatcounter.count({path:n,title:n,event:true});return}}catch(e){return}
+ if((i||0)<20)setTimeout(function(){gc(n,(i||0)+1)},500)}
+/* the same words for the kind of search as in the letters and in the statistics so far */
+function task(){return S.a==="batch"?"bulk":!S.k||S.k==="custom"||S.k==="other"?"not sure":S.k}
+/* the tag of the link that brought the visitor (?ref=tiktok); the home and social-top.js keep it in the address */
+function SRC(){try{var r=new URLSearchParams(location.search).get("ref");return r&&/^[A-Za-z0-9_.-]{1,40}$/.test(r)?r.toLowerCase():"no tag"}catch(e){return "no tag"}}
+var SEEN={};
+function shown(st){var n=st==="ask"?"search-question":st==="offer"?"search-plan":"";if(!n)return;
+ n+="-"+task().replace(" ","-");if(SEEN[n])return;SEEN[n]=1;gc(n)}
+
+/* sending. SENT keeps what has already reached us: the same request is not sent twice (Back button, double press) */
+var SENT={},busy=false;try{SENT=JSON.parse(sessionStorage.getItem("fofSent")||"{}")||{}}catch(e){}
+function sig(){return JSON.stringify([S.q,S.k,S.a,S.tl,S.an,S.em])}
+function within(p,ms){return Promise.race([p,new Promise(function(r){setTimeout(function(){r(false)},ms)})])}
+function web3(pl){try{var fd=new FormData();fd.append("access_key",CFG.key);fd.append("subject",pl._subject);fd.append("from_name","FindOrFree website");
+ Object.keys(pl).forEach(function(k){if(k!=="_subject")fd.append(k,String(pl[k]))});
+ return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{Accept:"application/json"},body:fd,keepalive:true}).then(answer).catch(no)}catch(e){return Promise.resolve(false)}}
+function fs(pl){try{var b={_captcha:"false",_template:"table"};Object.keys(pl).forEach(function(k){b[k]=String(pl[k])});
+ return fetch(CFG.form,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(b)}).then(answer).catch(no)}catch(e){return Promise.resolve(false)}}
+function no(){return false}
+function answer(r){return r.json().catch(function(){return {}}).then(function(j){return r.ok&&j.success!==false&&String(j.success)!=="false"})}
+/* true as soon as one channel has taken the request; false when neither did */
+function either(a,b){return new Promise(function(done){var left=2;[a,b].forEach(function(p){p.then(function(x){left--;if(x)done(true);else if(!left)done(false)})})})}
+function plan(){var o=offer();return (o.t1||"First find free")+"; "+(o.l2||"then, only if you want")+": "+o.price+"; "+(o.l3||"Ready").toLowerCase()+": "+o.when.toLowerCase()}
+function letter(){var L=["Number: "+S.tok,"What I need: "+S.q];if(S.qq&&S.an)L.push(S.qq+" "+S.an);if(S.tl)L.push("Also: "+S.tl);L.push("Kind of search: "+((K[S.k]||{}).n||"not sure"),"My email: "+S.em);return L.join("\n")}
+function mail(sub,body){return "mailto:support@findorfree.com?subject="+encodeURIComponent(sub)+(body?"&body="+encodeURIComponent(body):"")}
+function send(){if(busy)return;var sg=sig(),t=task(),prev="";
+ if(SENT[sg]){S.tok=SENT[sg];go("wait");return}
+ Object.keys(SENT).forEach(function(k){prev=SENT[k]});
+ /* another try of a request that did not get through keeps its number: if the first letter did arrive after all, we see that it is the same one */
+ var ref=S.st==="fail"&&S.tok?S.tok.slice(3).toLowerCase():esq();S.tok="FF-"+ref.toUpperCase();busy=true;var mine=JSON.parse(JSON.stringify(S));
+ var slow=setTimeout(function(){$("#o-btn").textContent=$("#f-again").textContent="Still sending, one moment\u2026"},4000);
+ var pl={_subject:"[FindOrFree] new request: "+t,ref:ref,number:S.tok,task:t,request:S.q,email:S.em,language:LANG,page:location.href.split("#")[0],source:SRC(),agreed_terms:"YES - Terms + Refund policy accepted; "+new Date().toISOString()};
+ if(S.tl)pl.read_from_the_request=S.tl;if(S.qq){pl.question=S.qq;pl.answer=S.an||"skipped"}pl.plan_shown=plan();if(prev)pl.earlier_request=prev;
+ (LIVE?either(within(web3(pl),15000),within(fs(pl),15000)):new Promise(function(r){setTimeout(function(){r(true)},700)})).then(function(good){
+  busy=false;clearTimeout(slow);S=mine;if(LIVE)gc((good?"request-sent-":"request-fallback-")+t);
+  if(good){SENT[sg]=S.tok;try{sessionStorage.setItem("fofSent",JSON.stringify(SENT))}catch(e){}}
+  if(S.st==="fail"&&!good){go("fail");$("#f-again").textContent="Still not sent. Try once more";return}
+  go(good?"wait":"fail")})}
+
+function rWait(){var o=offer(),cu=o.sp==="custom",ref=S.tok.slice(3).toLowerCase();
+ $("#x-h").textContent=cu?"We are reading it.":"We are searching.";$("#x-lead").textContent=o.lead||"";$("#x-em").textContent=S.em;
+ $("#x-what").textContent=cu?"with the price and the time":o.sp==="hours"?"as soon as your answer is ready":S.a==="batch"?"as soon as the first offers are ready":"as soon as your first find is ready";
+ $("#x-free").textContent=cu?"Nothing is charged for that.":"It is free, no card is needed.";
+ $("#x-n3").textContent=cu?"We email you the price and the time.":"We email you the best match. You pay only if you want the rest.";
+ $("#x-tg").href="https://t.me/findorfree_inbox_bot?start=r_"+ref;
+ $("#x-ml").href=mail("Request "+S.tok+": one more detail");
+ $("#x-pv").hidden=LIVE}
+function rFail(){var b=$("#f-again");b.disabled=false;b.textContent="Try once more";$("#f-ml").href=mail("New request "+S.tok,letter())}
+RN.fail=3;R.fail=rFail;
+$("#f-again").addEventListener("click",function(){this.disabled=true;this.textContent="Sending\u2026";send()});
+$("#f-ml").addEventListener("click",function(){gc("request-by-mail-"+task())});
+$("#x-tg").addEventListener("click",function(){gc("tg-after-request")});
+$("#x-ml").addEventListener("click",function(){gc("detail-by-mail")});
+$("#x-copy").addEventListener("click",function(){var b=this,u=S.tok;function ok(){b.textContent="Copied"}
+ (navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).catch(function(){var a=document.createElement("textarea");a.value=u;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(x){}a.remove()}).then(ok,ok)});
+$("#x-new").addEventListener("click",function(){var em=S.em;S={v:V,q:"",t:"",k:"",a:"",tl:"",qq:"",an:"",em:em,tok:"",st:"wait"};go("write")});
+
+/* start: a request from the home; or the step this tab was at (reload, or back from another page); or a theme chosen on the home */
+(function(){var hq=null,sv=null,t="";
+ try{hq=JSON.parse(sessionStorage.getItem("fofQ")||"null");sessionStorage.removeItem("fofQ")}catch(e){}
+ try{if(!hq&&/^fofQ:/.test(window.name)){hq=JSON.parse(window.name.slice(5));window.name=""}}catch(e){}
+ try{sv=JSON.parse(sessionStorage.getItem("fofS")||"null")}catch(e){}
+ try{t=new URLSearchParams(location.search).get("t")||""}catch(e){}
+ if(hq&&hq.q){S.q=String(hq.q).slice(0,2000);S.t=K[hq.t]&&hq.t!=="custom"||hq.t==="bulk"?hq.t:"";go("think");return}
+ if(resume(kept()))return;
+ if(t&&K[t]&&t!=="custom"){S.t=t;go("write");return}
+ if(resume(sv))return;
+ go("write")})();
+})();
+</script>
+<script src="../../../social-top.js" defer></script>
+</body></html>
