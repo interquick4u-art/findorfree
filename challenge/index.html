@@ -80,7 +80,7 @@ html{scroll-padding-top:84px}
 .ch-hero .lead{max-width:760px;margin:26px auto 0;font-size:clamp(18px,1.6vw,24px);line-height:1.45;color:#39414d}.ch-hero .lead b{color:var(--b)}
 .score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:900px;margin:40px auto 0}
 .score div{background:#fff;border:1px solid #e8e4dc;border-radius:24px;padding:20px 12px}.score b{display:block;font:400 clamp(44px,4.4vw,66px)/1 "Instrument Serif",serif;color:var(--b)}.score .w b{color:var(--g)}.score span{display:block;margin-top:6px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#6b7482}
-.score-note{margin:14px auto 0;font-size:14px;color:#6b7482;max-width:640px}
+.score-start{margin:34px auto 0;font-size:18px;color:#39414d}.score-start b{color:var(--g)}.score-start span{color:#6b7482}.score[hidden]{display:none}.score-note{margin:14px auto 0;font-size:14px;color:#6b7482;max-width:640px}
 .ch-ask{max-width:860px;margin:44px auto 0}.ch-ask .asklabel{text-align:center}.ch-ask .askbox{margin:0}
 .ch-ask .err{text-align:center;color:#b3401c;font-weight:600;font-size:14.5px;margin:10px 0 0}.ch-ask .err:empty{display:none}
 .rules{padding:90px 0 20px}.rules h2{font-size:clamp(34px,3.8vw,60px);line-height:1.02;text-align:center}
@@ -97,8 +97,9 @@ html{scroll-padding-top:84px}
 <section class="ch-hero" id="top"><div class="wrap"><span class="pill">The challenge</span>
 <h1>Gave up on finding it?<span class="ser">We bet we can.</span></h1>
 <p class="lead">Tell us the one thing you stopped looking for. <b>We find it in 48 hours, or we say publicly that we lost.</b> The first find is free.</p>
-<div class="score" id="score" aria-live="polite"><div class="w"><b id="s-found">0</b><span>Found</span></div><div><b id="s-lost">0</b><span>Lost</span></div><div><b id="s-open">0</b><span>In progress</span></div><div><b id="s-slots">5</b><span>Open places</span></div></div>
-<p class="score-note">A real score, counted by hand and published as it is. It started at zero on December 27.</p>
+<p class="score-start" id="score-start">The score starts now. <b>Be the first to beat us.</b> <span>5 places are open.</span></p>
+<div class="score" id="score" aria-live="polite" hidden><div class="w"><b id="s-found">0</b><span>Found</span></div><div><b id="s-lost">0</b><span>Lost</span></div><div><b id="s-open">0</b><span>In progress</span></div><div><b id="s-slots">5</b><span>Open places</span></div></div>
+<p class="score-note" id="score-note" hidden>A real score, counted by hand and published as it is. Started on December 27.</p>
 <div class="ch-ask"><form id="cf" novalidate><p class="asklabel">What did you give up on finding?</p>
 <div class="askbox"><input id="cq" type="text" dir="auto" autocomplete="off" aria-label="What did you give up on finding?" placeholder="A part nobody sells anymore. A doctor who speaks my language. A flat under budget."><button type="submit">Take the bet&nbsp;&rarr;</button></div>
 <p class="err" id="cerr" role="alert"></p>
@@ -107,12 +108,12 @@ html{scroll-padding-top:84px}
 
 <section class="rules" id="rules"><div class="wrap"><h2 class="rv">The rules, <span class="ser g">short and fair.</span></h2>
 <div class="rgrid">
-<div class="rule rv"><h3>What counts as &ldquo;found&rdquo;</h3><p>A real, checkable match to what you wrote, sent to you with where it came from. If it does not fit what you asked, <b>it does not count</b>, and we keep looking or mark it lost.</p></div>
+<div class="rule rv"><h3>What counts as &ldquo;found&rdquo;</h3><p>A real, checkable match to what you wrote, shown to you in full: what it is, photos, price, conditions. If it does not fit what you asked, <b>it does not count</b>, and we keep looking or mark it lost. The source and the contact stay hidden until you decide, as on every search here.</p></div>
 <div class="rule rv"><h3>When the 48 hours start</h3><p>When you answer our one question. Before that we tell you at once whether we take your challenge. If it cannot be done in 48 hours, we say so, and <b>it is not a bet</b>.</p></div>
 <div class="rule rv"><h3>If we lose</h3><p>You pay nothing, and we add it to the public score with a short note on what we tried. <b>Your name stays private</b> unless you say otherwise.</p></div>
 <div class="rule rv"><h3>How many at once</h3><p>Five challenges at a time, so each one gets real work. If all five places are taken, you join the line and see the number.</p></div>
 <div class="rule rv"><h3>What we do not take</h3><p>Anything illegal. Finding or following private people. Medical, legal or financial advice in place of a professional. Anything that harms someone.</p></div>
-<div class="rule rv dk"><h3>Where the money is</h3><p>The first find is free, as always. If you want more options or the details we keep hidden until you decide, that part is paid. <b>Not found: you pay nothing.</b> Full terms: <a href="/legal.html#refund-en" style="color:#fff">refunds</a>.</p></div>
+<div class="rule rv dk"><h3>Where the money is</h3><p>The first find is free, as always. Opening the source and contact, more options, or a bigger job after it: that part is paid, and you see the price first. <b>Not found: you pay nothing.</b> Full terms: <a href="/legal.html#refund-en" style="color:#fff">refunds</a>.</p></div>
 </div></div></section>
 
 <section class="lost" id="lost"><div class="wrap"><div class="lostbox rv"><h2>The lost list</h2><p id="lost-empty">Empty so far. If we lose, it goes here, with what we tried.</p><ul class="lostlist" id="lost-list" hidden></ul></div></div></section>
@@ -128,7 +129,8 @@ var ref="challenge";try{var r=new URLSearchParams(location.search).get("ref");if
 function num(v,d){v=parseInt(v,10);return v>=0&&v<100000?v:d}
 fetch("score.json?"+Date.now().toString(36).slice(0,6),{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;
  document.getElementById("s-found").textContent=num(j.found,0);document.getElementById("s-lost").textContent=num(j.lost,0);document.getElementById("s-open").textContent=num(j.open,0);
- document.getElementById("s-slots").textContent=Math.max(0,5-num(j.open,0));
+ var slots=Math.max(0,5-num(j.open,0));document.getElementById("s-slots").textContent=slots;document.querySelector("#score-start span").textContent=slots+" of 5 places are open.";
+ if(num(j.found,0)+num(j.lost,0)+num(j.open,0)>0){document.getElementById("score").hidden=false;document.getElementById("score-note").hidden=false;document.getElementById("score-start").hidden=true}
  if(j.lost_list&&j.lost_list.length){var ul=document.getElementById("lost-list");j.lost_list.slice(0,30).forEach(function(t){var li=document.createElement("li");li.textContent=String(t).slice(0,300);ul.appendChild(li)});ul.hidden=false;document.getElementById("lost-empty").hidden=true}
 }).catch(function(){});
 var f=document.getElementById("cf"),q=document.getElementById("cq"),err=document.getElementById("cerr");
@@ -141,6 +143,7 @@ window.addEventListener("pageshow",function(){var b=f.querySelector("button");b.
 document.getElementById("again").addEventListener("click",function(e){e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});setTimeout(function(){q.focus()},500)});
 var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.12}):null;
 document.querySelectorAll(".rv").forEach(function(el){io?io.observe(el):el.classList.add("in")});
+setTimeout(function(){document.querySelectorAll(".rv:not(.in)").forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight)el.classList.add("in")})},1500);
 })();
 </script>
 <script src="/social-top.js" defer></script></body></html>
