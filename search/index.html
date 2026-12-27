@@ -540,7 +540,9 @@ $("#wf").addEventListener("submit",function(e){e.preventDefault();var v=$("#wq")
 function kind(){$("#t-l2").innerHTML=$$("#proc li")[1].className==="ok"?T("Kind of search:")+" <b>"+esc(T(S.k==="other"?"we will ask you":K[S.k].n))+"</b>":T("Working out the kind of search")}
 function rThink(){var li=$$("#proc li"),red=false;try{red=matchMedia("(prefers-reduced-motion:reduce)").matches}catch(e){}
  $("#t-q").textContent=S.q;li.forEach(function(x){x.className=""});kind();
- S.k=(S.t==="bulk"?"part":S.t&&K[S.t]?S.t:guess(S.q))||"other";save();
+ S.k=(S.t==="bulk"?"part":S.t&&K[S.t]?S.t:guess(S.q))||"other";
+ if(CH&&!S.t&&S.k!=="apartment"&&S.k!=="doctor")S.k="part"; /* the challenge: a thing somebody gave up on, so the kind is not asked */
+ save();
  if(red){li.forEach(function(x){x.className="ok"});kind();later(function(){go("ask")},500);return}
  li[0].className="run";
  later(function(){li[0].className="ok";li[1].className="run"},520);
