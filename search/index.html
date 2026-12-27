@@ -229,8 +229,9 @@ main.page{padding-top:calc(var(--pvh) + 72px + 6px)}.mrm{margin-bottom:11px}.mrm
 <script>(function(){
 "use strict";
 /* the 48-hour challenge (?ref=challenge): the first find is free in full, with the source and the contact */
-var CH_FREE_OPEN=true; /* the first 10 finds of the challenge: free in full. After the tenth find set this to false (and free_left to 0 in /challenge/score.json) */
 var CH=false;try{CH=/^challenge/i.test(new URLSearchParams(location.search).get("ref")||"")}catch(e){}
+/* the number of finds still free in full is read from /challenge/score.json (free_left); if the file cannot be read, the usual rule stands */
+var CH_FREE_OPEN=false;if(CH){try{var xr=new XMLHttpRequest();xr.open("GET","/challenge/score.json?"+Math.floor(Date.now()/60000),false);xr.send();if(xr.status===200){CH_FREE_OPEN=(parseInt(JSON.parse(xr.responseText).free_left,10)||0)>0}}catch(e){}}
 var CHF=CH&&CH_FREE_OPEN;
 if(CH){var r5=document.getElementById("r5s");if(r5)r5.textContent=CHF?"By email. In full, with the source and the contact. The 48 hours run from your answer.":"By email. In full, except the source or contact. The 48 hours run from your answer."}
 /* The page "Your search". This part is the same in the preview and on the site: the request, one question, the price and
