@@ -203,7 +203,7 @@ main.page{padding-top:calc(var(--pvh) + 72px + 6px)}.mrm{margin-bottom:11px}.mrm
 <div class="wc"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l6 2.4L11.5 20 21 4z"/><path d="m9 13.4 5-4"/></svg></span><div><b class="t">Prefer Telegram?</b><p>Get your find there and ask us anything.</p><a class="ghost" id="x-tg" href="https://t.me/findorfree_inbox_bot?start=site" target="_blank" rel="noopener">Get my find in Telegram</a></div></div></div>
 <div class="plink"><span class="lbl">Your search number</span><div class="lrow"><code dir="ltr" data-f="tok"></code><button class="ghost" type="button" id="x-copy">Copy</button><a class="ghost" id="x-ml" href="mailto:support@findorfree.com">Forgot a detail? Write to us</a></div><p>Name this number when you write to us about this search: support@findorfree.com.</p></div>
 <ol class="now3"><li><i>1</i><span>We search in the local language, in the places a local would look.</span></li><li><i>2</i><span>We check every option: is it still on offer, do the numbers match.</span></li><li><i>3</i><span id="x-n3"></span></li></ol>
-<div class="wgrid"><div class="ex tx"><div class="cap"><b>While we search: this is what a find looks like</b><div class="er"><p><small>Asked for</small><span>A black rear seat for a 1973 BMW 2002, needed in the US.</span></p><p><small>Found</small><span>One in Germany, sold together with both front seats, 150 euros. Pickup only, so someone there has to send it on.</span></p></div></div></div></div>
+<div class="wgrid"><div class="ex tx"><div class="cap"><b>While we search: this is what a find looks like</b><div class="er"><p><small>Asked on a public forum</small><span>A black rear seat for a 1973 BMW 2002, needed in the US.</span></p><p><small>Found</small><span>One in Germany, sold together with both front seats, 150 euros. Pickup only, so someone there has to send it on.</span></p></div></div></div></div>
 <p class="alt"><button type="button" class="chg" id="x-new">Start another search</button></p>
 </section>
 
@@ -653,7 +653,7 @@ function redraw(){var st=S.st,wq=$("#wq").value,em=$("#oem").value,ag=$("#oag").
 window.fofLang=function(l,d){DICT[l]=d};
 function bring(l){if(DICT[l])return Promise.resolve(true);
  if(LETTERS[l]&&!$("#let-"+l)){var f=document.createElement("link");f.id="let-"+l;f.rel="stylesheet";f.href=LETTERS[l];document.head.appendChild(f)}
- return COMING[l]||(COMING[l]=new Promise(function(done){var s=document.createElement("script");s.src="lang/"+l+".js?v=577a5378";
+ return COMING[l]||(COMING[l]=new Promise(function(done){var s=document.createElement("script");s.src="lang/"+l+".js?v=27e3f60a";
   s.onload=function(){done(!!DICT[l])};s.onerror=function(){COMING[l]=null;done(false)};document.head.appendChild(s)}))}
 /* then() runs in the language l; when its words are late (2.5 seconds), in the language the page speaks now, and the page turns when they come */
 function speakIn(l,then){S.l=l;if(l===LG){then();return}
