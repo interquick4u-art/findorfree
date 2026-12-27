@@ -229,8 +229,10 @@ main.page{padding-top:calc(var(--pvh) + 72px + 6px)}.mrm{margin-bottom:11px}.mrm
 <script>(function(){
 "use strict";
 /* the 48-hour challenge (?ref=challenge): the first find is free in full, with the source and the contact */
+var CH_FREE_OPEN=true; /* the first 10 finds of the challenge: free in full. After the tenth find set this to false (and free_left to 0 in /challenge/score.json) */
 var CH=false;try{CH=/^challenge/i.test(new URLSearchParams(location.search).get("ref")||"")}catch(e){}
-if(CH){var r5=document.getElementById("r5s");if(r5)r5.textContent="By email. In full, with the source and the contact. The 48 hours run from your answer."}
+var CHF=CH&&CH_FREE_OPEN;
+if(CH){var r5=document.getElementById("r5s");if(r5)r5.textContent=CHF?"By email. In full, with the source and the contact. The 48 hours run from your answer.":"By email. In full, except the source or contact. The 48 hours run from your answer."}
 /* The page "Your search". This part is the same in the preview and on the site: the request, one question, the price and
    the time. What comes after (sending, or the pictures of the later steps) is in the part that follows it.
    Built by make.py: search.words.js goes in at the mark below, search.live.js or search.preview.js after the end.
@@ -253,7 +255,7 @@ function AR(){return LG==="he"?"\u00a0\u2190":"\u00a0\u2192"}
 var LIVE=/(^|\.)findorfree\.com$/.test(location.hostname);
 var EX0="A two-room flat in Berlin under 1,400 euros";
 var LANGS=[["en","English"],["es","Spanish"],["fr","French"],["de","German"],["he","Hebrew"],["ru","Russian"]],NO=[["no","No, that is all"]];
-var APT_FREE=CH?"The best match, opened in full: photos, price, conditions, and the source and address too.":"The best match, opened in full: photos, price, conditions. Only the source and the address stay hidden until you decide.";
+var APT_FREE=CHF?"The best match, opened in full: photos, price, conditions, and the source and address too.":"The best match, opened in full: photos, price, conditions. Only the source and the address stay hidden until you decide.";
 var APT_NONE="Nothing found: you pay nothing. Opened the rest and none fit: we refund you.";
 /* kinds of search: every price and term here already stands on the site. ask: the questions of this kind, in order; the visitor gets
    the first one that the request does not answer itself. must: the price depends on the answer, so it is always asked */
@@ -261,8 +263,8 @@ var K={
 apartment:{n:"Apartment abroad",ph:"City, budget and number of rooms",
  ask:[{k:"service",q:"What do you need from us?",a:[["opt","Just the options","I will contact the owners myself"],["full","Options and full service","Viewings, the landlord, the contract, until you get the keys"]]}],
  must:true,
- o:{def:{free:APT_FREE,price:"{19}",paid:(CH?"More options and help to go on, if you want them.":"The rest of the options, with sources and addresses.")+" Full service with viewings, until you get the keys: from {300}.",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."},
-    opt:{free:APT_FREE,price:"{19}",paid:(CH?"More options and help to go on, if you want them.":"The rest of the options, with sources and addresses.")+"",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."},
+ o:{def:{free:APT_FREE,price:"{19}",paid:(CHF?"More options and help to go on, if you want them.":"The rest of the options, with sources and addresses.")+" Full service with viewings, until you get the keys: from {300}.",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."},
+    opt:{free:APT_FREE,price:"{19}",paid:(CHF?"More options and help to go on, if you want them.":"The rest of the options, with sources and addresses.")+"",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."},
     full:{free:APT_FREE,price:"from {300}",paid:"Full service with viewings: we contact the owner, arrange the viewing, check the contract and the payments, and stay until you get the keys. Only the options, without the service: {19}.",pn:"Viewings, the owner, the contract, until you get the keys. Only the options: {19}.",l3:"First find",when:"Usually within one working day",sp:"day",none:APT_NONE,lead:"Your first find usually comes within one working day."}}},
 repairman:{n:"Repairman or service",ph:"What needs fixing, and in which city",
  ask:[{k:"time",q:"When should they come?",a:[["week","This week"],["month","This month"],["norush","No rush"]]},
@@ -272,12 +274,12 @@ repairman:{n:"Repairman or service",ph:"What needs fixing, and in which city",
  talk:{k:"lang",q:"Which languages do you need?",input:"Japanese and English",a:[]},
  paper:[{k:"time",q:"When do you need it?",a:[["soon","As soon as possible"],["week","This week"],["norush","No rush"]]},
   {k:"more",q:"How many pages is it?",input:"Two pages",a:[["any","I do not know yet"]]}],
- o:{def:{free:"The first match: name of the service, what they do, price range and reviews. "+(CH?"The contact comes with it.":"The contact stays closed until you decide.")+"",price:"{39}",paid:(CH?"More options and help to go on, if you want them.":"The direct contact and what to say to book.")+"",when:"Usually within one working day",sp:"day",none:"If we cannot find a suitable person, you do not pay.",lead:"Your first match usually comes within one working day."}}},
+ o:{def:{free:"The first match: name of the service, what they do, price range and reviews. "+(CHF?"The contact comes with it.":"The contact stays closed until you decide.")+"",price:"{39}",paid:(CHF?"More options and help to go on, if you want them.":"The direct contact and what to say to book.")+"",when:"Usually within one working day",sp:"day",none:"If we cannot find a suitable person, you do not pay.",lead:"Your first match usually comes within one working day."}}},
 doctor:{n:"Doctor or lawyer",ph:"Which specialist, which city, which language",
  ask:[{k:"lang",q:"Which language should they speak?",pills:true,a:LANGS.concat([["other","Another language"]])},
   {k:"time",q:"When do you need the appointment?",a:[["week","This week"],["month","This month"],["norush","No rush"]]},
   {k:"more",q:"Anything else we should know?",input:"Nearest station, your insurance",a:NO}],
- o:{def:{free:"The first match: name, specialty, languages, reviews and price level. "+(CH?"The contact comes with it.":"The contact stays closed for now.")+"",price:"{39}",paid:(CH?"More options and help to go on, if you want them.":"The direct contact and how to book.")+"",when:"Usually within one to two working days",whn:"Usually within 1 to 2 working days",sp:"days",none:"If we cannot find a suitable specialist, you do not pay.",lead:"Your first match usually comes within one to two working days."}}},
+ o:{def:{free:"The first match: name, specialty, languages, reviews and price level. "+(CHF?"The contact comes with it.":"The contact stays closed for now.")+"",price:"{39}",paid:(CHF?"More options and help to go on, if you want them.":"The direct contact and how to book.")+"",when:"Usually within one to two working days",whn:"Usually within 1 to 2 working days",sp:"days",none:"If we cannot find a suitable specialist, you do not pay.",lead:"Your first match usually comes within one to two working days."}}},
 part:{n:"Rare part or supplier",ph:"The exact part or product, and where you are",
  ask:[{k:"qty",q:"How many do you need?",a:[["one","One or a few","For myself or for one repair"],["batch","A batch","For my business, regularly or in volume"]]}],
  /* the request itself says that it is a batch */
@@ -285,7 +287,7 @@ part:{n:"Rare part or supplier",ph:"The exact part or product, and where you are
   {k:"time",q:"When do you need it?",a:[["soon","As soon as possible"],["month","This month"],["norush","No rush"]]},
   {k:"more",q:"What do you pay per piece now?",input:"2.40 euros",a:[["none","We do not buy it yet"]]}],
  must:true,
- o:{one:{heavy:["This is a deep search.","It takes days, not minutes.","We search in the language of the country where the item is made or sold, and ask sellers directly whether they have it."],free:"The first find: the item, the seller type, a real price and delivery options. "+(CH?"The seller's contact comes with it.":"The seller's contact stays closed for now.")+"",fn:"The item, the seller type, a real price and delivery. "+(CH?"The contact comes with it.":"The contact stays closed for now.")+"",price:"{89}",paid:(CH?"More options and help to go on, if you want them.":"The seller's contact and what to ask.")+"",when:"Usually within one to three working days",whn:"Usually within 1 to 3 working days",sp:"days",none:"If we cannot find it, you do not pay.",lead:"This is a deep search. Your first find usually comes within one to three working days."},
+ o:{one:{heavy:["This is a deep search.","It takes days, not minutes.","We search in the language of the country where the item is made or sold, and ask sellers directly whether they have it."],free:"The first find: the item, the seller type, a real price and delivery options. "+(CHF?"The seller's contact comes with it.":"The seller's contact stays closed for now.")+"",fn:"The item, the seller type, a real price and delivery. "+(CHF?"The contact comes with it.":"The contact stays closed for now.")+"",price:"{89}",paid:(CHF?"More options and help to go on, if you want them.":"The seller's contact and what to ask.")+"",when:"Usually within one to three working days",whn:"Usually within 1 to 3 working days",sp:"days",none:"If we cannot find it, you do not pay.",lead:"This is a deep search. Your first find usually comes within one to three working days."},
     batch:{heavy:["For a batch we work as your direct intermediary.","It takes days, not minutes.","We ask the factories, compare price, minimum order and lead time, and bring you the lowest offer."],free:"A short comparison: the best offers side by side. Factory names stay closed until you decide to go on.",fn:"The best offers side by side. Factory names stay closed until you decide.",l2:"Our fee",price:"up to 5%",paid:"Included in the price you get. Samples, inspection and shipping are quoted per order.",pn:"Included in the price you get. Samples, inspection and shipping: quoted per order.",l3:"First offers",when:"Usually within a few working days",sp:"days",none:"If we cannot beat your current price, you do not pay.",lead:"First offers usually come within a few working days."}}},
 quick:{n:"Quick answer",ph:"Your question, as precisely as you can",
  ask:[{k:"place",q:"Which country or city is it about?",input:"London, New York, Berlin, Tokyo",a:[["any","It does not depend on the place"]]},

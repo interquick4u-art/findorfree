@@ -80,7 +80,7 @@ html{scroll-padding-top:84px}
 .ch-hero .lead{max-width:760px;margin:26px auto 0;font-size:clamp(18px,1.6vw,24px);line-height:1.45;color:#39414d}.ch-hero .lead b{color:var(--b)}
 .score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:900px;margin:40px auto 0}
 .score div{background:#fff;border:1px solid #e8e4dc;border-radius:24px;padding:20px 12px}.score b{display:block;font:400 clamp(44px,4.4vw,66px)/1 "Instrument Serif",serif;color:var(--b)}.score .w b{color:var(--g)}.score span{display:block;margin-top:6px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#6b7482}
-.score-start{margin:34px auto 0;font-size:18px;color:#39414d}.score-start b{color:var(--g)}.score-start span{color:#6b7482}.score[hidden]{display:none}.score-note{margin:14px auto 0;font-size:14px;color:#6b7482;max-width:640px}
+.free-line{margin:22px auto 0;max-width:700px;font-size:17px;color:#39414d}.free-line b{color:var(--g)}.score-start{margin:34px auto 0;font-size:18px;color:#39414d}.score-start b{color:var(--g)}.score-start span{color:#6b7482}.score[hidden]{display:none}.score-note{margin:14px auto 0;font-size:14px;color:#6b7482;max-width:640px}
 .ch-ask{max-width:860px;margin:44px auto 0}.ch-ask .asklabel{text-align:center}.ch-ask .askbox{margin:0}
 .ch-ask .err{text-align:center;color:#b3401c;font-weight:600;font-size:14.5px;margin:10px 0 0}.ch-ask .err:empty{display:none}
 .rules{padding:90px 0 20px}.rules h2{font-size:clamp(34px,3.8vw,60px);line-height:1.02;text-align:center}
@@ -97,6 +97,7 @@ html{scroll-padding-top:84px}
 <section class="ch-hero" id="top"><div class="wrap"><span class="pill">The challenge</span>
 <h1>Gave up on finding it?<span class="ser">We bet we can.</span></h1>
 <p class="lead">Tell us the one thing you stopped looking for. <b>We find it in 48 hours, or we say publicly that we lost.</b> The first find is free.</p>
+<p class="free-line" id="free-line">The first 10 finds of the challenge are free in full, with the source and the contact. <b><span id="free-left">10</span> of 10 left.</b></p>
 <p class="score-start" id="score-start">The score starts now. <b>Be the first to beat us.</b> <span>5 places are open.</span></p>
 <div class="score" id="score" aria-live="polite" hidden><div class="w"><b id="s-found">0</b><span>Found</span></div><div><b id="s-lost">0</b><span>Lost</span></div><div><b id="s-open">0</b><span>In progress</span></div><div><b id="s-slots">5</b><span>Open places</span></div></div>
 <p class="score-note" id="score-note" hidden>A real score, counted by hand and published as it is. Started on December 27.</p>
@@ -108,12 +109,12 @@ html{scroll-padding-top:84px}
 
 <section class="rules" id="rules"><div class="wrap"><h2 class="rv">The rules, <span class="ser g">short and fair.</span></h2>
 <div class="rgrid">
-<div class="rule rv"><h3>What counts as &ldquo;found&rdquo;</h3><p>A real, checkable match to what you wrote, shown to you in full: what it is, photos, price, conditions, <b>with the source and the contact</b>. If it does not fit what you asked, <b>it does not count</b>, and we keep looking or mark it lost.</p></div>
+<div class="rule rv"><h3>What counts as &ldquo;found&rdquo;</h3><p>A real, checkable match to what you wrote, shown to you in full: what it is, photos, price, conditions, <b>with the source and the contact</b> (for the first 10 challenges, see below). If it does not fit what you asked, <b>it does not count</b>, and we keep looking or mark it lost.</p></div>
 <div class="rule rv"><h3>When the 48 hours start</h3><p>When you answer our one question. Before that we tell you at once whether we take your challenge. If it cannot be done in 48 hours, we say so, and <b>it is not a bet</b>.</p></div>
 <div class="rule rv"><h3>If we lose</h3><p>You pay nothing, and we add it to the public score with a short note on what we tried. <b>Your name stays private</b> unless you say otherwise.</p></div>
 <div class="rule rv"><h3>How many at once</h3><p>Five challenges at a time, so each one gets real work. If all five places are taken, you join the line and see the number.</p></div>
 <div class="rule rv"><h3>What we do not take</h3><p>Anything illegal. Finding or following private people. Medical, legal or financial advice in place of a professional. Anything that harms someone.</p></div>
-<div class="rule rv dk"><h3>Where the money is</h3><p><b>Your first find is free in full</b>, source and contact included. Only what comes after it is paid: more options, or a bigger job. You see the price first. <b>Not found: you pay nothing.</b> Full terms: <a href="/legal.html#refund-en" style="color:#fff">refunds</a>.</p></div>
+<div class="rule rv dk"><h3>Where the money is</h3><p><b>The first 10 finds of the challenge are free in full</b>, source and contact included. After the tenth, the first find is still free, but the source and contact open after payment, as on every search here. What comes after a find (more options, a bigger job) is paid, and you see the price first. <b>Not found: you pay nothing.</b> Full terms: <a href="/legal.html#refund-en" style="color:#fff">refunds</a>.</p></div>
 </div></div></section>
 
 <section class="lost" id="lost"><div class="wrap"><div class="lostbox rv"><h2>The lost list</h2><p id="lost-empty">Empty so far. If we lose, it goes here, with what we tried.</p><ul class="lostlist" id="lost-list" hidden></ul></div></div></section>
@@ -129,7 +130,7 @@ var ref="challenge";try{var r=new URLSearchParams(location.search).get("ref");if
 function num(v,d){v=parseInt(v,10);return v>=0&&v<100000?v:d}
 fetch("score.json?"+Date.now().toString(36).slice(0,6),{cache:"no-cache"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;
  document.getElementById("s-found").textContent=num(j.found,0);document.getElementById("s-lost").textContent=num(j.lost,0);document.getElementById("s-open").textContent=num(j.open,0);
- var slots=Math.max(0,5-num(j.open,0));document.getElementById("s-slots").textContent=slots;document.querySelector("#score-start span").textContent=slots+" of 5 places are open.";
+ var fl=j.free_left===undefined?10:num(j.free_left,10);document.getElementById("free-left").textContent=fl;if(fl<=0)document.getElementById("free-line").textContent="The 10 free-in-full finds are used up. The first find is still free, the source and contact open after payment. The challenge goes on.";var slots=Math.max(0,5-num(j.open,0));document.getElementById("s-slots").textContent=slots;document.querySelector("#score-start span").textContent=slots+" of 5 places are open.";
  if(num(j.found,0)+num(j.lost,0)+num(j.open,0)>0){document.getElementById("score").hidden=false;document.getElementById("score-note").hidden=false;document.getElementById("score-start").hidden=true}
  if(j.lost_list&&j.lost_list.length){var ul=document.getElementById("lost-list");j.lost_list.slice(0,30).forEach(function(t){var li=document.createElement("li");li.textContent=String(t).slice(0,300);ul.appendChild(li)});ul.hidden=false;document.getElementById("lost-empty").hidden=true}
 }).catch(function(){});
